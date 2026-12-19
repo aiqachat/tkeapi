@@ -1,0 +1,1714 @@
+/*
+ * tkeapi (tokensbyte) opensource
+ * © 2026 tkeapi.com
+ * @copyright      Copyright netbcloud/wstianxia 
+ * @license        AGPL-3.0 (https://www.tkeapi.com/)
+ */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-border: var(--border-custom);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-custom);
+  --color-accent-foreground: var(--accent-custom-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  /* 控制台内容区灰底（与 DashboardLayout 一致） */
+  --color-dashboard: var(--dashboard);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #09090b;
+  --accent-bg: rgba(9, 9, 11, 0.06);
+  --accent-border: rgba(9, 9, 11, 0.2);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* 新增 Fumadocs / Shadcn HSL 变量 */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(240, 10%, 3.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(240, 10%, 3.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(240, 10%, 3.9%);
+  --primary: hsl(240, 5.9%, 10%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  /* 控制台仪表盘灰底；muted/secondary/accent 与之对齐，保证全局灰一致 */
+  --dashboard: #f0f4f9;
+  --secondary: #f0f4f9;
+  --secondary-foreground: hsl(240, 5.9%, 10%);
+  --muted: #f0f4f9;
+  --muted-foreground: hsl(240, 3.8%, 46.1%);
+  --accent-custom: #f0f4f9;
+  --accent-custom-foreground: hsl(240, 5.9%, 10%);
+  --border-custom: hsl(240, 5.9%, 90%);
+  --input: hsl(240, 5.9%, 90%);
+  --ring: hsl(240, 5.9%, 10%);
+  --radius: 8px;
+  --chart-1: hsl(12, 76%, 61%);
+  --chart-2: hsl(173, 58%, 39%);
+  --chart-3: hsl(197, 37%, 24%);
+  --chart-4: hsl(43, 74%, 66%);
+  --chart-5: hsl(27, 87%, 67%);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+[data-theme='dark'] {
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --bg: #000000;
+  --border: #2e303a;
+  --code-bg: #1f2028;
+  --accent: #fafafa;
+  --accent-bg: rgba(250, 250, 250, 0.12);
+  --accent-border: rgba(250, 250, 250, 0.3);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+
+  /* 新增 Fumadocs / Shadcn HSL 变量 */
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(0, 0%, 98%);
+  --primary-foreground: hsl(240, 5.9%, 10%);
+  --dashboard: #000000;
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --accent-custom: hsl(240, 3.7%, 15.9%);
+  --accent-custom-foreground: hsl(0, 0%, 98%);
+  --border-custom: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --chart-1: hsl(220, 70%, 50%);
+  --chart-2: hsl(160, 60%, 45%);
+  --chart-3: hsl(30, 80%, 55%);
+  --chart-4: hsl(280, 65%, 60%);
+  --chart-5: hsl(340, 75%, 55%);
+}
+
+[data-theme='dark'] #social .button-icon {
+  filter: invert(1) brightness(2);
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+}
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+}
+
+@media (max-width: 1024px) {
+  h2 {
+    font-size: 20px;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* 全局优雅滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+[data-theme='dark'] * {
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+[data-theme='dark'] *::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] *::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Ant Design 表格横向滚动条强化与吸底滚动条支持 */
+.ant-table-wrapper {
+  max-width: 100%;
+}
+.ant-table-content, .ant-table-body {
+  scrollbar-width: thin;
+}
+.ant-table-content::-webkit-scrollbar,
+.ant-table-body::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.ant-table-content::-webkit-scrollbar-thumb,
+.ant-table-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+}
+.ant-table-content::-webkit-scrollbar-thumb:hover,
+.ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.45);
+}
+[data-theme='dark'] .ant-table-content::-webkit-scrollbar-thumb,
+[data-theme='dark'] .ant-table-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
+[data-theme='dark'] .ant-table-content::-webkit-scrollbar-thumb:hover,
+[data-theme='dark'] .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.ant-table-sticky-scroll {
+  opacity: 0.95 !important;
+  z-index: 100 !important;
+}
+.ant-table-sticky-scroll-bar {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border-radius: 8px !important;
+}
+[data-theme='dark'] .ant-table-sticky-scroll-bar {
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* 修复 Ant Design Sider 内部 children 容器不撑满高度导致底部空白 */
+.custom-sider .ant-layout-sider-children {
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 手机端 / 0 宽收起态仅归零右边框宽度并禁掉边框过渡，防止 border-right: none 将颜色重置为 currentColor（暗色近白）后被 transition: all 插值闪出左侧白边 */
+.custom-sider.ant-layout-sider {
+  transition:
+    width 0.2s cubic-bezier(0.2, 0, 0, 1),
+    min-width 0.2s cubic-bezier(0.2, 0, 0, 1),
+    max-width 0.2s cubic-bezier(0.2, 0, 0, 1),
+    flex 0.2s cubic-bezier(0.2, 0, 0, 1),
+    background 0s;
+}
+
+.custom-sider.ant-layout-sider-zero-width {
+  border-right-width: 0 !important;
+}
+
+/* 控制台顶栏毛玻璃（用户端 / 管理端 DashboardLayout） */
+.dashboard-top-nav-glass.ant-layout-header {
+  line-height: inherit;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+}
+
+[data-theme='light'] .dashboard-top-nav-glass.ant-layout-header,
+body[data-theme='light'] .dashboard-top-nav-glass.ant-layout-header {
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* 修复亮色模式下 Radio.Button 选中状态（shadcn zinc，非蓝） */
+body[data-theme='light'] .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  color: #18181b !important;
+  background: #f4f4f5 !important;
+  border-color: #18181b !important;
+}
+
+body[data-theme='dark'] .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  color: #18181b !important;
+  background: #fafafa !important;
+  border-color: #fafafa !important;
+}
+
+/* 修复 Tag.CheckableTag 选中态文字颜色（暗色下近白底 + 深色字；亮色下深底 + 浅色字） */
+body[data-theme='light'] .ant-tag-checkable-checked,
+body[data-theme='light'] .ant-tag-checkable-checked:hover,
+body[data-theme='light'] .ant-tag-checkable-checked:active,
+body[data-theme='light'] .ant-tag-checkable:active {
+  color: #ffffff !important;
+  background-color: #18181b !important;
+}
+
+body[data-theme='dark'] .ant-tag-checkable-checked,
+body[data-theme='dark'] .ant-tag-checkable-checked:hover,
+body[data-theme='dark'] .ant-tag-checkable-checked:active,
+body[data-theme='dark'] .ant-tag-checkable:active {
+  color: #18181b !important;
+  background-color: #fafafa !important;
+}
+
+/* 侧栏菜单选中：仅叶子项带背景边框面板；上级 submenu-title 无背景 */
+.custom-sider .ant-menu-item,
+.custom-sider .ant-menu-submenu-title {
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+}
+
+.custom-sider .ant-menu-inline .ant-menu-item,
+.custom-sider .ant-menu-inline .ant-menu-submenu-title {
+  height: 34px !important;
+  line-height: 32px !important;
+  margin-block: 4px !important;
+}
+
+@media (max-width: 575.98px) {
+  /* 手机端左侧抽屉菜单：放大字号、图标与触控行高（对齐 Antd xs 断点） */
+  .custom-sider .ant-menu-inline .ant-menu-item,
+  .custom-sider .ant-menu-inline .ant-menu-submenu-title {
+    height: 46px !important;
+    line-height: 44px !important;
+    font-size: 16px !important;
+    margin-block: 5px !important;
+  }
+
+  .custom-sider .ant-menu-inline .ant-menu-sub .ant-menu-item {
+    height: 44px !important;
+    line-height: 42px !important;
+    font-size: 15px !important;
+  }
+
+  .custom-sider .ant-menu-inline .ant-menu-item .anticon,
+  .custom-sider .ant-menu-inline .ant-menu-submenu-title .anticon,
+  .custom-sider .ant-menu-inline .ant-menu-item .ant-menu-item-icon,
+  .custom-sider .ant-menu-inline .ant-menu-submenu-title .ant-menu-item-icon {
+    font-size: 20px !important;
+  }
+
+  .custom-sider .ant-menu-submenu-expand-icon {
+    font-size: 12px !important;
+  }
+
+  .custom-sider .ant-menu-item-group-title {
+    font-size: 13px !important;
+  }
+
+  /* 手机端全局 Tag 略放大，避免卡片与列表中的状态标签偏小 */
+  .ant-tag {
+    font-size: 13px;
+    line-height: 22px;
+    padding-inline: 8px;
+  }
+}
+
+.custom-sider .ant-menu-light .ant-menu-item:not(.ant-menu-item-selected):hover,
+.custom-sider .ant-menu-light .ant-menu-submenu-title:hover,
+.custom-sider .ant-menu-light .ant-menu-item:not(.ant-menu-item-selected).ant-menu-item-active,
+.custom-sider .ant-menu-light .ant-menu-submenu-title:active {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #18181b !important;
+}
+
+.custom-sider .ant-menu-dark .ant-menu-item:not(.ant-menu-item-selected):hover,
+.custom-sider .ant-menu-dark .ant-menu-submenu-title:hover,
+.custom-sider .ant-menu-dark .ant-menu-item:not(.ant-menu-item-selected).ant-menu-item-active,
+.custom-sider .ant-menu-dark .ant-menu-submenu-title:active {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  color: #ffffff !important;
+}
+
+.custom-sider .ant-menu-light .ant-menu-item-selected {
+  background-color: rgba(0, 0, 0, 0.045) !important;
+  border-color: rgba(0, 0, 0, 0.07) rgba(0, 0, 0, 0.09) rgba(0, 0, 0, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  color: #18181b !important;
+}
+
+.custom-sider .ant-menu-light .ant-menu-item-selected:hover,
+.custom-sider .ant-menu-light .ant-menu-item-selected.ant-menu-item-active {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.09) rgba(0, 0, 0, 0.11) rgba(0, 0, 0, 0.13) !important;
+  color: #18181b !important;
+}
+
+.custom-sider .ant-menu-dark .ant-menu-item-selected,
+.custom-sider .ant-menu-dark.ant-menu-inline .ant-menu-item-selected {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.16) rgba(255, 255, 255, 0.1) rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.custom-sider .ant-menu-dark .ant-menu-item-selected:hover,
+.custom-sider .ant-menu-dark.ant-menu-inline .ant-menu-item-selected:hover,
+.custom-sider .ant-menu-dark .ant-menu-item-selected.ant-menu-item-active,
+.custom-sider .ant-menu-dark.ant-menu-inline .ant-menu-item-selected.ant-menu-item-active {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.12) rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.custom-sider .ant-menu-light .ant-menu-submenu-selected > .ant-menu-submenu-title,
+.custom-sider .ant-menu-dark .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.custom-sider .ant-menu-light .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: #18181b !important;
+}
+
+.custom-sider .ant-menu-dark .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: #ffffff !important;
+}
+
+/* 上级标题悬停后离开，若仍为 submenu-selected，恢复无背景 */
+.custom-sider .ant-menu-dark .ant-menu-submenu-selected > .ant-menu-submenu-title:not(:hover) {
+  background-color: transparent !important;
+}
+
+.custom-sider .ant-menu-light .ant-menu-submenu-selected > .ant-menu-submenu-title:not(:hover) {
+  background-color: transparent !important;
+}
+
+.custom-sider .ant-menu-dark .ant-menu-item:hover .anticon,
+.custom-sider .ant-menu-dark .ant-menu-submenu-title:hover .anticon,
+.custom-sider .ant-menu-dark .ant-menu-item:hover a,
+.custom-sider .ant-menu-dark .ant-menu-submenu-title:hover a {
+  color: #ffffff !important;
+}
+
+/* 二级菜单展开箭头：收起向右、展开向下（旋转动画） */
+.custom-sider .ant-menu-submenu-expand-icon > svg {
+  transition: transform 0.2s ease;
+}
+
+/*
+ * 二级菜单弹窗（折叠图标模式）— 与头像菜单同款 iOS 毛玻璃
+ * blur 打在定位根节点上，兼容 Chromium/Edge；内层透明避免双层底。
+ */
+.ant-menu-submenu-popup {
+  padding: 4px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 24px 48px rgba(0, 0, 0, 0.14) !important;
+  overflow: hidden !important;
+  filter: none !important;
+}
+
+body[data-theme='dark'] .ant-menu-submenu-popup {
+  background: rgba(30, 30, 32, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 折叠侧栏二级菜单列表：固定最大高度并开启内部纵向滚动，防止项数过多溢出视口无法点击 */
+.ant-menu-submenu-popup > .ant-menu {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  max-height: min(440px, calc(100vh - 32px)) !important;
+  max-height: min(440px, calc(100dvh - 32px)) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+  padding: 4px 0 !important;
+}
+
+.ant-menu-submenu-popup > .ant-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ant-menu-submenu-popup > .ant-menu::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+
+.ant-menu-submenu-popup > .ant-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+body[data-theme='dark'] .ant-menu-submenu-popup > .ant-menu {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+body[data-theme='dark'] .ant-menu-submenu-popup > .ant-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+body[data-theme='dark'] .ant-menu-submenu-popup > .ant-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+/* 展开态内联二级：与侧栏同色，不再叠第二块更深底 */
+.ant-menu-dark.ant-menu-inline .ant-menu-sub.ant-menu-inline {
+  background: transparent !important;
+}
+
+.ant-menu-submenu-popup > .ant-menu .ant-menu-item {
+  height: 34px !important;
+  line-height: 32px !important;
+  margin-block: 4px !important;
+  margin-inline: 4px !important;
+  width: calc(100% - 8px) !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+
+body[data-theme='dark'] .ant-menu-submenu-popup > .ant-menu .ant-menu-item,
+.ant-menu-dark.ant-menu-submenu .ant-menu-item {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.ant-menu-submenu-popup > .ant-menu .ant-menu-item:not(.ant-menu-item-selected):hover,
+.ant-menu-submenu-popup > .ant-menu .ant-menu-item:not(.ant-menu-item-selected).ant-menu-item-active {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #18181b !important;
+}
+
+body[data-theme='dark'] .ant-menu-submenu-popup > .ant-menu .ant-menu-item:not(.ant-menu-item-selected):hover,
+body[data-theme='dark'] .ant-menu-submenu-popup > .ant-menu .ant-menu-item:not(.ant-menu-item-selected).ant-menu-item-active,
+.ant-menu-dark.ant-menu-submenu .ant-menu-item:not(.ant-menu-item-selected):hover,
+.ant-menu-dark.ant-menu-submenu .ant-menu-item:not(.ant-menu-item-selected).ant-menu-item-active {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #ffffff !important;
+}
+
+.ant-menu-submenu-popup > .ant-menu .ant-menu-item-selected {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.07) rgba(0, 0, 0, 0.09) rgba(0, 0, 0, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  color: #18181b !important;
+}
+
+body[data-theme='dark'] .ant-menu-submenu-popup > .ant-menu .ant-menu-item-selected,
+.ant-menu-dark.ant-menu-submenu .ant-menu-item-selected {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.16) rgba(255, 255, 255, 0.1) rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.24) !important;
+  color: #ffffff !important;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ant-menu-submenu-popup {
+    background: rgba(255, 255, 255, 0.92) !important;
+  }
+  body[data-theme='dark'] .ant-menu-submenu-popup {
+    background: rgba(30, 30, 32, 0.92) !important;
+  }
+}
+
+/* 折叠菜单 Tooltip：保证浅色字 */
+.ant-menu-inline-collapsed-tooltip .ant-tooltip-inner,
+.ant-menu-inline-collapsed-tooltip a {
+  color: #ffffff !important;
+}
+
+/* 暗色主题默认 Tooltip 文字保持白色（不覆盖业务里 color=#fff 的浅色气泡） */
+body[data-theme='dark'] .ant-tooltip:not(.ant-tooltip-blue):not(.ant-tooltip-green) .ant-tooltip-inner {
+  color: #ffffff !important;
+}
+
+/* 主按钮：暗色下近白底 + 深色字（与 shadcn primary 一致，排除 ghost 幽灵按钮） */
+body[data-theme='dark'] .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):not(.ant-btn-background-ghost) {
+  color: #18181b !important;
+}
+
+body[data-theme='dark'] .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):not(.ant-btn-background-ghost):hover {
+  color: #18181b !important;
+}
+
+/* 幽灵主按钮：暗色下透明底 + 近白字与边框（修复 ghost 在暗黑模式下文本发黑不可见的问题） */
+body[data-theme='dark'] .ant-btn-primary.ant-btn-background-ghost:not(:disabled):not(.ant-btn-dangerous) {
+  color: #fafafa !important;
+  border-color: #52525b !important;
+  background-color: transparent !important;
+}
+
+body[data-theme='dark'] .ant-btn-primary.ant-btn-background-ghost:not(:disabled):not(.ant-btn-dangerous):hover {
+  color: #ffffff !important;
+  border-color: #a1a1aa !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+
+/*
+ * Checkbox — Ant Design 6：方框在 .ant-checkbox，勾在 .ant-checkbox::after
+ * 暗色 shadcn：白底 + 黑勾；亮色：深底 + 浅勾
+ */
+.ant-checkbox {
+  border-radius: 4px !important;
+}
+
+body[data-theme='light'] .ant-checkbox:not(.ant-checkbox-disabled) {
+  background-color: #ffffff !important;
+  border-color: #a1a1aa !important;
+}
+
+body[data-theme='dark'] .ant-checkbox:not(.ant-checkbox-disabled) {
+  background-color: transparent !important;
+  border-color: #71717a !important;
+}
+
+body[data-theme='light'] .ant-checkbox-checked:not(.ant-checkbox-disabled),
+body[data-theme='light'] .ant-checkbox-indeterminate:not(.ant-checkbox-disabled) {
+  background-color: #18181b !important;
+  border-color: #18181b !important;
+}
+
+body[data-theme='light'] .ant-checkbox-checked:not(.ant-checkbox-disabled)::after {
+  border-color: #fafafa !important;
+}
+
+body[data-theme='light'] .ant-checkbox-indeterminate:not(.ant-checkbox-disabled)::after {
+  background-color: #fafafa !important;
+  border: 0 !important;
+}
+
+body[data-theme='dark'] .ant-checkbox-checked:not(.ant-checkbox-disabled),
+body[data-theme='dark'] .ant-checkbox-indeterminate:not(.ant-checkbox-disabled) {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* 暗色选中：勾必须是黑色（白底上可见） */
+body[data-theme='dark'] .ant-checkbox-checked:not(.ant-checkbox-disabled)::after {
+  border-color: #09090b !important;
+}
+
+body[data-theme='dark'] .ant-checkbox-indeterminate:not(.ant-checkbox-disabled)::after {
+  background-color: #09090b !important;
+  border: 0 !important;
+}
+
+/* hover 保持对比，避免被主色冲掉 */
+body[data-theme='light'] .ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover .ant-checkbox-checked,
+body[data-theme='light'] .ant-checkbox-checked:not(.ant-checkbox-disabled):hover {
+  background-color: #27272a !important;
+  border-color: #27272a !important;
+}
+
+body[data-theme='dark'] .ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover .ant-checkbox-checked,
+body[data-theme='dark'] .ant-checkbox-checked:not(.ant-checkbox-disabled):hover {
+  background-color: #f4f4f5 !important;
+  border-color: #f4f4f5 !important;
+}
+
+body[data-theme='dark'] .ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover .ant-checkbox-checked::after,
+body[data-theme='dark'] .ant-checkbox-checked:not(.ant-checkbox-disabled):hover::after {
+  border-color: #09090b !important;
+}
+
+/* shadcn focus ring */
+body[data-theme='light'] .ant-checkbox-wrapper:focus-within .ant-checkbox,
+body[data-theme='light'] .ant-checkbox:has(.ant-checkbox-input:focus-visible) {
+  outline: 3px solid rgba(24, 24, 27, 0.2) !important;
+  outline-offset: 2px !important;
+}
+
+body[data-theme='dark'] .ant-checkbox-wrapper:focus-within .ant-checkbox,
+body[data-theme='dark'] .ant-checkbox:has(.ant-checkbox-input:focus-visible) {
+  outline: 3px solid rgba(255, 255, 255, 0.28) !important;
+  outline-offset: 2px !important;
+}
+
+body[data-theme='light'] .ant-radio-checked .ant-radio-inner {
+  border-color: #18181b !important;
+}
+
+body[data-theme='dark'] .ant-radio-checked .ant-radio-inner {
+  border-color: #fafafa !important;
+}
+
+body[data-theme='dark'] .ant-radio-checked .ant-radio-inner::after {
+  background-color: #fafafa !important;
+}
+
+/* 权限勾选网格与条目行样式 */
+.admin-perm-item-row:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+body[data-theme='dark'] .admin-perm-item-row:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.admin-perm-plugin-cb {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.admin-perm-plugin-cb > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline-end: 2px;
+}
+
+.admin-perm-check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+  row-gap: 6px;
+  align-items: start;
+}
+
+.admin-perm-check-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-perm-check-grid .admin-perm-check-item.ant-checkbox-wrapper {
+  display: inline-flex !important;
+  align-items: flex-start !important;
+  width: 100%;
+  margin-inline-end: 0 !important;
+  white-space: normal !important;
+}
+
+.admin-perm-check-grid .admin-perm-check-item .ant-checkbox {
+  align-self: flex-start !important;
+  /* 与 12px 首行文字光学对齐 */
+  margin-top: 2px !important;
+}
+
+.admin-perm-check-grid .admin-perm-check-item .ant-checkbox-label,
+.admin-perm-check-grid .admin-perm-check-label {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 全局统一开关样式（AppSwitch / antd Switch — 与令牌页同一套灰阶） */
+.ant-switch {
+  min-width: 36px !important;
+  height: 20px !important;
+  line-height: 16px !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ant-switch .ant-switch-handle {
+  width: 16px !important;
+  height: 16px !important;
+  top: 0px !important;
+  inset-inline-start: 0px !important;
+}
+
+.ant-switch.ant-switch-checked .ant-switch-handle {
+  inset-inline-start: calc(100% - 16px) !important;
+}
+
+.ant-switch .ant-switch-inner {
+  display: none !important;
+}
+
+.ant-switch .ant-switch-handle::before {
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+/* ==================
+   COLORS (Dark Theme - default fallback)
+   AppSwitch / 令牌页等同款灰阶开关（index.css 为唯一视觉源）
+   ================== */
+.ant-switch {
+  background-color: transparent !important;
+  border: 2px solid #444746 !important;
+}
+
+.ant-switch.ant-switch-checked {
+  background-color: #e3e3e3 !important;
+  border: 2px solid #e3e3e3 !important;
+}
+
+.ant-switch:hover:not(.ant-switch-disabled) {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.ant-switch.ant-switch-checked:hover:not(.ant-switch-disabled) {
+  background-color: #ffffff !important;
+}
+
+.ant-switch .ant-switch-handle::before {
+  background-color: #8e918f !important;
+}
+
+.ant-switch.ant-switch-checked .ant-switch-handle::before {
+  background-color: #1f1f1f !important;
+}
+
+/* ==================
+   COLORS (Light Theme)
+   ================== */
+body[data-theme='light'] .ant-switch {
+  background-color: #f1f3f4 !important;
+  border: 2px solid #dadce0 !important;
+}
+
+body[data-theme='light'] .ant-switch.ant-switch-checked {
+  background-color: #1f1f1f !important;
+  border: 2px solid #1f1f1f !important;
+}
+
+body[data-theme='light'] .ant-switch:hover:not(.ant-switch-disabled) {
+  background-color: #e4e7eb !important;
+}
+
+body[data-theme='light'] .ant-switch.ant-switch-checked:hover:not(.ant-switch-disabled) {
+  background-color: #333333 !important;
+}
+
+body[data-theme='light'] .ant-switch .ant-switch-handle::before {
+  background-color: #5f6368 !important;
+}
+
+body[data-theme='light'] .ant-switch.ant-switch-checked .ant-switch-handle::before {
+  background-color: #ffffff !important;
+}
+
+/*
+ * 全局移除弹窗/抽屉/Tab 面板容器自动聚焦触发的外层 focus-visible 灰度边框：
+ * Antd 6（@rc-component/dialog / @rc-component/drawer / @rc-component/tabs）会在容器节点
+ * （.ant-modal / .ant-drawer / [role='dialog'] tabindex="-1" 及激活态 .ant-tabs-content / [role='tabpanel'] tabindex="0"）
+ * 的 :focus-visible 上绘制 3px colorPrimaryBorder 外描边（outline-offset: 1px），导致最外层多出一圈灰度框；
+ * 在此源头统一收口，覆盖所有页面、Portal 弹层、Tabs 面板及静态 Modal.confirm，且不影响内部控件聚焦态。
+ */
+.ant-modal,
+.ant-modal:focus,
+.ant-modal:focus-visible,
+.ant-modal-wrap:focus,
+.ant-modal-wrap:focus-visible,
+.ant-modal-container:focus,
+.ant-modal-container:focus-visible,
+.ant-modal-content:focus,
+.ant-modal-content:focus-visible,
+.ant-drawer:focus,
+.ant-drawer:focus-visible,
+.ant-drawer-content-wrapper:focus,
+.ant-drawer-content-wrapper:focus-visible,
+.ant-tabs-content:focus,
+.ant-tabs-content:focus-visible,
+.ant-tabs-tabpane:focus,
+.ant-tabs-tabpane:focus-visible,
+[role='dialog']:focus,
+[role='dialog']:focus-visible,
+[role='tabpanel']:focus,
+[role='tabpanel']:focus-visible,
+dialog:focus,
+dialog:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
+/* 黑白灰主题 Modal.confirm（antd 6 .ant-modal-container） */
+[data-theme='light'] .ant-modal-confirm .ant-modal-container,
+[data-theme='light'] .ant-modal-confirm .ant-modal-content {
+  background: #ffffff !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme='light'] .ant-modal-confirm .ant-modal-body {
+  background: transparent !important;
+}
+
+[data-theme='light'] .ant-modal-confirm .ant-modal-confirm-body > .anticon {
+  color: #52525b !important;
+}
+
+[data-theme='light'] .ant-modal-confirm-title {
+  color: #18181b !important;
+}
+
+[data-theme='light'] .ant-modal-confirm-content {
+  color: #52525b !important;
+}
+
+[data-theme='light'] .ant-modal-confirm .ant-btn-default:not(.ant-btn-dangerous) {
+  background: #ffffff !important;
+  border: 1px solid #e4e4e7 !important;
+  color: #18181b !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .ant-modal-confirm .ant-btn-default:not(.ant-btn-dangerous):hover {
+  background: #f4f4f5 !important;
+  border-color: #d4d4d8 !important;
+  color: #18181b !important;
+}
+
+[data-theme='light'] .ant-modal-confirm .ant-btn-primary:not(.ant-btn-dangerous) {
+  background: #18181b !important;
+  border: 1px solid #18181b !important;
+  color: #fafafa !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .ant-modal-confirm .ant-btn-primary:not(.ant-btn-dangerous):hover {
+  background: #27272a !important;
+  border-color: #27272a !important;
+  color: #fafafa !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-modal-container,
+[data-theme='dark'] .ant-modal-confirm .ant-modal-content {
+  background: #18181b !important;
+  border: 1px solid #27272a !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55) !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-modal-body {
+  background: transparent !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-modal-confirm-body > .anticon {
+  color: #a1a1aa !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm-title {
+  color: #fafafa !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm-content {
+  color: #a1a1aa !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-btn-default:not(.ant-btn-dangerous) {
+  background: transparent !important;
+  border: 1px solid #3f3f46 !important;
+  color: #e4e4e7 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-btn-default:not(.ant-btn-dangerous):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #52525b !important;
+  color: #fafafa !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-btn-primary:not(.ant-btn-dangerous) {
+  background: #fafafa !important;
+  border: 1px solid #fafafa !important;
+  color: #18181b !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-btn-primary:not(.ant-btn-dangerous):hover {
+  background: #e4e4e7 !important;
+  border-color: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+[data-theme='dark'] .ant-modal-confirm .ant-btn-primary.ant-btn-dangerous {
+  background: rgba(255, 77, 79, 0.15) !important;
+  border: 1px solid rgba(255, 77, 79, 0.3) !important;
+  color: #ff4d4f !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* Typography Inline Edit Smooth Transition */
+.ant-typography-edit-content {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 修复 Quill 富文本编辑器内容在亮色模式下残留深色内联背景的问题 */
+.quill-content * {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* 极致紧凑列表专用 */
+.compact-table .ant-table-cell:not(.ant-table-measure-row *) {
+  padding: 4px 8px !important;
+}
+
+.compact-table .ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  padding: 4px 8px !important;
+}
+
+/* 日志记录与任务列表：收紧多行单元格行高与上下间距，消除默认 14px 继承行盒留白 */
+.compact-table.logs-compact-table .ant-table-tbody > tr.ant-table-row > td {
+  padding: 3px 8px !important;
+}
+
+.compact-table.logs-compact-table .ant-table-tbody > tr.ant-table-row > td .ant-space-vertical {
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.compact-table.logs-compact-table .ant-table-tbody > tr.ant-table-row > td .ant-space-vertical .ant-typography {
+  line-height: 1.35;
+}
+
+/* 确保测量行高度和内边距严格为 0，防止在表头下方产生黑色空白间隙 */
+.ant-table-measure-row,
+.ant-table-measure-row td,
+.ant-table-measure-row th,
+tr.ant-table-measure-row,
+tr.ant-table-measure-row td,
+tr.ant-table-measure-row th,
+tr.ant-table-measure-row .ant-table-cell {
+  padding: 0 !important;
+  height: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  border: none !important;
+  visibility: hidden !important;
+}
+
+/* 当左侧菜单处于折叠（图标显示）模式时，使菜单项和子菜单项背景区域为正方形并水平居中 */
+.custom-sider .ant-menu-inline-collapsed .ant-menu-item,
+.custom-sider .ant-menu-inline-collapsed .ant-menu-submenu-title {
+  width: 46px !important;
+  height: 46px !important;
+  line-height: 46px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+}
+
+/* 确保折叠状态下，菜单项的图标在正方形中居中且无多余的 inline 偏移 */
+.custom-sider .ant-menu-inline-collapsed .ant-menu-item .anticon,
+.custom-sider .ant-menu-inline-collapsed .ant-menu-submenu-title .anticon {
+  margin: 0 !important;
+  font-size: 22px !important;
+}
+
+/* 当模型广场的侧边栏折叠时，使筛选菜单项为 46px x 46px 的正方形并水平居中 */
+.custom-sider.ant-layout-sider-collapsed .mp-sidebar-item {
+  width: 46px !important;
+  height: 46px !important;
+  line-height: 46px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+}
+
+/* 确保图标大小为 22px，并且无外边距偏移 */
+.custom-sider.ant-layout-sider-collapsed .mp-sidebar-item .anticon,
+.custom-sider.ant-layout-sider-collapsed .mp-sidebar-item > span {
+  margin: 0 !important;
+  font-size: 22px !important;
+}
+
+.shadcn-auth-grid {
+  position: relative;
+  background-color: #0b0d14;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.15) 0px, transparent 55%),
+    radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.10) 0px, transparent 70%);
+}
+
+.shadcn-auth-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.15) 0%, rgba(11, 13, 20, 0.75) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Interactive DOM Grid styles */
+.grid-container {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-content: center;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: auto;
+  mask-image: radial-gradient(circle at 50% 50%, black 50%, rgba(0, 0, 0, 0.5) 85%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 50%, rgba(0, 0, 0, 0.5) 85%, transparent 100%);
+}
+
+.grid-cell {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  transition: background-color 3.5s cubic-bezier(0.1, 0.9, 0.1, 1), 
+              box-shadow 3.5s cubic-bezier(0.1, 0.9, 0.1, 1),
+              border-color 3.5s cubic-bezier(0.1, 0.9, 0.1, 1);
+}
+
+/* Light up instantly on hover and when in the spotlight */
+.grid-cell:hover,
+.grid-cell.is-spotlight {
+  background-color: rgba(99, 102, 241, 0.35);
+  border-color: rgba(165, 180, 252, 0.5) !important;
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.5), inset 0 0 12px rgba(129, 140, 248, 0.6);
+  transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out !important;
+  z-index: 10;
+}
+
+/* Twinkling state using CSS transitions */
+.grid-cell.is-twinkling {
+  transition: background-color 0.8s ease-out, box-shadow 0.8s ease-out, border-color 0.8s ease-out !important;
+}
+
+/* 表单校验错误抖动动画 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* 注册/登录方式切换过渡动画（轻柔淡入，不晃动输入框边框） */
+@keyframes auth-tab-switch {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.animate-auth-tab-switch {
+  animation: auth-tab-switch 0.2s ease-out both;
+}
+
+/*
+ * Custom Premium Popover — iOS frosted glass
+ *
+ * Chromium / Edge: 毛玻璃打在带 overlayClassName 的弹出根节点上
+ *（与定位/动画同一层），内层 .ant-popover-container 保持透明。
+ * Ant Design 6 主类名为 .ant-popover-container（旧版 .ant-popover-inner 一并兼容）。
+ */
+.custom-premium-popover {
+  padding: 0 !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 24px 48px rgba(0, 0, 0, 0.12) !important;
+  overflow: hidden !important;
+  /* 避免祖先 filter（如 drop-shadow）再次切断 backdrop */
+  filter: none !important;
+}
+
+[data-theme='dark'] .custom-premium-popover {
+  background: rgba(30, 30, 32, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 内层去掉实色底与阴影，避免盖住根上的毛玻璃 */
+.custom-premium-popover .ant-popover-container,
+.custom-premium-popover .ant-popover-inner {
+  padding: 0 !important;
+  border-radius: 20px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  overflow: visible !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+}
+
+.custom-premium-popover .ant-popover-content {
+  background: transparent !important;
+}
+
+/*
+ * 关闭 zoom 的 opacity 动画（勿动 transform —— 若库仍用 transform 定位需保留）。
+ * Chromium 在祖先 opacity<1 时会切断子树 backdrop-filter。
+ */
+.custom-premium-popover.ant-zoom-big-enter,
+.custom-premium-popover.ant-zoom-big-appear,
+.custom-premium-popover.ant-zoom-big-leave,
+.custom-premium-popover.ant-zoom-big-enter-active,
+.custom-premium-popover.ant-zoom-big-appear-active,
+.custom-premium-popover.ant-zoom-big-leave-active {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* 不支持 backdrop-filter 时用更实的半透明底兜底（旧浏览器） */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .custom-premium-popover {
+    background: rgba(255, 255, 255, 0.88) !important;
+  }
+  [data-theme='dark'] .custom-premium-popover {
+    background: rgba(30, 30, 32, 0.88) !important;
+  }
+}
+
+/* 日志时间段选择器专用 Popover：去除 antd 默认内边距与底色 */
+.custom-datetime-popover {
+  padding: 0 !important;
+}
+.custom-datetime-popover .ant-popover-container,
+.custom-datetime-popover .ant-popover-inner,
+.custom-datetime-popover .ant-popover-inner-content {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.custom-datetime-popover .ant-popover-content {
+  background: transparent !important;
+}
+
+/* 绑定提醒弹窗：与右上角头像 Popover 同系毛玻璃 */
+.custom-premium-bind-modal-shell .ant-modal-container,
+.custom-premium-bind-modal .ant-modal-container,
+.custom-premium-bind-modal .ant-modal-content {
+  padding: 0 !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 24px 48px rgba(0, 0, 0, 0.12) !important;
+  overflow: hidden !important;
+}
+
+[data-theme='dark'] .custom-premium-bind-modal-shell .ant-modal-container,
+[data-theme='dark'] .custom-premium-bind-modal .ant-modal-container,
+[data-theme='dark'] .custom-premium-bind-modal .ant-modal-content {
+  background: rgba(30, 30, 32, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+.custom-premium-bind-modal .ant-modal-body {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/*
+ * 控制台通知弹窗：与右上角头像 Popover 同款毛玻璃（.custom-premium-popover）
+ * blur 打在 .ant-modal 面板根上（与缩放动画同一层），内层保持透明。
+ */
+.custom-premium-announcement-modal-root .ant-modal-mask {
+  background: rgba(0, 0, 0, 0.28) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-theme='dark'] .custom-premium-announcement-modal-root .ant-modal-mask {
+  background: rgba(0, 0, 0, 0.45) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@keyframes announcement-mask-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes announcement-mask-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.custom-premium-announcement-modal-root .ant-modal-mask.announcement-mask-fade-enter,
+.custom-premium-announcement-modal-root .ant-modal-mask.announcement-mask-fade-appear {
+  opacity: 0;
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.custom-premium-announcement-modal-root .ant-modal-mask.announcement-mask-fade-leave {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.custom-premium-announcement-modal-root .ant-modal-mask.announcement-mask-fade-enter-active,
+.custom-premium-announcement-modal-root .ant-modal-mask.announcement-mask-fade-appear-active {
+  animation-name: announcement-mask-fade-in;
+  animation-play-state: running;
+}
+
+.custom-premium-announcement-modal-root .ant-modal-mask.announcement-mask-fade-leave-active {
+  animation-name: announcement-mask-fade-out;
+  animation-play-state: running;
+}
+
+.custom-premium-announcement-modal-root .ant-modal {
+  top: -20vh !important;
+  padding: 0 !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 24px 48px rgba(0, 0, 0, 0.12) !important;
+  overflow: hidden !important;
+  filter: none !important;
+  /* 覆盖 antd 按点击坐标写入的 inline origin，避免从侧栏点击时往左侧缩放 */
+  transform-origin: 50% 50% !important;
+}
+
+@media (max-height: 800px) {
+  .custom-premium-announcement-modal-root .ant-modal {
+    top: -12vh !important;
+  }
+}
+
+@media (max-height: 680px), (max-width: 640px) {
+  .custom-premium-announcement-modal-root .ant-modal {
+    top: -4vh !important;
+  }
+}
+
+[data-theme='dark'] .custom-premium-announcement-modal-root .ant-modal {
+  background: rgba(30, 30, 32, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+.custom-premium-announcement-modal-root .custom-premium-announcement-modal-shell,
+.custom-premium-announcement-modal-root .ant-modal-container,
+.custom-premium-announcement-modal-root .ant-modal-content,
+.custom-premium-announcement-modal-root .ant-modal-body {
+  padding: 0 !important;
+  border-radius: 20px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  overflow: visible !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+}
+
+@keyframes announcement-zoom-in {
+  0% {
+    transform: scale3d(0.95, 0.95, 1) translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale3d(1, 1, 1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes announcement-zoom-out {
+  0% {
+    transform: scale3d(1, 1, 1) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale3d(0.96, 0.96, 1) translateY(4px);
+    opacity: 0;
+  }
+}
+
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-enter,
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-appear,
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-leave {
+  transform-origin: 50% 50% !important;
+}
+
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-enter,
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-appear {
+  opacity: 0;
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-leave {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-enter-active,
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-appear-active {
+  animation-name: announcement-zoom-in;
+  animation-play-state: running;
+}
+
+.custom-premium-announcement-modal-root .ant-modal.announcement-zoom-leave-active {
+  animation-name: announcement-zoom-out;
+  animation-play-state: running;
+}
+
+/* 通知内容切换淡入位移动效 */
+@keyframes announcement-content-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.announcement-content-switch {
+  animation: announcement-content-fade 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .custom-premium-bind-modal-shell .ant-modal-container,
+  .custom-premium-bind-modal .ant-modal-container,
+  .custom-premium-bind-modal .ant-modal-content,
+  .custom-premium-announcement-modal-root .ant-modal {
+    background: rgba(255, 255, 255, 0.95) !important;
+  }
+  [data-theme='dark'] .custom-premium-bind-modal-shell .ant-modal-container,
+  [data-theme='dark'] .custom-premium-bind-modal .ant-modal-container,
+  [data-theme='dark'] .custom-premium-bind-modal .ant-modal-content,
+  [data-theme='dark'] .custom-premium-announcement-modal-root .ant-modal {
+    background: rgba(30, 30, 32, 0.95) !important;
+  }
+}
+
+/*
+ * 全站提示已统一走 GlobalToast（页面正中黑白灰风格）。
+ * 隐藏 antd 原生 message，避免偶发双弹或旧白底样式漏出。
+ */
+.ant-message {
+  display: none !important;
+}
+
+/* DatePicker / RangePicker 内部输入框文字及分隔符统一12px字号 */
+.ant-picker[style*="font-size: 12px"] .ant-picker-input > input,
+.ant-picker[style*="font-size: 12px"] .ant-picker-separator,
+.ant-picker[style*="font-size: 12px"] .ant-picker-range-separator,
+.ant-picker.font-size-12 .ant-picker-input > input,
+.ant-picker.font-size-12 .ant-picker-separator,
+.ant-picker.font-size-12 .ant-picker-range-separator {
+  font-size: 12px !important;
+}
+
+/* 任务产物预览 Modal：清除 Antd 容器的任何默认外边距与背景外框 */
+.task-preview-modal.ant-modal,
+.task-preview-modal-root .ant-modal {
+  padding: 0 !important;
+  max-width: 100vw !important;
+}
+.task-preview-modal .ant-modal-content,
+.task-preview-modal-root .ant-modal-content,
+.task-preview-modal .ant-modal-container,
+.task-preview-modal-root .ant-modal-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+.task-preview-modal .ant-modal-body,
+.task-preview-modal-root .ant-modal-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.task-preview-modal .ant-modal-close,
+.task-preview-modal-root .ant-modal-close,
+.task-preview-modal .ant-modal-header,
+.task-preview-modal-root .ant-modal-header {
+  display: none !important;
+}
+
+/* 移除 Recharts 图表点击选中时出现的外边框高亮 */
+.recharts-responsive-container,
+.recharts-responsive-container:focus,
+.recharts-responsive-container:focus-visible,
+.recharts-wrapper,
+.recharts-wrapper:focus,
+.recharts-wrapper:focus-visible,
+.recharts-wrapper *:focus,
+.recharts-wrapper *:focus-visible,
+.recharts-surface,
+.recharts-surface:focus,
+.recharts-surface:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ReactQuill 富文本编辑器与渲染区暗黑/亮色模式适配（修复暗黑模式下 inline code 白底白字不可见问题） */
+.ql-snow .ql-editor code,
+.quill-content code {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+  color: #1d4ed8 !important;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-editor code,
+[data-theme='dark'] .quill-content code {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96, 165, 250, 0.28);
+}
+
+.ql-snow .ql-editor pre,
+.quill-content pre {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  padding: 12px 14px !important;
+  border-radius: 8px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px !important;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 8px 0 12px;
+}
+
+[data-theme='dark'] .ql-snow .ql-editor pre,
+[data-theme='dark'] .quill-content pre {
+  background-color: rgba(0, 0, 0, 0.36) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .ql-toolbar.ql-snow {
+  border-color: #27272a !important;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+[data-theme='dark'] .ql-container.ql-snow {
+  border-color: #27272a !important;
+  background-color: rgba(0, 0, 0, 0.2);
+  color: #f4f4f5;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+[data-theme='dark'] .ql-snow .ql-stroke {
+  stroke: #a1a1aa !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-fill,
+[data-theme='dark'] .ql-snow .ql-stroke.ql-fill {
+  fill: #a1a1aa !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-picker {
+  color: #a1a1aa !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-picker-options {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+[data-theme='dark'] .ql-snow.ql-toolbar button:hover .ql-stroke,
+[data-theme='dark'] .ql-snow.ql-toolbar button.ql-active .ql-stroke,
+[data-theme='dark'] .ql-snow .ql-picker-label:hover .ql-stroke,
+[data-theme='dark'] .ql-snow .ql-picker-item:hover .ql-stroke {
+  stroke: #60a5fa !important;
+}
+
+[data-theme='dark'] .ql-snow.ql-toolbar button:hover .ql-fill,
+[data-theme='dark'] .ql-snow.ql-toolbar button.ql-active .ql-fill {
+  fill: #60a5fa !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-picker-label:hover,
+[data-theme='dark'] .ql-snow .ql-picker-item:hover,
+[data-theme='dark'] .ql-snow .ql-picker-item.ql-selected {
+  color: #60a5fa !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-editor.ql-blank::before {
+  color: #71717a !important;
+}

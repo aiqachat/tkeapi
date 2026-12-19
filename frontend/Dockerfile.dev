@@ -1,0 +1,10 @@
+ARG DOCKER_IMAGE_PREFIX=""
+FROM ${DOCKER_IMAGE_PREFIX}node:22-alpine
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+
+# 源码由 docker-compose.dev.yml volume 挂载，无需 COPY
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

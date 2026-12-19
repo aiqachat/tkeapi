@@ -1,0 +1,856 @@
+/*
+ * tkeapi (tokensbyte) opensource
+ * © 2026 tkeapi.com
+ * @copyright      Copyright netbcloud/wstianxia
+ * @license        AGPL-3.0 (https://www.tkeapi.com/)
+ */
+
+/*
+ * 用户端「卡券订阅」页面样式规范（纯正无色偏 shadcn/ui 黑白灰分层体系）
+ * 1. 去嵌套化单层卡片架构（消除大框套小框）：
+ *    - 浅色：画布 #f0f4f9 -> 外层卡片 #ffffff / 边框 rgba(0,0,0,0.08) -> 失效行下沉底色 #f6f6f7
+ *    - 深色：画布 #000000 -> 外层卡片 #141414 / 边框 rgba(255,255,255,0.09) -> 失效行下沉底色 #0b0b0c
+ *    - 列表条目、额度分栏、可用模型直接落在主卡片内，通过 1px 发丝分割线分层
+ *    - 状态点缀：生效中状态圆点与其余控件、文字、进度条均保持纯粹黑白灰单色高对比 (#171717 / #fafafa)
+ * 2. 语义化失效态强对比降噪：下沉底色 + 明确拉开有效/失效灰阶差距，保持文字与边框锐利清晰
+ * 3. 字号阶梯：显式 px 规避全局 :root 18px 放大失真
+ *    - 模块标题 15px / 条目标题 14px / 说明正文与控件 13px / 提示与辅助属性 12px / 汇总主指标 20px
+ * 4. 面值进度条：汇总面板 5px、卡券明细行 4px，单色高对比填充 (#171717 / #fafafa)
+ */
+
+:root {
+  --cr-card-bg: #ffffff;
+  --cr-card-border: rgba(0, 0, 0, 0.08);
+  --cr-card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.025);
+  --cr-divider: rgba(0, 0, 0, 0.06);
+
+  /* 列表行表面（直接落在主卡片内，有效态纯白 vs 失效态明显下沉灰底） */
+  --cr-row-hover: #fafafa;
+  --cr-row-inactive-bg: #f6f6f7;
+  --cr-row-inactive-hover: #f1f1f3;
+
+  /* 模态框/图标容器微底色 */
+  --cr-box-bg: #f6f6f7;
+  --cr-box-border: rgba(0, 0, 0, 0.07);
+
+  /* 分段筛选轨道与选中项（对齐 shadcn TabsList + TabsTrigger 边框质感） */
+  --cr-seg-bg: #f2f2f3;
+  --cr-seg-border: rgba(0, 0, 0, 0.055);
+  --cr-seg-hover-bg: rgba(0, 0, 0, 0.035);
+  --cr-seg-active-bg: #ffffff;
+  --cr-seg-active-border: rgba(0, 0, 0, 0.11);
+  --cr-seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  /* 输入框 */
+  --cr-input-bg: #f6f6f7;
+  --cr-input-bg-focus: #ffffff;
+  --cr-input-border: rgba(0, 0, 0, 0.09);
+  --cr-input-border-hover: rgba(0, 0, 0, 0.16);
+  --cr-input-border-focus: #525252;
+  --cr-input-ring: rgba(0, 0, 0, 0.06);
+
+  /* 三类按钮：主实心按钮 / 头部描边按钮 / 卡片内胶囊操作按钮 */
+  --cr-btn-pri-bg: #171717;
+  --cr-btn-pri-bg-hover: #262626;
+  --cr-btn-pri-text: #fafafa;
+  --cr-btn-pri-dis-bg: #f1f1f3;
+  --cr-btn-pri-dis-border: rgba(0, 0, 0, 0.05);
+  --cr-btn-pri-dis-text: #a3a3a3;
+
+  --cr-btn-out-bg: #ffffff;
+  --cr-btn-out-bg-hover: #f5f5f5;
+  --cr-btn-out-border: #e5e5e5;
+  --cr-btn-out-border-hover: #d4d4d4;
+  --cr-btn-out-text: #171717;
+
+  --cr-btn-sec-bg: #ffffff;
+  --cr-btn-sec-bg-hover: #f2f2f3;
+  --cr-btn-sec-border: rgba(0, 0, 0, 0.10);
+  --cr-btn-sec-border-hover: rgba(0, 0, 0, 0.16);
+  --cr-btn-sec-text: #171717;
+
+  --cr-btn-muted-bg: #eeeeef;
+  --cr-btn-muted-bg-hover: #e4e4e7;
+  --cr-btn-muted-border: rgba(0, 0, 0, 0.07);
+  --cr-btn-muted-border-hover: rgba(0, 0, 0, 0.12);
+  --cr-btn-muted-text: #666666;
+
+  /* 文本色阶（标题 / 强调值 / 描述正文 / 元数据标签 / 弱占位） */
+  --cr-text-primary: #0a0a0a;
+  --cr-text-secondary: #3f3f46;
+  --cr-text-desc: #525252;
+  --cr-text-muted: #737373;
+  --cr-text-subtle: #a3a3a3;
+
+  /* 失效行语义色阶（与有效态 #0a0a0a / #3f3f46 拉开明显灰度层级） */
+  --cr-inactive-title: #737373;
+  --cr-inactive-secondary: #8c8c94;
+  --cr-inactive-muted: #a3a3a3;
+
+  /* 标签与状态胶囊 */
+  --cr-chip-bg: rgba(0, 0, 0, 0.042);
+  --cr-chip-border: rgba(0, 0, 0, 0.075);
+  --cr-chip-text: #404040;
+
+  --cr-badge-active-bg: rgba(0, 0, 0, 0.055);
+  --cr-badge-active-border: rgba(0, 0, 0, 0.14);
+  --cr-badge-active-text: #171717;
+  --cr-badge-active-dot: #171717;
+  --cr-badge-active-dot-glow: none;
+
+  --cr-badge-muted-bg: rgba(0, 0, 0, 0.025);
+  --cr-badge-muted-border: rgba(0, 0, 0, 0.06);
+  --cr-badge-muted-text: #8c8c94;
+  --cr-badge-muted-dot: #b4b4bc;
+
+  --cr-badge-warn-bg: rgba(245, 158, 11, 0.09);
+  --cr-badge-warn-border: rgba(245, 158, 11, 0.22);
+  --cr-badge-warn-text: #b45309;
+
+  /* 浮层（Modal / Popover）表面 */
+  --cr-overlay-bg: #ffffff;
+  --cr-overlay-border: #e5e5e5;
+  --cr-overlay-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  /* 面值进度条 */
+  --cr-progress-track: rgba(0, 0, 0, 0.085);
+  --cr-progress-track-muted: rgba(0, 0, 0, 0.045);
+  --cr-progress-fill: #171717;
+}
+
+[data-theme='dark'] {
+  --cr-card-bg: #141414;
+  --cr-card-border: rgba(255, 255, 255, 0.09);
+  --cr-card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --cr-divider: rgba(255, 255, 255, 0.068);
+
+  /* 列表行表面：有效态保持 #141414 主面，失效态明显下沉至 #0b0b0c */
+  --cr-row-hover: #1a1a1a;
+  --cr-row-inactive-bg: #0b0b0c;
+  --cr-row-inactive-hover: #101012;
+
+  /* 模态框/图标容器微底色 */
+  --cr-box-bg: #1c1c1c;
+  --cr-box-border: rgba(255, 255, 255, 0.08);
+
+  /* 分段筛选轨道与选中项 */
+  --cr-seg-bg: #1c1c1c;
+  --cr-seg-border: rgba(255, 255, 255, 0.055);
+  --cr-seg-hover-bg: rgba(255, 255, 255, 0.045);
+  --cr-seg-active-bg: #272727;
+  --cr-seg-active-border: #3a3a3a;
+  --cr-seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+
+  /* 输入框 */
+  --cr-input-bg: #1a1a1a;
+  --cr-input-bg-focus: #202020;
+  --cr-input-border: #2c2c2c;
+  --cr-input-border-hover: #3e3e3e;
+  --cr-input-border-focus: #585858;
+  --cr-input-ring: rgba(255, 255, 255, 0.06);
+
+  /* 三类按钮：主实心按钮 / 头部描边按钮 / 卡片内胶囊操作按钮 */
+  --cr-btn-pri-bg: #fafafa;
+  --cr-btn-pri-bg-hover: #e5e5e5;
+  --cr-btn-pri-text: #0a0a0a;
+  --cr-btn-pri-dis-bg: #1f1f1f;
+  --cr-btn-pri-dis-border: rgba(255, 255, 255, 0.06);
+  --cr-btn-pri-dis-text: #666666;
+
+  --cr-btn-out-bg: #1a1a1a;
+  --cr-btn-out-bg-hover: #242424;
+  --cr-btn-out-border: #303030;
+  --cr-btn-out-border-hover: #424242;
+  --cr-btn-out-text: #f5f5f5;
+
+  --cr-btn-sec-bg: #242424;
+  --cr-btn-sec-bg-hover: #2f2f2f;
+  --cr-btn-sec-border: rgba(255, 255, 255, 0.11);
+  --cr-btn-sec-border-hover: rgba(255, 255, 255, 0.18);
+  --cr-btn-sec-text: #fafafa;
+
+  --cr-btn-muted-bg: #161618;
+  --cr-btn-muted-bg-hover: #1e1e21;
+  --cr-btn-muted-border: rgba(255, 255, 255, 0.055);
+  --cr-btn-muted-border-hover: rgba(255, 255, 255, 0.10);
+  --cr-btn-muted-text: #6b6b70;
+
+  /* 文本色阶 */
+  --cr-text-primary: #ffffff;
+  --cr-text-secondary: #d4d4d4;
+  --cr-text-desc: #a3a3a3;
+  --cr-text-muted: #787878;
+  --cr-text-subtle: #525252;
+
+  /* 失效行语义色阶（与有效态 #ffffff / #d4d4d4 明显拉开对比） */
+  --cr-inactive-title: #6b6b70;
+  --cr-inactive-secondary: #58585e;
+  --cr-inactive-muted: #48484e;
+
+  /* 标签与状态胶囊 */
+  --cr-chip-bg: rgba(255, 255, 255, 0.06);
+  --cr-chip-border: rgba(255, 255, 255, 0.09);
+  --cr-chip-text: #d4d4d4;
+
+  --cr-badge-active-bg: rgba(255, 255, 255, 0.085);
+  --cr-badge-active-border: rgba(255, 255, 255, 0.16);
+  --cr-badge-active-text: #fafafa;
+  --cr-badge-active-dot: #fafafa;
+  --cr-badge-active-dot-glow: none;
+
+  --cr-badge-muted-bg: rgba(255, 255, 255, 0.025);
+  --cr-badge-muted-border: rgba(255, 255, 255, 0.06);
+  --cr-badge-muted-text: #606066;
+  --cr-badge-muted-dot: #44444a;
+
+  --cr-badge-warn-bg: rgba(245, 158, 11, 0.11);
+  --cr-badge-warn-border: rgba(245, 158, 11, 0.22);
+  --cr-badge-warn-text: #fbbf24;
+
+  /* 浮层（Modal / Popover）纯中性深色表面 */
+  --cr-overlay-bg: #141414;
+  --cr-overlay-border: #2a2a2a;
+  --cr-overlay-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.45);
+
+  /* 面值进度条 */
+  --cr-progress-track: rgba(255, 255, 255, 0.09);
+  --cr-progress-track-muted: rgba(255, 255, 255, 0.035);
+  --cr-progress-fill: #fafafa;
+}
+
+.coupon-records-page {
+  color: var(--cr-text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* 外层主卡片容器（与个人中心背景框保持一致的 8px 圆角） */
+.cr-card {
+  border-radius: 8px;
+  border: 1px solid var(--cr-card-border);
+  background: var(--cr-card-bg);
+  box-shadow: var(--cr-card-shadow);
+  overflow: hidden;
+}
+
+/* 列表行（扁平化直接落在主卡片内，用发丝线分隔，消除大框套小框） */
+.cr-row {
+  transition: background-color 0.15s ease;
+}
+
+.cr-row + .cr-row {
+  border-top: 1px solid var(--cr-divider);
+}
+
+.cr-row--active:hover {
+  background: var(--cr-row-hover);
+}
+
+/* 已失效 / 已耗尽 / 已入账条目：下沉底色 + 低对比灰度，与有效条目一目了然区分 */
+.cr-row--inactive {
+  background: var(--cr-row-inactive-bg);
+}
+
+.cr-row--inactive:hover {
+  background: var(--cr-row-inactive-hover);
+}
+
+.cr-row--inactive .cr-item-title,
+.cr-row--inactive .cr-rem-value {
+  color: var(--cr-inactive-title);
+}
+
+.cr-row--inactive .cr-desc,
+.cr-row--inactive .cr-hint {
+  color: var(--cr-inactive-muted);
+}
+
+.cr-row--inactive .cr-hint-strong,
+.cr-row--inactive .cr-hint-link {
+  color: var(--cr-inactive-secondary);
+}
+
+.cr-row--inactive .cr-hint-link:hover {
+  color: var(--cr-inactive-title);
+}
+
+.cr-row--inactive .cr-chip {
+  opacity: 0.65;
+}
+
+.cr-row--inactive .cr-progress-track {
+  background: var(--cr-progress-track-muted);
+}
+
+/* 弹窗/标题图标小徽章与规则列表外框 */
+.cr-icon-badge {
+  border-radius: 8px;
+  border: 1px solid var(--cr-box-border);
+  background: var(--cr-box-bg);
+}
+
+.cr-modal-list {
+  border-radius: 8px;
+  border: 1px solid var(--cr-divider);
+  overflow: hidden;
+}
+
+.cr-divider-top {
+  border-top: 1px solid var(--cr-divider);
+}
+
+.cr-split-col {
+  border-top: 1px solid var(--cr-divider);
+}
+
+@media (min-width: 768px) {
+  .cr-split-col {
+    border-top: 0;
+    border-left: 1px solid var(--cr-divider);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cr-coupon-quota-col {
+    border-top: 0;
+  }
+}
+
+/* ========================
+   shadcn/ui 标准字号层级
+   ======================== */
+
+/* 1. 模块卡片主标题 (15px semibold) */
+.cr-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--cr-text-primary);
+}
+
+.cr-section-icon {
+  font-size: 15px;
+  color: var(--cr-text-muted);
+  flex-shrink: 0;
+}
+
+/* 2. 列表条目 / 子面板标题 (14px semibold) */
+.cr-item-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cr-text-primary);
+}
+
+/* 3. 额度汇总指标 */
+.cr-metric-label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--cr-text-desc);
+}
+
+.cr-metric-value {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-text-primary);
+}
+
+.cr-metric-total {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-text-muted);
+}
+
+.cr-metric-hint {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--cr-text-muted);
+}
+
+/* 4. 说明文字 / 正文描述 (13px) */
+.cr-desc {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--cr-text-desc);
+}
+
+/* 5. 提示文字 / 辅助元数据 (12px) */
+.cr-hint {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--cr-text-muted);
+}
+
+.cr-hint-strong {
+  color: var(--cr-text-secondary);
+  font-weight: 500;
+}
+
+.cr-hint-link {
+  color: var(--cr-text-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.cr-hint-link:hover {
+  color: var(--cr-text-primary);
+}
+
+.cr-copy-icon {
+  font-size: 12px;
+  color: var(--cr-text-muted);
+  transition: color 0.15s ease;
+}
+
+.cr-copy-icon:hover {
+  color: var(--cr-text-primary);
+}
+
+/* 卡券右侧剩余可用金额/次数突出数值 (14px tabular-nums) */
+.cr-rem-value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-text-primary);
+}
+
+/* ========================
+   标签、徽标与模型胶囊
+   ======================== */
+
+.cr-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--cr-chip-bg);
+  border: 1px solid var(--cr-chip-border);
+  color: var(--cr-text-desc);
+}
+
+.cr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cr-badge--active {
+  background: var(--cr-badge-active-bg);
+  border: 1px solid var(--cr-badge-active-border);
+  color: var(--cr-badge-active-text);
+}
+
+.cr-badge--muted {
+  background: var(--cr-badge-muted-bg);
+  border: 1px solid var(--cr-badge-muted-border);
+  color: var(--cr-badge-muted-text);
+}
+
+.cr-badge--warn {
+  padding: 1px 7px;
+  background: var(--cr-badge-warn-bg);
+  border: 1px solid var(--cr-badge-warn-border);
+  color: var(--cr-badge-warn-text);
+}
+
+.cr-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.cr-badge-dot--active {
+  background: var(--cr-badge-active-dot);
+  box-shadow: var(--cr-badge-active-dot-glow);
+}
+
+.cr-badge-dot--muted {
+  background: var(--cr-badge-muted-dot);
+}
+
+.cr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  background: var(--cr-chip-bg);
+  border: 1px solid var(--cr-chip-border);
+  color: var(--cr-chip-text);
+}
+
+.cr-chip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--cr-text-muted);
+  flex-shrink: 0;
+}
+
+/* ========================
+   输入框、按钮与分段筛选器
+   ======================== */
+
+.cr-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cr-input-icon {
+  position: absolute;
+  left: 10px;
+  font-size: 13px;
+  color: var(--cr-text-muted);
+  pointer-events: none;
+}
+
+.cr-input-clear {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--cr-text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cr-input-clear:hover {
+  color: var(--cr-text-primary);
+  background: var(--cr-chip-bg);
+}
+
+.cr-input {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--cr-input-bg);
+  border: 1px solid var(--cr-input-border);
+  color: var(--cr-text-primary);
+  font-size: 13px;
+  line-height: 20px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cr-input--compact {
+  height: 30px;
+  font-size: 12.5px;
+}
+
+.cr-input--with-icon {
+  padding-left: 30px;
+}
+
+.cr-input--clearable {
+  padding-right: 28px;
+}
+
+.cr-input::placeholder {
+  color: var(--cr-text-muted);
+}
+
+.cr-input:hover {
+  border-color: var(--cr-input-border-hover);
+}
+
+.cr-input:focus {
+  outline: none;
+  background: var(--cr-input-bg-focus);
+  border-color: var(--cr-input-border-focus);
+  box-shadow: 0 0 0 3px var(--cr-input-ring);
+}
+
+/* 主实心按钮（统一覆盖启用态与禁用态，消除深色禁用态发白刺眼问题） */
+.cr-btn-primary.ant-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--cr-btn-pri-bg) !important;
+  color: var(--cr-btn-pri-text) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.cr-btn-primary--compact.ant-btn {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.cr-btn-primary.ant-btn:not(:disabled):not(.ant-btn-disabled):hover {
+  background: var(--cr-btn-pri-bg-hover) !important;
+  color: var(--cr-btn-pri-text) !important;
+}
+
+.cr-btn-primary.ant-btn:disabled,
+.cr-btn-primary.ant-btn.ant-btn-disabled {
+  background: var(--cr-btn-pri-dis-bg) !important;
+  color: var(--cr-btn-pri-dis-text) !important;
+  border-color: var(--cr-btn-pri-dis-border) !important;
+}
+
+/* 头部描边次按钮（对齐参考图右上角 Mark all as read 按钮质感） */
+.cr-btn-outline,
+.cr-btn-outline.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--cr-btn-out-text);
+  background: var(--cr-btn-out-bg);
+  border: 1px solid var(--cr-btn-out-border);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.cr-btn-outline:hover,
+.cr-btn-outline.ant-btn:not(:disabled):hover {
+  background: var(--cr-btn-out-bg-hover);
+  border-color: var(--cr-btn-out-border-hover);
+  color: var(--cr-text-primary);
+}
+
+.cr-btn-outline:active {
+  transform: scale(0.985);
+}
+
+/* 卡片内胶囊操作按钮（对齐参考图卡片内 View workspace / Open kanban 按钮质感） */
+.cr-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--cr-btn-sec-text);
+  background: var(--cr-btn-sec-bg);
+  border: 1px solid var(--cr-btn-sec-border);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.cr-btn-secondary:hover {
+  background: var(--cr-btn-sec-bg-hover);
+  border-color: var(--cr-btn-sec-border-hover);
+  color: var(--cr-text-primary);
+}
+
+.cr-btn-secondary:active {
+  transform: scale(0.985);
+}
+
+.cr-row--inactive .cr-btn-secondary {
+  background: var(--cr-btn-muted-bg);
+  border-color: var(--cr-btn-muted-border);
+  color: var(--cr-btn-muted-text);
+}
+
+.cr-row--inactive .cr-btn-secondary:hover {
+  background: var(--cr-btn-muted-bg-hover);
+  border-color: var(--cr-btn-muted-border-hover);
+  color: var(--cr-text-primary);
+}
+
+.cr-btn-renew {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+/* 分段胶囊筛选组（对齐参考图 All (5) | Unread (3) | Read (2)） */
+.cr-seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--cr-seg-bg);
+  border: 1px solid var(--cr-seg-border);
+}
+
+.cr-seg-btn {
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cr-text-desc);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cr-seg-btn:hover:not(.is-active) {
+  color: var(--cr-text-primary);
+  background: var(--cr-seg-hover-bg);
+}
+
+.cr-seg-btn.is-active {
+  background: var(--cr-seg-active-bg);
+  border-color: var(--cr-seg-active-border);
+  box-shadow: var(--cr-seg-active-shadow);
+  color: var(--cr-text-primary);
+  font-weight: 600;
+}
+
+/* 近3天失效/耗尽过滤开关胶囊（自定义无系统色偏 shadcn 勾选框） */
+.cr-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--cr-seg-bg);
+  border: 1px solid var(--cr-seg-border);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--cr-text-desc);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cr-check-pill:hover {
+  border-color: var(--cr-seg-active-border);
+  color: var(--cr-text-primary);
+}
+
+.cr-check-pill.is-checked {
+  background: var(--cr-seg-active-bg);
+  border-color: var(--cr-seg-active-border);
+  color: var(--cr-text-primary);
+}
+
+.cr-check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--cr-text-muted);
+  background: transparent;
+  color: transparent;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cr-check-pill.is-checked .cr-check-box {
+  background: var(--cr-btn-pri-bg);
+  border-color: var(--cr-btn-pri-bg);
+  color: var(--cr-btn-pri-text);
+}
+
+/* ========================
+   浮层（Modal / Popover）纯中性深浅色对齐
+   ======================== */
+
+.cr-modal-surface.ant-modal-container {
+  background: var(--cr-overlay-bg) !important;
+  border: 1px solid var(--cr-overlay-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--cr-overlay-shadow) !important;
+}
+
+.cr-modal-header.ant-modal-header {
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+
+.cr-popover-surface.ant-popover-container {
+  background: var(--cr-overlay-bg) !important;
+  border: 1px solid var(--cr-overlay-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--cr-overlay-shadow) !important;
+}
+
+/* ========================
+   面值与额度进度条 (shadcn 纤细高对比规格)
+   ======================== */
+
+.cr-progress-track {
+  width: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+  background: var(--cr-progress-track);
+}
+
+/* 顶部汇总面板进度条：5px 精致高度 */
+.cr-progress-track--summary {
+  height: 5px;
+}
+
+/* 卡券明细条目面值进度条：4px 纤细高度 */
+.cr-progress-track--item {
+  height: 4px;
+}
+
+.cr-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--cr-progress-fill);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}

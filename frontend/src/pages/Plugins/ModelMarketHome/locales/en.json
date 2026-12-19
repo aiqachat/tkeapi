@@ -1,0 +1,97 @@
+{
+  "header": {
+    "search": "Search the marketplace",
+    "placeholder": "Search by model name, ID or MID",
+    "navigation": "Main navigation",
+    "theme": "Switch theme",
+    "language": "Switch language",
+    "account": "Open dashboard for {{name}}",
+    "login": "Sign in",
+    "register": "Sign up",
+    "openMenu": "Open navigation menu",
+    "menu": "Site navigation"
+  },
+  "hero": {
+    "summary": "Models with price changes in the last 24 hours: <strong>{{down}} down</strong>, {{up}} up.",
+    "description": "Explore public model discounts, current prices and recent price changes.",
+    "viewAll": "View all prices",
+    "trend": "Price change trend",
+    "selectModel": "Select a model to chart",
+    "details": "Model details"
+  },
+  "rankings": "Market rankings",
+  "updated": "Updated {{time}}",
+  "board": {
+    "all": "Model prices",
+    "down": "Biggest 24h price drops",
+    "up": "Biggest 24h price increases",
+    "recent": "Recent price changes",
+    "favorites": "My watchlist"
+  },
+  "viewBoard": "View full list: {{board}}",
+  "column": {
+    "time": "Time of change",
+    "model": "Model",
+    "price": "Unit price",
+    "previous": "Previous discount",
+    "next": "New discount",
+    "rank": "Rank",
+    "baseline": "Discount 24h ago",
+    "discount": "Current discount",
+    "change": "24h change",
+    "trend": "Price change trend",
+    "watch": "Watchlist"
+  },
+  "category": { "label": "Model type", "all": "All", "video": "Video", "chat": "Chat", "image": "Image" },
+  "view": { "label": "Display mode", "list": "List", "grid": "Cards" },
+  "lastWeek": "Last 7 days",
+  "search": "Search models",
+  "searchPlaceholder": "Model name or API ID",
+  "allPrices": "All prices",
+  "watch": {
+    "add": "Add {{name}} to watchlist",
+    "remove": "Remove {{name}} from watchlist"
+  },
+  "discount": {
+    "free": "Free",
+    "rate": "{{percent}}% of list price",
+    "becamePaid": "Previously free",
+    "noBaseline": "No comparable discount from 24 hours ago, or the model was free.",
+    "trend": "Recorded price moved from {{first}} to {{last}}"
+  },
+  "state": {
+    "noTrend": "Trend unavailable",
+    "signInTitle": "Sign in to access the model portal",
+    "signIn": "Sign in",
+    "forbiddenTitle": "Access to the model portal is restricted",
+    "forbiddenDetail": "Your administrator role does not have access to market prices on this page.",
+    "dashboard": "Back to dashboard",
+    "loginRequired": "Sign in to view model prices.",
+    "forbidden": "Your account does not have access to these prices.",
+    "disabled": "The marketplace is disabled. There are no public prices to display.",
+    "unavailable": "The model portal is currently unavailable.",
+    "stale": "Prices could not be refreshed. Showing the last available prices.",
+    "fetchError": "Prices are temporarily unavailable.",
+    "retry": "Retry",
+    "loading": "Loading…",
+    "noData": "No data available",
+    "noChanges": "No price changes in the last 7 days",
+    "noRanked": "No models on this list",
+    "noMatches": "No matching models",
+    "emptyWatchlist": "Select the star beside a model to add it to your watchlist",
+    "emptyMarket": "No prices available"
+  },
+  "contact": {
+    "title": "Business inquiries",
+    "nav": "Contact us",
+    "open": "Open link",
+    "email": "Send email",
+    "copy": "Copy account",
+    "copied": "Account copied",
+    "copyFailed": "Copy failed. Please copy the account manually."
+  },
+  "footer": {
+    "links": "Footer links",
+    "legal": "Legal information"
+  }
+}

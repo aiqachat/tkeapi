@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<!--
+  tkeapi (tokensbyte) opensource
+  © 2026 tkeapi.com
+  @copyright      Copyright netbcloud/wstianxia 
+  @license        AGPL-3.0 (https://www.tkeapi.com/)
+-->
+
+<html lang="{{ default_language | default(value='zh-CN') }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ seo.meta_title | default(value="Tkeapi") }}{% endblock %}</title>
+<meta name="description" content="{% block meta_desc %}{{ seo.meta_description | default(value="统一 AI 模型 API 接入平台，一个接口调用数百个主流大模型") }}{% endblock %}">
+<meta name="keywords" content="{{ seo.meta_keywords | default(value="AI,API,大模型,GPT,Claude,DeepSeek") }}">
+<meta name="robots" content="index, follow">
+{% if favicon_href | length > 0 %}
+<link rel="icon" href="{{ favicon_href }}">
+{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% if style and style.current_style == "fai_art" %}
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@400;500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+{% endif %}
+<style>
+:root {
+  /* Colors */
+  --bg-primary: #000000;
+  --bg-secondary: #09090b;
+  --bg-card: rgba(255, 255, 255, 0.02);
+  --bg-nav: rgba(0, 0, 0, 0.75);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+
+  --brand-primary: #6366f1;
+  --brand-secondary: #4f46e5;
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1, #3b82f6);
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --max-width: 1200px;
+  --nav-height: 64px;
+
+  /* Effects */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.8);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.8), 0 2px 4px -1px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.9), 0 4px 6px -2px rgba(0, 0, 0, 0.9);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --bg-primary: #fafafa;
+  --bg-secondary: #f4f4f5;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-nav: rgba(255, 255, 255, 0.75);
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #a1a1aa;
+
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.15);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+{% if style and style.current_style %}
+  {% if style.current_style == "tech" %}
+  :root {
+    --brand-primary: #06b6d4;
+    --brand-secondary: #0891b2;
+    --brand-gradient: linear-gradient(135deg, #0891b2, #06b6d4, #10b981);
+    --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.15);
+    --font-sans: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+  body {
+    background-image: radial-gradient(rgba(128,128,128,0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  /* Reset roundings for terminal style */
+  code, .hdr-logo img, .hdr-search input, .hdr-nav a, .btn-s, .btn-primary, .btn-icon, .mob-btn, .hero-btns .btn-big, .code-wrap, .feat-card, .feat-card .ic, .qnav-card, .qnav-card .arr, .mod-wrap, .tag, .mod-note, .ct-item, .ct-item .ci, .soc-a, .hdr-search-mob input, .hf-search input, .hf-filter-item, .hf-filter-item img, .hf-filter-count, .hf-card, .hf-card-icon img, .hf-card-tag, .hf-copy-btn, .md-header, .md-logo, .md-logo img, .md-mid, .md-tag, .md-desc, .md-table-container, .md-copy-btn, .md-not-found a, .playground-container, .playground-tab, .playground-btn, .price-ticket, .action-btn, .spec-card, .spec-icon, .spec-icon svg, .side-spec-value img, .spec-info span, .playground-pre, .playground-pre code {
+    border-radius: 0px !important;
+  }
+  .hdr {
+    border-bottom: 1px solid var(--brand-primary) !important;
+  }
+  {% elif style.current_style == "dark_gradient" %}
+  :root {
+    --brand-primary: #ec4899;
+    --brand-secondary: #d946ef;
+    --brand-gradient: linear-gradient(135deg, #8b5cf6, #d946ef, #ec4899);
+    --shadow-glow: 0 0 20px rgba(236, 72, 153, 0.15);
+  }
+  body {
+    background-image: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+                      radial-gradient(circle at 20% 85%, rgba(236, 72, 153, 0.08) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+  /* Make Header a floating capsule glassmorphism bar */
+  .hdr {
+    top: 16px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 32px) !important;
+    max-width: var(--max-width) !important;
+    height: 58px !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(9, 9, 11, 0.72) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 30px rgba(236, 72, 153, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  [data-theme="light"] .hdr {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+  }
+  .hdr.hidden {
+    transform: translate(-50%, -125%) !important;
+  }
+  .hdr-in {
+    padding: 0 20px !important;
+    height: 100% !important;
+  }
+  .hdr-nav a, .btn-s {
+    border-radius: 9999px !important;
+  }
+  /* Style capsule active state */
+  .hdr-nav a.on {
+    background: var(--brand-gradient) !important;
+    color: #fff !important;
+  }
+  .ftr {
+    background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(236, 72, 153, 0.03) 100%) !important;
+    border-top: 1px solid rgba(236, 72, 153, 0.1) !important;
+  }
+  {% elif style.current_style == "fai_art" %}
+  {% include "styles/fai_art/_chrome_styles.html" %}
+  {% endif %}
+{% endif %}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background-color:var(--bg-primary);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh;display:flex;flex-direction:column;transition:background-color var(--transition-normal), color var(--transition-normal)}
+a{color:var(--brand-secondary);text-decoration:none;transition:color var(--transition-fast)}
+a:hover{color:var(--brand-primary)}
+code{font-family:'JetBrains Mono','Fira Code',monospace;background:rgba(128,128,128,0.15);color:var(--brand-primary);padding:3px 6px;border-radius:6px;font-size:13px;border:1px solid rgba(128,128,128,0.2)}
+[data-theme="light"] code{background:rgba(0, 0, 0, 0.05);color:#0060df}
+strong{color:var(--text-primary);font-weight:600}
+.wrap{max-width:var(--max-width);margin:0 auto;padding:0 24px;width:100%;position:relative;z-index:10}
+.main-content{flex:1}
+
+/* ── Header Navbar ── */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--nav-height);background:var(--bg-nav);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-color);z-index:100;transition:transform var(--transition-normal), background var(--transition-normal), border-color var(--transition-normal)}
+.hdr.hidden {transform:translateY(-100%)}
+.hdr-in{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;padding:0 24px;height:100%;gap:24px}
+.hdr-logo{display:flex;align-items:center;gap:12px;color:var(--text-primary)!important;font-weight:700;font-size:1.125rem;letter-spacing:-0.025em;white-space:nowrap}
+.hdr-logo img{height:24px;border-radius:4px;object-fit:contain}
+.hdr-search{flex:1;max-width:320px;position:relative;display:none}
+@media(min-width:992px){.hdr-search{display:block}}
+.hdr-search input{width:100%;background:rgba(0,0,0,0.2);border:1px solid var(--border-color);border-radius:6px;padding:6px 12px 6px 32px;color:var(--text-primary);font-size:13px;outline:none;transition:all var(--transition-fast)}
+[data-theme="light"] .hdr-search input{background:rgba(255,255,255,0.8)}
+.hdr-search input:focus{border-color:var(--brand-primary);box-shadow:var(--shadow-glow)}
+.hdr-search input::placeholder{color:var(--text-muted)}
+.hdr-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:var(--text-muted)}
+.hdr-menu{display:flex;align-items:center;margin-left:auto;gap:16px}
+.hdr-nav{display:flex;gap:4px}
+.hdr-nav a{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;font-size:14px;font-weight:500;color:var(--text-secondary);transition:all var(--transition-fast)}
+.hdr-nav a:hover,.hdr-nav a.on{color:var(--text-primary);background:rgba(128,128,128,0.1)}
+.hdr-sep{width:1px;height:24px;background:var(--border-color);margin:0 4px}
+.hdr-act{display:flex;gap:12px;align-items:center}
+.btn-s{display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:9999px;font-size:14px;font-weight:500;transition:all var(--transition-fast);white-space:nowrap}
+.btn-ghost{color:var(--text-secondary);background:transparent;border:none}
+.btn-ghost:hover{color:var(--text-primary);background:rgba(128,128,128,0.05)}
+.btn-primary{background:var(--brand-primary);color:#fff!important;border:none}
+.btn-primary:hover{filter:brightness(0.9);transform:translateY(-1px)}
+.btn-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:none;background:transparent;border-radius:50%;color:var(--text-secondary);cursor:pointer;transition:all var(--transition-fast)}
+.btn-icon:hover{background:rgba(128,128,128,0.1);color:var(--text-primary)}
+.btn-icon svg{width:18px;height:18px;fill:currentColor}
+.hdr-avatar-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 50% !important; overflow: hidden; background: var(--brand-primary); color: #fff !important; width: 36px; height: 36px; transition: transform var(--transition-fast), box-shadow var(--transition-fast); box-shadow: var(--shadow-sm); }
+.hdr-avatar-link:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); filter: brightness(1.1); }
+.hdr-user-meta, .hdr-logout-btn, .hdr-tool-text, .hdr-tool-chevron, .hdr-drawer-foot { display: none; }
+.hdr-act[style*="display: none"] { display: none !important; }
+
+/* Mobile Menu Button */
+.mob-btn{display:none;background:none;border:none;color:var(--text-primary);cursor:pointer;padding:8px;z-index:1000}
+.mob-btn span{display:block;width:20px;height:2px;background:currentColor;margin:4px 0;transition:transform var(--transition-fast);border-radius:1px}
+.hdr-search-mob{display:none}
+
+/* ── Sub Page Hero ── */
+.pg-hero{padding:calc(var(--nav-height) + 40px) 0 40px;text-align:left;border-bottom:1px solid var(--border-color);background:var(--bg-secondary);transition:background-color var(--transition-normal)}
+.pg-hero h1{font-size:32px;font-weight:800;margin-bottom:12px;letter-spacing:-0.5px;color:var(--text-primary)}
+.pg-hero p{color:var(--text-secondary);font-size:16px;max-width:600px}
+
+/* ── Models Table ── */
+.mod-sec{padding:40px 0 80px}
+.mod-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow-md)}
+.mod-tbl{width:100%;border-collapse:collapse}
+.mod-tbl th{text-align:left;padding:14px 20px;font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;background:rgba(128,128,128,0.05);border-bottom:1px solid var(--border-color)}
+.mod-tbl td{padding:14px 20px;font-size:14px;border-bottom:1px solid var(--border-color);color:var(--text-secondary)}
+.mod-tbl tr:last-child td{border-bottom:none}
+.mod-tbl tbody tr:hover td{background:rgba(128,128,128,0.05)}
+.mod-name{font-weight:600;color:var(--text-primary);font-size:15px}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;background:rgba(128,128,128,0.1);color:var(--text-secondary);border:1px solid var(--border-color)}
+.mod-note{margin-top:24px;padding:16px;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border-color);font-size:14px;color:var(--text-muted)}
+.empty-h{text-align:center;color:var(--text-muted);padding:48px 0!important}
+
+/* ── Contact ── */
+.ct-sec{padding:40px 0 80px}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.ct-info{display:flex;flex-direction:column;gap:16px}
+.ct-item{display:flex;gap:16px;padding:20px;border-radius:12px;background:var(--bg-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-color);box-shadow:var(--shadow-sm);transition:all var(--transition-normal)}
+.ct-item:hover{border-color:var(--border-hover);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.ct-item .ci{font-size:20px;flex-shrink:0;width:40px;height:40px;background:rgba(128,128,128,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-primary)}
+.ct-item strong{display:block;color:var(--text-primary);font-size:15px;font-weight:600;margin-bottom:4px}
+.ct-item p{color:var(--text-secondary);font-size:14px;margin:0;line-height:1.5}
+.soc h3{font-size:18px;font-weight:700;margin-bottom:16px;color:var(--text-primary)}
+.soc-grid{display:flex;flex-wrap:wrap;gap:10px}
+.soc-a{padding:8px 16px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-secondary);transition:all var(--transition-fast);box-shadow:var(--shadow-sm)}
+.soc-a:hover{border-color:var(--brand-secondary);color:var(--brand-secondary);background:rgba(128,128,128,0.05);transform:translateY(-1px)}
+
+/* ── About ── */
+.ab-sec{padding:40px 0 80px}
+.ab-body{max-width:800px;margin:0 auto;font-size:16px;line-height:1.8;color:var(--text-secondary)}
+.ab-body h2{font-size:26px;color:var(--text-primary);margin:36px 0 16px;font-weight:800;letter-spacing:-0.5px}
+.ab-body h3{font-size:20px;color:var(--text-primary);margin:24px 0 12px;font-weight:700}
+.ab-body p{margin-bottom:16px}
+.ab-body ul,.ab-body ol{margin:0 0 16px 20px}
+.ab-body li{margin-bottom:8px}
+
+/* ── Footer ── */
+.ftr{border-top:1px solid var(--border-color);padding:48px 0 0;margin-top:auto;background:var(--bg-secondary);transition:background-color var(--transition-normal), border-color var(--transition-normal)}
+.ftr-in{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+.ftr-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:32px}
+.ftr-brand{max-width:360px}
+.ftr-brand b{font-size:18px;color:var(--text-primary);display:block;margin-bottom:12px;letter-spacing:-0.5px;font-weight:800}
+.ftr-brand p{color:var(--text-secondary);font-size:14px;line-height:1.6}
+.ftr-brand .ftr-meta{margin-top:12px;color:var(--text-muted);font-size:13px;line-height:1.5}
+.ftr-brand .ftr-meta p{margin:0 0 4px;color:var(--text-muted);font-size:13px}
+.ftr-links{display:flex;gap:48px;flex-wrap:wrap}
+.ftr-col{min-width:140px;max-width:240px}
+.ftr-col h4{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:16px;letter-spacing:0.5px;text-transform:uppercase}
+.ftr-col a{display:block;font-size:14px;color:var(--text-secondary);margin-bottom:10px;transition:color var(--transition-fast);font-weight:500}
+.ftr-col a:hover{color:var(--text-primary)}
+.ftr-col p{color:var(--text-secondary);font-size:14px;line-height:1.6;margin:0}
+.ftr-btm{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:20px 0;border-top:1px solid var(--border-color);font-size:13px;color:var(--text-muted);text-align:left}
+.ftr-btm a{color:var(--text-secondary);font-weight:500;transition:color var(--transition-fast);white-space:nowrap}
+.ftr-btm a:hover{color:var(--text-primary)}
+.ftr-btm>span:only-child{margin:0 auto}
+
+/* ── Responsive ── */
+@media(max-width:992px){
+  .ftr-top{flex-direction:column;gap:32px}
+  .ftr-links{flex-wrap:wrap;gap:32px}
+}
+@media(max-width:768px){
+  .hdr-in{justify-content:space-between}
+  .hdr-menu{
+    position:fixed;
+    top:calc(var(--nav-height) + var(--portal-notice-h, 0px));
+    left:0;
+    right:0;
+    bottom:0;
+    background:var(--bg-primary);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    flex-direction:column;
+    padding:24px 20px calc(32px + env(safe-area-inset-bottom, 0px));
+    z-index:999;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:18px;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(-8px);
+    transition:opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  .hdr-menu.open,
+  .hdr.menu-open .hdr-menu,
+  .navbar.menu-open .hdr-menu{
+    opacity:1 !important;
+    pointer-events:auto !important;
+    transform:translateY(0) !important;
+  }
+  .hdr-nav{flex-direction:column;gap:8px}
+  .hdr-nav a{padding:10px 14px;font-size:15px;display:flex;align-items:center}
+  .hdr-sep{display:none}
+  .hdr-act{flex-direction:column;gap:10px;margin-top:8px}
+  .hdr-act .btn-s{width:100%;height:42px;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .mob-btn{display:flex;flex-direction:column;justify-content:center;align-items:center;width:40px;height:40px;padding:0;margin-left:auto}
+  .mob-btn span{display:block;width:20px;height:2px;background:currentColor;margin:3px 0;transition:transform 0.25s ease, opacity 0.25s ease;border-radius:1px;transform-origin:center}
+  .mob-btn.active span:nth-child(1),
+  .hdr.menu-open .mob-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .mob-btn.active span:nth-child(2),
+  .hdr.menu-open .mob-btn span:nth-child(2){opacity:0;transform:scaleX(0)}
+  .mob-btn.active span:nth-child(3),
+  .hdr.menu-open .mob-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  body.portal-menu-locked{overflow:hidden !important;touch-action:none}
+  .hdr-search-mob{display:block;position:relative;width:100%;margin-bottom:4px}
+  .hdr-search-mob input{width:100%;background:rgba(0,0,0,0.06);border:1px solid var(--border-color);border-radius:6px;padding:10px 12px 10px 36px;color:var(--text-primary);font-size:14px;outline:none}
+  [data-theme="light"] .hdr-search-mob input{background:rgba(255,255,255,0.8)}
+  .hdr-search-mob svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:var(--text-muted)}
+  .ct-grid{grid-template-columns:1fr}
+  .ftr-btm{flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .pg-hero{padding:calc(var(--nav-height) + 24px) 0 32px}
+}
+
+/* ── Global border-radius override to exactly 5px ── */
+code, .lang-dropdown-menu, .lang-dropdown-menu a, .hdr-logo img, .hdr-search input, .hdr-nav a, .btn-s, .btn-primary, .btn-icon, .mob-btn, .hero-btns .btn-big, .code-wrap, .feat-card, .feat-card .ic, .qnav-card, .qnav-card .arr, .mod-wrap, .tag, .mod-note, .ct-item, .ct-item .ci, .soc-a, .hdr-search-mob input, .hf-search input, .hf-filter-item, .hf-filter-item img, .hf-filter-count, .hf-card, .hf-card-icon img, .hf-card-tag, .hf-copy-btn, .md-header, .md-logo, .md-logo img, .md-mid, .md-tag, .md-desc, .md-table-container, .md-copy-btn, .md-not-found a, .playground-container, .playground-tab, .playground-btn, .price-ticket, .action-btn, .spec-card, .spec-icon, .spec-icon svg, .side-spec-value img, .spec-info span, .playground-pre, .playground-pre code {
+  border-radius: 5px !important;
+}
+body.dark .invert-dark,
+[data-theme="dark"] .invert-dark {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* ── Theme Switch & Segmented Switch ── */
+.theme-segmented-switch,
+.hdr-theme-toggle-mob {
+  display: none !important;
+}
+.hdr-theme-toggle-desk {
+  display: inline-flex !important;
+}
+
+@media (max-width: 768px) {
+  .hdr-theme-toggle-desk {
+    display: none !important;
+  }
+  .theme-segmented-switch,
+  .hdr-theme-toggle-mob {
+    display: flex !important;
+  }
+  .hdr-tools {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 4px 0 !important;
+  }
+  .hdr-tools .lang-dropdown {
+    width: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+  .hdr-tools .lang-dropdown-btn {
+    width: 100% !important;
+    height: 44px !important;
+    padding: 0 14px !important;
+    border-radius: 12px !important;
+    background: rgba(0, 0, 0, 0.04) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    color: inherit !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+  }
+  [data-theme="dark"] .hdr-tools .lang-dropdown-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  .hdr-tools .lang-dropdown-btn .hdr-tool-text {
+    display: block !important;
+    flex: 1 !important;
+    text-align: left !important;
+    font-size: 14px !important;
+    font-weight: 550 !important;
+    white-space: nowrap !important;
+  }
+  .hdr-tools .lang-dropdown-btn .hdr-tool-chevron {
+    display: inline-flex !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin-left: auto !important;
+    opacity: 0.6 !important;
+  }
+  .hdr-tools .lang-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    z-index: 1000 !important;
+  }
+}
+
+/* 保护描边 SVG 避免被全局 .btn-icon svg { fill: currentColor; } 强行填成实心黑圆 */
+svg.lang-globe-icon,
+svg.lang-globe-icon *,
+.theme-seg-btn svg.seg-icon,
+.theme-seg-btn svg.seg-icon * {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
+.theme-segmented-switch {
+  position: relative;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme="dark"] .theme-segmented-switch {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.theme-segmented-switch .theme-switch-slider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+  transform: translateX(0);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-theme="dark"] .theme-segmented-switch .theme-switch-slider {
+  transform: translateX(100%);
+  background: #27272a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.theme-seg-btn {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+.theme-seg-btn:active {
+  transform: scale(0.97);
+}
+.theme-seg-btn .seg-icon {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease;
+}
+html:not([data-theme="dark"]) .theme-seg-btn[data-theme-val="light"] {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+html:not([data-theme="dark"]) .theme-seg-btn[data-theme-val="light"] .seg-icon {
+  transform: rotate(20deg) scale(1.1);
+  stroke: var(--text-primary);
+}
+html[data-theme="dark"] .theme-seg-btn[data-theme-val="dark"] {
+  color: #ffffff;
+  font-weight: 650;
+}
+html[data-theme="dark"] .theme-seg-btn[data-theme-val="dark"] .seg-icon {
+  transform: rotate(-15deg) scale(1.1);
+  stroke: #ffffff;
+}
+
+/* ── Language Dropdown ── */
+.lang-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.lang-dropdown-btn {
+  cursor: pointer;
+}
+.lang-dropdown-btn .lang-globe-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.lang-dropdown-btn .hdr-tool-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lang-dropdown.open .lang-dropdown-btn .hdr-tool-chevron {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 769px) {
+  .theme-segmented-switch,
+  .hdr-theme-toggle-mob {
+    display: none !important;
+  }
+  .hdr-theme-toggle-desk {
+    display: inline-flex !important;
+  }
+  .hdr-tools {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-left: 8px !important;
+    width: auto !important;
+  }
+  .hdr-tools .lang-dropdown {
+    display: inline-block !important;
+    width: auto !important;
+  }
+  .hdr-tools .lang-dropdown-btn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .hdr-tools .lang-dropdown-btn .hdr-tool-text,
+  .hdr-tools .lang-dropdown-btn .hdr-tool-chevron {
+    display: none !important;
+  }
+}
+.lang-dropdown-menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  padding: 5px;
+  min-width: 140px;
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
+  pointer-events: none;
+}
+.lang-dropdown.open .lang-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.lang-dropdown-menu a,
+.lang-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all var(--transition-fast);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--text-muted);
+  font-family: monospace;
+  flex-shrink: 0;
+}
+.lang-item-label {
+  flex: 1;
+  white-space: nowrap;
+}
+.lang-item-check {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lang-dropdown-menu a:hover,
+.lang-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+[data-theme="light"] .lang-dropdown-menu a:hover,
+[data-theme="light"] .lang-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+.lang-dropdown-menu a.active,
+.lang-item.active {
+  background: var(--brand-primary);
+  color: #ffffff !important;
+}
+.lang-item.active .lang-item-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+.lang-item.active .lang-item-check {
+  opacity: 1;
+  transform: scale(1);
+  color: #ffffff;
+}
+</style>
+{{ scripts.analytics | default(value="") | safe }}
+</head>
+<body{% if style and style.current_style == "fai_art" %} class="arts-art fai-art{% if current_page == 'home' or current_page == 'contact' or current_page == 'about' %} arts-art-home fai-art-home{% endif %}"{% endif %}>
+
+<header class="hdr">
+<div class="hdr-in">
+  <a href="{{ nav.logo_link | default(value="/home") | safe }}" class="hdr-logo">
+    {% if nav.logo_url %}<img src="{{ nav.logo_url | safe }}" alt="logo">{% endif %}
+    <span data-i18n-dynamic="{{ nav.logo_text | default(value="Tkeapi") }}">{{ nav.logo_text | default(value="Tkeapi") }}</span>
+  </a>
+  {% if nav.show_model_search | default(value=true) %}
+  <div class="hdr-search">
+    <svg viewBox="0 0 20 20"><path d="M12.9 14.32a8 8 0 1 1 1.41-1.41l5.35 5.33-1.42 1.42-5.33-5.34zM8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"></path></svg>
+    <input type="text" id="global-search-input" data-i18n-placeholder="search_placeholder" placeholder="搜索模型名称、ID或MID..." onkeydown="if(event.key === 'Enter') { var p = '{{ nav.marketplace_path | default(value="/models") | safe }}'; window.location.href = p + (p.indexOf('?') >= 0 ? '&' : '?') + 'q=' + encodeURIComponent(this.value.trim()); }">
+  </div>
+  {% endif %}
+  <div class="hdr-menu">
+    {% if nav.show_model_search | default(value=true) %}
+    <div class="hdr-search-mob">
+      <svg viewBox="0 0 20 20"><path d="M12.9 14.32a8 8 0 1 1 1.41-1.41l5.35 5.33-1.42 1.42-5.33-5.34zM8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"></path></svg>
+      <input type="text" data-i18n-placeholder="search_placeholder" placeholder="搜索模型名称、ID或MID..." onkeydown="if(event.key === 'Enter') { var p = '{{ nav.marketplace_path | default(value="/models") | safe }}'; window.location.href = p + (p.indexOf('?') >= 0 ? '&' : '?') + 'q=' + encodeURIComponent(this.value.trim()); }">
+    </div>
+    {% endif %}
+    <nav class="hdr-nav">
+      {% if nav.items %}{% for item in nav.items %}{% if item.enabled != false %}
+      <a href="{{ item.path | default(value='#') | safe }}"{% if current_page is defined and item.key is defined and current_page == item.key %} class="on"{% endif %}{% if item.target_blank is defined and item.target_blank %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        {% if item.icon %}
+          {{ item.icon | safe }}
+        {% else %}
+          <svg style="width:14px;height:14px;margin-right:2px;opacity:0.6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 11V9h4v2H8z" clip-rule="evenodd"></path></svg>
+        {% endif %}
+        <span data-i18n-dynamic="{{ item.label }}" data-key="{{ item.key | default(value='') }}">{{ item.label }}</span>
+      </a>
+      {% endif %}{% endfor %}{% endif %}
+    </nav>
+    <div class="hdr-tools">
+      <button class="btn-icon hdr-theme-toggle-desk" onclick="toggleTheme()" data-i18n-title="theme_toggle" title="切换主题">
+        <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"></path></svg>
+        <svg id="icon-moon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z"></path></svg>
+      </button>
+      <div class="theme-segmented-switch hdr-theme-toggle-mob" role="radiogroup" aria-label="主题外观选择">
+        <div class="theme-switch-slider" aria-hidden="true"></div>
+        <button type="button" class="theme-seg-btn" data-theme-val="light" onclick="setPortalTheme('light'); event.stopPropagation();" aria-label="浅色模式">
+          <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span data-i18n-dynamic="浅色|Light|ライト|라이트|Sáng">浅色</span>
+        </button>
+        <button type="button" class="theme-seg-btn" data-theme-val="dark" onclick="setPortalTheme('dark'); event.stopPropagation();" aria-label="深色模式">
+          <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span data-i18n-dynamic="深色|Dark|ダーク|다克|Tối">深色</span>
+        </button>
+      </div>
+      <div class="lang-dropdown">
+        <button class="btn-icon lang-dropdown-btn" onclick="toggleLang(); event.stopPropagation();" data-i18n-title="lang_toggle" title="切换语言" aria-expanded="false">
+          <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span class="hdr-tool-text" id="hdr-lang-text">简体中文</span>
+          <svg class="hdr-tool-chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+        </button>
+        <div class="lang-dropdown-menu" id="lang-menu">
+          <a href="javascript:void(0)" onclick="changeLang('zh')" data-lang="zh" class="lang-item">
+            <span class="lang-item-badge">ZH</span>
+            <span class="lang-item-label">简体中文</span>
+            <svg class="lang-item-check" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          </a>
+          <a href="javascript:void(0)" onclick="changeLang('zh-TW')" data-lang="zh-TW" class="lang-item">
+            <span class="lang-item-badge">繁</span>
+            <span class="lang-item-label">繁體中文</span>
+            <svg class="lang-item-check" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          </a>
+          <a href="javascript:void(0)" onclick="changeLang('en')" data-lang="en" class="lang-item">
+            <span class="lang-item-badge">EN</span>
+            <span class="lang-item-label">English</span>
+            <svg class="lang-item-check" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          </a>
+          <a href="javascript:void(0)" onclick="changeLang('ja')" data-lang="ja" class="lang-item">
+            <span class="lang-item-badge">JA</span>
+            <span class="lang-item-label">日本語</span>
+            <svg class="lang-item-check" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          </a>
+          <a href="javascript:void(0)" onclick="changeLang('ko')" data-lang="ko" class="lang-item">
+            <span class="lang-item-badge">KO</span>
+            <span class="lang-item-label">한국어</span>
+            <svg class="lang-item-check" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          </a>
+          <a href="javascript:void(0)" onclick="changeLang('vi')" data-lang="vi" class="lang-item">
+            <span class="lang-item-badge">VI</span>
+            <span class="lang-item-label">Tiếng Việt</span>
+            <svg class="lang-item-check" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-sep"></div>
+    <div class="hdr-act" id="hdr-auth-buttons">
+      <a href="{% if nav.cta_link %}{{ nav.cta_link | safe }}{% else %}/login{% endif %}" class="btn-s btn-ghost" data-i18n-dynamic="{{ nav.cta_text | default(value="") }}" {% if not nav.cta_text %}data-i18n-key="nav_login"{% endif %}>{{ nav.cta_text | default(value="登录") }}</a>
+      <a href="{% if nav.register_link %}{{ nav.register_link | safe }}{% else %}/register{% endif %}" class="btn-s btn-primary" data-i18n-dynamic="{{ nav.register_text | default(value="") }}" {% if not nav.register_text %}data-i18n-key="nav_register"{% endif %}>{{ nav.register_text | default(value="免费注册") }}</a>
+    </div>
+    <div class="hdr-act" id="hdr-user-profile" style="display: none;">
+      <div class="hdr-user-card-wrap">
+        <a href="/" class="hdr-avatar-link">
+          <div class="hdr-avatar" id="hdr-avatar-text">U</div>
+          <div class="hdr-user-meta">
+            <span class="hdr-user-name" id="hdr-username-text">用户中心</span>
+            <span class="hdr-user-role" data-i18n="nav_dashboard">进入工作台 →</span>
+          </div>
+        </a>
+        <button type="button" class="hdr-logout-btn" onclick="portalLogout(); event.stopPropagation();" title="退出登录" aria-label="Logout">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span data-i18n="logout">退出</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <button class="mob-btn" aria-label="Toggle navigation menu" onclick="togglePortalMobileMenu(); event.stopPropagation();"><span></span><span></span><span></span></button>
+</div>
+</header>
+
+<div class="main-content">
+{% block content %}{% endblock %}
+</div>
+
+<footer class="ftr">
+<div class="ftr-in">
+  <div class="ftr-top">
+    <div class="ftr-brand">
+      <b data-i18n-dynamic="{{ footer.brand_name | default(value='Tkeapi') }}">{{ footer.brand_name | default(value="Tkeapi") }}</b>
+      {% if footer.description %}
+      <p data-i18n-dynamic="{{ footer.description }}">{{ footer.description }}</p>
+      {% endif %}
+      {% if not style or style.current_style != "fai_art" %}
+      {% if footer.company_name or footer.company_address %}
+      <div class="ftr-meta">
+        {% if footer.company_name %}<p>{{ footer.company_name }}</p>{% endif %}
+        {% if footer.company_address %}<p>{{ footer.company_address }}</p>{% endif %}
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+    <div class="ftr-links">
+      <div class="ftr-col">
+        <h4 data-i18n-dynamic="{{ footer.links_title | default(value='产品与服务|Products & Services') }}">{{ footer.links_title | default(value="产品与服务") }}</h4>
+        {% if footer.links %}
+          {% for link in footer.links %}
+            {% if link.enabled is not defined or link.enabled %}
+            {% if link.links %}
+              {% for nested in link.links %}
+              <a href="{% if nested.url %}{{ nested.url | safe }}{% elif nested.path %}{{ nested.path | safe }}{% else %}#{% endif %}" data-i18n-dynamic="{{ nested.label }}">{{ nested.label }}</a>
+              {% endfor %}
+            {% else %}
+              <a href="{% if link.path %}{{ link.path | safe }}{% elif link.url %}{{ link.url | safe }}{% else %}#{% endif %}" data-i18n-dynamic="{{ link.label }}">{{ link.label }}</a>
+            {% endif %}
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          <a href="{{ nav.marketplace_path | default(value="/models") | safe }}" data-i18n="footer_models">模型列表</a>
+          <a href="/home/about" data-i18n="footer_about">关于我们</a>
+          <a href="/home/contact" data-i18n="footer_contact">联系我们</a>
+        {% endif %}
+      </div>
+      {% if footer.news_title or footer.news_description %}
+      <div class="ftr-col">
+        <h4 data-i18n-dynamic="{{ footer.news_title | default(value='') }}">{{ footer.news_title | default(value="") }}</h4>
+        {% if footer.news_description %}
+        <p data-i18n-dynamic="{{ footer.news_description }}">{{ footer.news_description }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% if not style or style.current_style != "fai_art" %}
+      {% if ((footer.terms_enabled is not defined or footer.terms_enabled) and footer.terms_text) or ((footer.privacy_enabled is not defined or footer.privacy_enabled) and footer.privacy_text) %}
+      <div class="ftr-col">
+        <h4>LEGAL</h4>
+        {% if (footer.terms_enabled is not defined or footer.terms_enabled) and footer.terms_text %}
+        <a href="{{ footer.terms_link | default(value='/legal/terms') | safe }}" data-i18n-dynamic="{{ footer.terms_text }}">{{ footer.terms_text }}</a>
+        {% endif %}
+        {% if (footer.privacy_enabled is not defined or footer.privacy_enabled) and footer.privacy_text %}
+        <a href="{{ footer.privacy_link | default(value='/legal/privacy') | safe }}" data-i18n-dynamic="{{ footer.privacy_text }}">{{ footer.privacy_text }}</a>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="ftr-btm{% if style and style.current_style == "fai_art" %} ftr-legal{% endif %}">
+    {% if style and style.current_style == "fai_art" %}
+    <div class="ftr-legal-meta">
+      <span data-i18n-dynamic="{{ footer.copyright | default(value='© 2026 TkeAPI. All rights reserved.') }}">{{ footer.copyright | default(value="© 2026 TkeAPI. All rights reserved.") }}</span>
+      {% if footer.company_name %}<span>{{ footer.company_name }}</span>{% endif %}
+      {% if footer.company_address %}<span>{{ footer.company_address }}</span>{% endif %}
+    </div>
+    <div class="ftr-legal-links">
+      {% if (footer.terms_enabled is not defined or footer.terms_enabled) and footer.terms_text %}
+      <a href="{{ footer.terms_link | default(value='/legal/terms') | safe }}" data-i18n-dynamic="{{ footer.terms_text }}">{{ footer.terms_text }}</a>
+      {% endif %}
+      {% if (footer.privacy_enabled is not defined or footer.privacy_enabled) and footer.privacy_text %}
+      <a href="{{ footer.privacy_link | default(value='/legal/privacy') | safe }}" data-i18n-dynamic="{{ footer.privacy_text }}">{{ footer.privacy_text }}</a>
+      {% endif %}
+      {% if footer.icp_number %}
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ footer.icp_number }}</a>
+      {% endif %}
+    </div>
+    {% else %}
+    <span data-i18n-dynamic="{{ footer.copyright | default(value='© 2026 TkeAPI. All rights reserved.') }}">{{ footer.copyright | default(value="© 2026 TkeAPI. All rights reserved.") }}</span>
+    {% if footer.icp_number %}
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ footer.icp_number }}</a>
+    {% endif %}
+    {% endif %}
+  </div>
+</div>
+</footer>
+
+{{ scripts.customer_service | default(value="") | safe }}
+
+<script>
+  // 与站点图标库预览一致，原样展示 SVG，不按深浅色主题反色
+  function makeIconSmart(_img) {}
+
+  function updateHdrThemeText(isDarkTheme) {
+    const el = document.getElementById('hdr-theme-text');
+    if (el) el.textContent = isDarkTheme ? '深色外观' : '浅色外观';
+    document.querySelectorAll('.theme-seg-btn').forEach(btn => {
+      const val = btn.getAttribute('data-theme-val');
+      if (val === (isDarkTheme ? 'dark' : 'light')) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  function setPortalTheme(newTheme) {
+    const htmlElement = document.documentElement;
+    htmlElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    if (newTheme === 'dark') {
+      document.body.classList.add('dark');
+    } else {
+      document.body.classList.remove('dark');
+    }
+    
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    if (iconSun) iconSun.style.display = newTheme === 'dark' ? 'block' : 'none';
+    if (iconMoon) iconMoon.style.display = newTheme === 'dark' ? 'none' : 'block';
+    updateHdrThemeText(newTheme === 'dark');
+  }
+
+  function toggleTheme() {
+    const htmlElement = document.documentElement;
+    const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setPortalTheme(newTheme);
+  }
+
+  function portalLogout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
+    window.location.reload();
+  }
+
+  // Set initial theme
+  const savedTheme = localStorage.getItem('theme');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
+  
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  if (isDark) {
+    document.body.classList.add('dark');
+  } else {
+    document.body.classList.remove('dark');
+  }
+  const _iconSun = document.getElementById('icon-sun');
+  const _iconMoon = document.getElementById('icon-moon');
+  if (_iconSun) _iconSun.style.display = isDark ? 'block' : 'none';
+  if (_iconMoon) _iconMoon.style.display = isDark ? 'none' : 'block';
+  updateHdrThemeText(isDark);
+
+  const locales = {
+    'zh': {{ portal_locales_zh | safe }},
+    'zh-TW': {{ portal_locales_zh_tw | safe }},
+    'en': {{ portal_locales_en | safe }},
+    'ja': {{ portal_locales_ja | safe }},
+    'ko': {{ portal_locales_ko | safe }},
+    'vi': {{ portal_locales_vi | safe }}
+  };
+
+  const LANG_INDEXES = { 'zh': 0, 'zh-TW': 1, 'en': 2, 'ja': 3, 'ko': 4, 'vi': 5 };
+
+  function normalizeLang(lang) {
+    if (!lang) return 'zh';
+    lang = String(lang).toLowerCase().replace('_', '-');
+    if (lang === 'zh-tw' || lang.startsWith('zh-hant') || lang === 'zh-hk' || lang === 'zh-mo') return 'zh-TW';
+    if (lang.startsWith('zh')) return 'zh';
+    if (lang.startsWith('en')) return 'en';
+    if (lang.startsWith('ja')) return 'ja';
+    if (lang.startsWith('ko')) return 'ko';
+    if (lang.startsWith('vi')) return 'vi';
+    return 'zh';
+  }
+
+  let zhReverseMap = null;
+  function getZhReverseMap() {
+    if (!zhReverseMap) {
+      zhReverseMap = {};
+      const zhDict = locales['zh'] || {};
+      for (const [k, v] of Object.entries(zhDict)) {
+        if (typeof v === 'string' && v.length > 0 && !zhReverseMap[v]) {
+          zhReverseMap[v] = k;
+        }
+      }
+    }
+    return zhReverseMap;
+  }
+
+  function translateText(text, rawLang, key) {
+    if (!text && !key) return '';
+    const lang = normalizeLang(rawLang);
+    const dict = locales[lang] || locales['zh'] || {};
+    const rev = getZhReverseMap();
+
+    // 优先通过显式 key 查词典
+    if (key && dict[key]) {
+      return dict[key];
+    }
+    if (!text) return '';
+
+    // 不含竖线的普通文案
+    if (!text.includes('|')) {
+      const configured = text.trim();
+      const zhDict = locales['zh'] || {};
+      const keyDefault = key ? String(zhDict[key] || '').trim() : '';
+      const isDefaultCopy = !configured || (keyDefault !== '' && configured === keyDefault);
+      if (!isDefaultCopy && rev[configured]) key = rev[configured];
+      if ((isDefaultCopy || !key) && key && dict[key]) {
+        return dict[key];
+      } else if (!isDefaultCopy && rev[configured] && dict[rev[configured]]) {
+        return dict[rev[configured]];
+      } else if (dict[configured]) {
+        return dict[configured];
+      }
+      return configured;
+    }
+
+    const parts = text.split('|').map(function (s) { return s.trim(); });
+    if (parts.length === 0) return '';
+
+    // 1. 六段规范：zh | zh-TW | en | ja | ko | vi
+    if (parts.length >= 6) {
+      const idxMap = { 'zh': 0, 'zh-TW': 1, 'en': 2, 'ja': 3, 'ko': 4, 'vi': 5 };
+      const i = idxMap[lang] ?? 0;
+      if (parts[i]) return parts[i];
+      if (lang === 'zh-TW') return parts[0] || '';
+      return parts[2] || parts[0] || '';
+    }
+
+    // 2. 五段规范：zh | en | ja | ko | vi
+    if (parts.length === 5) {
+      if (lang === 'zh-TW') {
+        const zh = parts[0];
+        if (key && dict[key]) return dict[key];
+        if (rev[zh] && dict[rev[zh]]) return dict[rev[zh]];
+        return zh;
+      }
+      const idxMap = { 'zh': 0, 'en': 1, 'ja': 2, 'ko': 3, 'vi': 4 };
+      const i = idxMap[lang] ?? 0;
+      if (parts[i]) return parts[i];
+      return parts[1] || parts[0] || '';
+    }
+
+    // 3. 两段规范：zh | en（最常用）
+    if (parts.length === 2) {
+      const zh = parts[0];
+      const en = parts[1] || parts[0];
+      if (lang === 'zh') return zh;
+      if (lang === 'zh-TW') {
+        if (key && dict[key]) return dict[key];
+        if (rev[zh] && dict[rev[zh]]) return dict[rev[zh]];
+        return zh;
+      }
+      if (lang === 'en') return en;
+      // ja, ko, vi: 优先查内置字典，缺失时回退至英文 en，绝不回退至中文
+      if (key && dict[key]) return dict[key];
+      if (rev[zh] && dict[rev[zh]]) return dict[rev[zh]];
+      return en;
+    }
+
+    // 4. 三段或四段
+    const zh = parts[0];
+    const en = parts[1] || parts[0];
+    if (lang === 'zh') return zh;
+    if (lang === 'zh-TW') {
+      if (key && dict[key]) return dict[key];
+      if (rev[zh] && dict[rev[zh]]) return dict[rev[zh]];
+      return zh;
+    }
+    if (lang === 'en') return en;
+    if (lang === 'ja') return parts[2] || (key && dict[key]) || (rev[zh] && dict[rev[zh]]) || en;
+    if (lang === 'ko') return parts[3] || (key && dict[key]) || (rev[zh] && dict[rev[zh]]) || en;
+    if (lang === 'vi') return parts[4] || (key && dict[key]) || (rev[zh] && dict[rev[zh]]) || en;
+    return en;
+  }
+
+  function applyLanguage(rawLang) {
+    const lang = normalizeLang(rawLang);
+    document.documentElement.lang = lang;
+    const dict = locales[lang] || locales['zh'];
+    
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      const key = el.getAttribute('data-i18n-title');
+      if (dict[key]) {
+        el.setAttribute('title', dict[key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-dynamic]').forEach(el => {
+      const text = el.getAttribute('data-i18n-dynamic') || el.innerHTML.trim();
+      const key = el.getAttribute('data-i18n-key') || el.getAttribute('data-key');
+      el.innerHTML = translateText(text, lang, key);
+    });
+
+    document.querySelectorAll('[title]').forEach(el => {
+      const t = el.getAttribute('title');
+      if (t && t.includes('|')) {
+        el.setAttribute('title', translateText(t, lang));
+      }
+    });
+
+    // Update Dropdown active states and current trigger text
+    const langNames = {
+      'zh': '简体中文',
+      'zh-TW': '繁體中文',
+      'en': 'English',
+      'ja': '日本語',
+      'ko': '한국어',
+      'vi': 'Tiếng Việt'
+    };
+    const hdrLangText = document.getElementById('hdr-lang-text');
+    if (hdrLangText && langNames[lang]) {
+      hdrLangText.textContent = langNames[lang];
+    }
+
+    document.querySelectorAll('#lang-menu a').forEach(a => {
+      if (a.getAttribute('data-lang') === lang) {
+        a.classList.add('active');
+      } else {
+        a.classList.remove('active');
+      }
+    });
+
+    // Update document title dynamically
+    const currentPath = window.location.pathname;
+    const logoEl = document.querySelector('.hdr-logo span[data-i18n-dynamic]');
+    const rawLogoText = logoEl ? logoEl.getAttribute('data-i18n-dynamic') || logoEl.textContent : 'Tkeapi';
+    const siteName = translateText(rawLogoText, lang);
+    
+    if (currentPath === '/home' || currentPath === '/home/') {
+      const homeTitle = dict['hero_title'];
+      document.title = `${siteName} - ${translateText(homeTitle, lang)}`;
+    } else if (currentPath.includes('/models')) {
+      const modelsTitle = dict['nav_models'];
+      document.title = `${translateText(modelsTitle, lang)} - ${siteName}`;
+    } else if (currentPath.includes('/contact')) {
+      const contactTitle = dict['nav_contact'];
+      document.title = `${translateText(contactTitle, lang)} - ${siteName}`;
+    } else if (currentPath.includes('/about')) {
+      const aboutTitle = dict['nav_about'];
+      document.title = `${translateText(aboutTitle, lang)} - ${siteName}`;
+    } else if (currentPath.includes('/model/')) {
+      let modelDetailTitle = '模型详情';
+      if (lang === 'en') modelDetailTitle = 'Model Detail';
+      else if (lang === 'zh-TW') modelDetailTitle = '模型詳情';
+      else if (lang === 'ja') modelDetailTitle = 'モデルの詳細';
+      else if (lang === 'ko') modelDetailTitle = '모델 상세 정보';
+      else if (lang === 'vi') modelDetailTitle = 'Chi tiết mô hình';
+      const pathParts = currentPath.split('/');
+      const modelId = pathParts[pathParts.length - 1] || '';
+      document.title = `${modelId} ${modelDetailTitle} - ${siteName}`;
+    }
+    syncLegalLinks(lang);
+    window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
+  }
+
+  function syncLegalLinks(lang) {
+    const useZh = String(lang || '').toLowerCase().indexOf('zh') === 0;
+    const suffix = useZh ? '' : '?lang=en';
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      const path = (a.getAttribute('href') || '').split('?')[0];
+      if (path === '/legal/terms' || path === '/legal/privacy' || path === '/legal/tos') {
+        a.setAttribute('href', (path === '/legal/tos' ? '/legal/terms' : path) + suffix);
+      }
+    });
+  }
+
+  const DEFAULT_LANG = "{{ default_language | default(value='zh') }}";
+
+  function changeLang(lang) {
+    localStorage.setItem('lang', lang);
+    applyLanguage(lang);
+    const dropdown = document.querySelector('.lang-dropdown');
+    if (dropdown) dropdown.classList.remove('open');
+  }
+
+  function toggleLang() {
+    const dropdown = document.querySelector('.lang-dropdown');
+    if (dropdown) {
+      const isOpen = dropdown.classList.toggle('open');
+      const btn = dropdown.querySelector('.lang-dropdown-btn');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+  }
+
+  // Close dropdown on outside click
+  document.addEventListener('click', (e) => {
+    const dropdown = document.querySelector('.lang-dropdown');
+    if (dropdown && !dropdown.contains(e.target)) {
+      dropdown.classList.remove('open');
+      const btn = dropdown.querySelector('.lang-dropdown-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const savedLang = localStorage.getItem('lang') || DEFAULT_LANG;
+    applyLanguage(savedLang);
+
+    // Check login state
+    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+    if (token) {
+      const authButtons = document.getElementById('hdr-auth-buttons');
+      if (authButtons) authButtons.style.display = 'none';
+      const userProfile = document.getElementById('hdr-user-profile');
+      if (userProfile) {
+        userProfile.style.display = 'flex';
+        try {
+          const userStr = localStorage.getItem('user') || sessionStorage.getItem('user');
+          if (userStr) {
+            const user = JSON.parse(userStr);
+            const username = user.username || user.name || user.email || 'User';
+            const avatarTextEl = document.getElementById('hdr-avatar-text');
+            if (avatarTextEl) {
+              const rawAvatar = typeof (user.avatar || user.avatar_url) === 'string'
+                ? (user.avatar || user.avatar_url).trim()
+                : '';
+              const safeAvatar = (
+                rawAvatar.startsWith('https://') ||
+                rawAvatar.startsWith('http://') ||
+                (rawAvatar.startsWith('/') && !rawAvatar.startsWith('//')) ||
+                /^data:image\/(png|jpeg|jpg|gif|webp);base64,/i.test(rawAvatar)
+              ) ? rawAvatar : '';
+              if (safeAvatar) {
+                const img = document.createElement('img');
+                img.src = safeAvatar;
+                img.alt = String(username);
+                avatarTextEl.replaceChildren(img);
+              } else {
+                avatarTextEl.textContent = String(username).charAt(0).toUpperCase();
+              }
+            }
+            const usernameEl = document.getElementById('hdr-username-text');
+            if (usernameEl) usernameEl.innerText = username;
+            
+            // Set link to dashboard based on role
+            const avatarLink = document.querySelector('.hdr-avatar-link');
+            if (avatarLink) {
+              const isImpersonating = !!sessionStorage.getItem('token');
+              if (user.role === 'admin' && !isImpersonating) {
+                const cachedAdminPath = (localStorage.getItem('tokensbyte_admin_path') || '').trim();
+                avatarLink.href = cachedAdminPath ? `/${cachedAdminPath}/dashboard` : '/';
+                fetch('/api/v1/settings', { headers: { Authorization: `Bearer ${token}` } })
+                  .then(function (r) { return r.ok ? r.json() : null; })
+                  .then(function (data) {
+                    if (!data) return;
+                    const livePath = ((data.site && data.site.admin_path) || '').trim();
+                    if (data.auth_invalid || !livePath) {
+                      localStorage.removeItem('token');
+                      localStorage.removeItem('user');
+                      localStorage.removeItem('tokensbyte_admin_path');
+                      localStorage.removeItem('tokensbyte_admin_api_base');
+                      userProfile.style.display = 'none';
+                      if (authButtons) authButtons.style.display = '';
+                    } else {
+                      localStorage.setItem('tokensbyte_admin_path', livePath);
+                      avatarLink.href = `/${livePath}/dashboard`;
+                    }
+                  })
+                  .catch(function () {});
+              } else {
+                avatarLink.href = '/dashboard';
+                {% if current_page == "home" %}
+                fetch('/api/v1/plugins/active').then(function (r) { return r.json(); }).then(function (data) {
+                  var plugins = (data && data.active_plugins) || [];
+                  var pg = plugins.find(function (p) { return p && p.name === 'playground_2026'; });
+                  if (pg && pg.site_default_enabled === true) avatarLink.href = '/playground-2026';
+                }).catch(function () {});
+                {% endif %}
+              }
+            }
+          }
+        } catch (e) {
+          console.error('Failed to parse user info', e);
+        }
+      }
+    }
+  });
+
+  // Navbar hide/show on scroll
+  let lastScrollY = window.scrollY;
+  const navbar = document.querySelector('.hdr');
+
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      if (navbar.classList.contains('menu-open')) return;
+      if (window.scrollY > lastScrollY && window.scrollY > 80) {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+      lastScrollY = window.scrollY;
+    }, { passive: true });
+  }
+
+  // Unified Mobile Menu Toggle
+  function togglePortalMobileMenu(forceClose) {
+    const hdr = document.querySelector('.hdr');
+    const menu = document.querySelector('.hdr-menu');
+    const btn = document.querySelector('.mob-btn');
+    if (!menu) return;
+    const willOpen = forceClose ? false : !menu.classList.contains('open');
+    menu.classList.toggle('open', willOpen);
+    if (hdr) hdr.classList.toggle('menu-open', willOpen);
+    if (btn) btn.classList.toggle('active', willOpen);
+    document.body.classList.toggle('portal-menu-locked', willOpen);
+  }
+
+  // Close mobile menu when clicking nav links or buttons
+  document.addEventListener('click', (e) => {
+    const menu = document.querySelector('.hdr-menu');
+    const btn = document.querySelector('.mob-btn');
+    if (!menu || !menu.classList.contains('open')) return;
+    if (e.target.closest('.hdr-nav a') || e.target.closest('.hdr-act a')) {
+      togglePortalMobileMenu(true);
+      return;
+    }
+    if (!menu.contains(e.target) && !btn.contains(e.target)) {
+      togglePortalMobileMenu(true);
+    }
+  });
+
+  // Close on ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') togglePortalMobileMenu(true);
+  });
+</script>
+
+</body>
+</html>

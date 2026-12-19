@@ -1,0 +1,13 @@
+[
+  {"id": "longanhuan_v3.1", "name": "龙安欢 3.1", "scene": "通用", "gender": "female", "langs": "中文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9273.wav"},
+  {"id": "longanqian_v3.1", "name": "龙安芊 3.1", "scene": "通用", "gender": "female", "langs": "中文/多语种"},
+  {"id": "longanlingxin_v3.1", "name": "龙安灵心 3.1", "scene": "有声", "gender": "female", "langs": "中文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9279.wav"},
+  {"id": "longanfengyue_v3.1", "name": "龙安风悦 3.1", "scene": "角色", "gender": "female", "langs": "中文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9270.wav"},
+  {"id": "xunanchuan_v3.1", "name": "许南川 3.1", "scene": "通用", "gender": "male", "langs": "中文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f927e.wav"},
+  {"id": "longanyun_v3.1", "name": "龙安筠 3.1", "scene": "通用", "gender": "female", "langs": "中文/多语种"},
+  {"id": "longanran_v3.1", "name": "龙安燃 3.1", "scene": "配音", "gender": "male", "langs": "中文/多语种"},
+  {"id": "longanyang_v3.1", "name": "龙安洋 3.1", "scene": "通用", "gender": "male", "langs": "中文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c26.wav"},
+  {"id": "beth_v3.1", "name": "Beth 3.1", "scene": "多语种", "gender": "female", "langs": "英文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c12.wav"},
+  {"id": "betty_v3.1", "name": "Betty 3.1", "scene": "多语种", "gender": "female", "langs": "英文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c11.wav"},
+  {"id": "cally_v3.1", "name": "Cally 3.1", "scene": "多语种", "gender": "female", "langs": "英文/多语种", "trial_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c10.wav"}
+]

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "search": "搜索模型广场",
+    "placeholder": "搜索模型名称、ID 或 MID",
+    "navigation": "主导航",
+    "theme": "切换主题",
+    "language": "切换语言",
+    "account": "打开 {{name}} 的控制台",
+    "login": "登录",
+    "register": "立即注册",
+    "openMenu": "打开导航菜单",
+    "menu": "站点导航"
+  },
+  "hero": {
+    "summary": "近 24 小时，<strong>{{down}} 个模型降价</strong>，{{up}} 个涨价。",
+    "description": "查看模型公开折扣、当前单价与调价记录。",
+    "viewAll": "查看全部行情",
+    "trend": "调价走势",
+    "selectModel": "选择走势模型",
+    "details": "模型简介"
+  },
+  "rankings": "行情榜单",
+  "updated": "更新于 {{time}}",
+  "board": {
+    "all": "模型行情",
+    "down": "24h 降价榜",
+    "up": "24h 涨价榜",
+    "recent": "最近调价",
+    "favorites": "我的自选"
+  },
+  "viewBoard": "查看完整{{board}}",
+  "column": {
+    "time": "调价时间",
+    "model": "模型",
+    "price": "当前单价",
+    "previous": "调整前折扣",
+    "next": "调整后折扣",
+    "rank": "排名",
+    "baseline": "24h 前折扣",
+    "discount": "当前折扣",
+    "change": "24h 涨跌",
+    "trend": "调价走势",
+    "watch": "自选"
+  },
+  "category": { "label": "模型类型", "all": "全部", "video": "视频", "chat": "聊天", "image": "图片" },
+  "view": { "label": "展示方式", "list": "列表", "grid": "卡片" },
+  "lastWeek": "近 7 天",
+  "search": "搜索模型",
+  "searchPlaceholder": "模型名称或调用 ID",
+  "allPrices": "全部行情",
+  "watch": {
+    "add": "加入自选 {{name}}",
+    "remove": "移出自选 {{name}}"
+  },
+  "discount": {
+    "free": "免费",
+    "rate": "{{fold}} 折",
+    "becamePaid": "免费转收费",
+    "noBaseline": "缺少可比较的 24 小时前折扣，或当时为免费",
+    "trend": "有记录期间的折扣从 {{first}} 到 {{last}}"
+  },
+  "state": {
+    "noTrend": "暂无走势",
+    "signInTitle": "请登录后访问模型站点门户",
+    "signIn": "去登录",
+    "forbiddenTitle": "无权访问模型站点门户",
+    "forbiddenDetail": "当前管理员等级未获准访问首页行情。",
+    "dashboard": "返回控制台",
+    "loginRequired": "请登录后查看本站的模型报价。",
+    "forbidden": "当前身份无权查看这些模型报价。",
+    "disabled": "站点尚未启用模型广场，暂无公开报价。",
+    "unavailable": "行情首页当前不可用。",
+    "stale": "行情刷新失败，当前显示上次成功获取的数据。",
+    "fetchError": "暂时无法获取行情。",
+    "retry": "重新获取",
+    "loading": "载入中…",
+    "noData": "暂无可展示数据",
+    "noChanges": "近 7 天暂无调价记录",
+    "noRanked": "暂无上榜模型",
+    "noMatches": "没有匹配的模型",
+    "emptyWatchlist": "点击模型左侧的星标加入自选",
+    "emptyMarket": "暂无可展示的行情"
+  },
+  "contact": {
+    "title": "商务咨询",
+    "nav": "联系我们",
+    "open": "打开链接",
+    "email": "写邮件",
+    "copy": "复制账号",
+    "copied": "账号已复制",
+    "copyFailed": "复制失败，请手动复制账号"
+  },
+  "footer": {
+    "links": "页脚链接",
+    "legal": "法律信息"
+  }
+}

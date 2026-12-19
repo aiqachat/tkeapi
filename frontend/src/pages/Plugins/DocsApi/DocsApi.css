@@ -1,0 +1,881 @@
+/* ==========================================================================
+   插件 DocsApi 文档 - 独立 CSS 样式表 (DocsApi.css)
+   说明：修改本文件仅影响 插件 DocsApi 系统 (路由 /docs 及 插件文档管理)
+   绝不会影响 站点插件/站点门户增强插件 (Site Portal DOCS)
+   ========================================================================== */
+
+/* 1. 基础容器与头部按钮 */
+.docs-api-system .docs-header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #71717a;
+  cursor: pointer;
+  transition: color 0.2s ease, filter 0.2s ease;
+  text-decoration: none;
+  padding: 0;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+.docs-api-system .docs-header-icon-btn:hover {
+  color: #18181b;
+  background: transparent;
+}
+.dark .docs-api-system .docs-header-icon-btn {
+  color: #a1a1aa;
+}
+.dark .docs-api-system .docs-header-icon-btn:hover {
+  color: #fafafa;
+  background: transparent;
+}
+
+/* 2. 分类标签按钮 — 与页面 zinc 中性主色一致 */
+.docs-api-system .docs-category-btn {
+  color: var(--muted-foreground, #71717a);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+.docs-api-system .docs-category-btn:hover {
+  color: var(--foreground, #09090b);
+  background: rgba(24, 24, 27, 0.06);
+}
+.dark .docs-api-system .docs-category-btn:hover,
+body[data-theme='dark'] .docs-api-system .docs-category-btn:hover {
+  color: #fafafa;
+  background: rgba(250, 250, 250, 0.08);
+}
+.docs-api-system .docs-category-btn.active,
+.docs-api-system .docs-category-btn.active:hover {
+  background: #18181b;
+  color: #fafafa;
+  font-weight: 600;
+  box-shadow: none;
+}
+.dark .docs-api-system .docs-category-btn.active,
+.dark .docs-api-system .docs-category-btn.active:hover,
+body[data-theme='dark'] .docs-api-system .docs-category-btn.active,
+body[data-theme='dark'] .docs-api-system .docs-category-btn.active:hover {
+  background: #fafafa;
+  color: #18181b;
+}
+
+/* 顶栏毛玻璃：与控制台及模型广场对齐 */
+.docs-api-system .docs-top-nav-glass,
+.cyber-hacker-docs .docs-top-nav-glass {
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+}
+
+[data-theme='light'] .docs-api-system .docs-top-nav-glass,
+body[data-theme='light'] .docs-api-system .docs-top-nav-glass,
+[data-theme='light'] .cyber-hacker-docs .docs-top-nav-glass,
+body[data-theme='light'] .cyber-hacker-docs .docs-top-nav-glass {
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* 3. Markdown 文章视觉排版 (Fumadocs 极简科技风) */
+.docs-api-system #docs-main-content {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+.docs-api-system .docs-content-article h1 {
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  color: #18181b;
+  background: linear-gradient(135deg, #18181b 0%, #52525b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article h1 {
+  color: #fafafa;
+  background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.docs-api-system .docs-content-article h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 2.2rem;
+  margin-bottom: 1rem;
+  color: #18181b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e4e4e7;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article h2 {
+  color: rgba(255, 255, 255, 0.95);
+  border-bottom-color: #1f1f23;
+}
+.docs-api-system .docs-content-article h2::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 1.1em;
+  background: linear-gradient(180deg, #18181b 0%, #71717a 100%);
+  border-radius: 4px;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article h2::before {
+  background: linear-gradient(180deg, #fafafa 0%, #a1a1aa 100%);
+}
+.docs-api-system .docs-content-article h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.8rem;
+  margin-bottom: 0.75rem;
+  color: #27272a;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article h3 {
+  color: rgba(255, 255, 255, 0.88);
+}
+.docs-api-system .docs-content-article p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+  color: #3f3f46;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article p {
+  color: rgba(255, 255, 255, 0.75);
+}
+.docs-api-system .docs-content-article hr {
+  border: none;
+  border-top: 1px solid #e4e4e7;
+  margin: 2rem 0;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article hr {
+  border-top-color: #1f1f23;
+}
+.docs-api-system .docs-code-block pre,
+.docs-api-system .docs-content-article pre code.hljs {
+  background: transparent !important;
+}
+.docs-api-system .docs-content-article pre code.hljs {
+  display: block;
+  color: #1f2328;
+  padding: 0;
+  font-variant-ligatures: none;
+  tab-size: 2;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article pre code.hljs {
+  color: #e6edf3;
+}
+.docs-api-system .docs-code-block .docs-code-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.docs-api-system .docs-code-block .docs-code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.docs-api-system .docs-code-block .docs-code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+}
+.docs-api-system .docs-code-block .docs-code-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.24);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .docs-code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .docs-code-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+/* GitHub PrettyLights 语法高亮色板（亮色对齐 GitHub Light，暗色对齐 GitHub Dark，与中性灰底和谐统一） */
+.docs-api-system .docs-code-block .hl-punct,
+.docs-api-system .docs-code-block .hljs-punctuation,
+.docs-api-system .docs-code-block .hl-comment,
+.docs-api-system .docs-code-block .hljs-comment,
+.docs-api-system .docs-code-block .hljs-quote {
+  color: #6e7781;
+}
+.docs-api-system .docs-code-block .hl-comment,
+.docs-api-system .docs-code-block .hljs-comment,
+.docs-api-system .docs-code-block .hljs-quote {
+  font-style: italic;
+}
+.docs-api-system .docs-code-block .hl-key,
+.docs-api-system .docs-code-block .hljs-attr,
+.docs-api-system .docs-code-block .hljs-property,
+.docs-api-system .docs-code-block .hljs-name,
+.docs-api-system .docs-code-block .hljs-selector-tag,
+.docs-api-system .docs-code-block .hl-method-get {
+  color: #116329;
+}
+.docs-api-system .docs-code-block .hl-string,
+.docs-api-system .docs-code-block .hl-url,
+.docs-api-system .docs-code-block .hljs-string,
+.docs-api-system .docs-code-block .hljs-regexp,
+.docs-api-system .docs-code-block .hljs-link {
+  color: #0a3069;
+}
+.docs-api-system .docs-code-block .hl-number,
+.docs-api-system .docs-code-block .hl-boolean,
+.docs-api-system .docs-code-block .hl-flag,
+.docs-api-system .docs-code-block .hl-var,
+.docs-api-system .docs-code-block .hl-method-post,
+.docs-api-system .docs-code-block .hljs-number,
+.docs-api-system .docs-code-block .hljs-literal,
+.docs-api-system .docs-code-block .hljs-attribute,
+.docs-api-system .docs-code-block .hljs-variable,
+.docs-api-system .docs-code-block .hljs-template-variable,
+.docs-api-system .docs-code-block .hljs-params,
+.docs-api-system .docs-code-block .hljs-meta {
+  color: #0550ae;
+}
+.docs-api-system .docs-code-block .hl-keyword,
+.docs-api-system .docs-code-block .hl-null,
+.docs-api-system .docs-code-block .hl-method-delete,
+.docs-api-system .docs-code-block .hljs-keyword,
+.docs-api-system .docs-code-block .hljs-type,
+.docs-api-system .docs-code-block .hljs-deletion {
+  color: #cf222e;
+}
+.docs-api-system .docs-code-block .hl-cmd,
+.docs-api-system .docs-code-block .hljs-title,
+.docs-api-system .docs-code-block .hljs-title.function_,
+.docs-api-system .docs-code-block .hljs-title.class_,
+.docs-api-system .docs-code-block .hljs-section {
+  color: #8250df;
+}
+.docs-api-system .docs-code-block .hl-method-put,
+.docs-api-system .docs-code-block .hljs-built_in,
+.docs-api-system .docs-code-block .hljs-symbol {
+  color: #953800;
+}
+.docs-api-system .docs-code-block .hljs-addition {
+  color: #116329;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-punct,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-punctuation,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-comment,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-comment,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-quote {
+  color: #8b949e;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-key,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-attr,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-property,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-name,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-selector-tag,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-method-get,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-addition {
+  color: #7ee787;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-string,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-url,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-string,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-regexp,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-link {
+  color: #a5d6ff;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-number,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-boolean,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-flag,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-var,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-method-post,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-number,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-literal,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-attribute,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-variable,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-template-variable,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-params,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-meta {
+  color: #79c0ff;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-keyword,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-null,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-method-delete,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-keyword,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-type,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-deletion {
+  color: #ff7b72;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-cmd,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-title,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-title.function_,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-title.class_,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-section {
+  color: #d2a8ff;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hl-method-put,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-built_in,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-code-block .hljs-symbol {
+  color: #ffa657;
+}
+.docs-api-system .docs-code-block .hl-method-get,
+.docs-api-system .docs-code-block .hl-method-post,
+.docs-api-system .docs-code-block .hl-method-put,
+.docs-api-system .docs-code-block .hl-method-delete {
+  font-weight: 600;
+}
+.docs-api-system .docs-content-article :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article :not(pre) > code {
+  background: #141414;
+  border-color: #1f1f23;
+  color: rgba(255, 255, 255, 0.88);
+}
+.docs-api-system .docs-content-article .docs-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article .docs-table-wrap {
+  border-color: #1f1f23;
+  box-shadow: none;
+}
+.docs-api-system .docs-content-article .docs-table-wrap table {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.docs-api-system .docs-content-article table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 13.5px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article table {
+  border-color: #1f1f23;
+}
+.docs-api-system .docs-content-article th {
+  background: rgba(0, 0, 0, 0.03);
+  border-bottom: 1px solid #e4e4e7;
+  padding: 10px 14px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  color: #18181b !important;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article th {
+  background: #141414;
+  border-bottom-color: #1f1f23;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+.docs-api-system .docs-content-article td {
+  border-bottom: 1px solid #e4e4e7;
+  padding: 10px 14px;
+  color: #3f3f46 !important;
+  transition: background 0.15s ease;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article td {
+  border-bottom-color: #1f1f23;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+.docs-api-system .docs-content-article td code,
+.docs-api-system .docs-content-article th code {
+  color: #18181b !important;
+  background: rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid #e4e4e7 !important;
+  /* 覆盖正文 :not(pre) > code 的 overflow-wrap: anywhere，避免表格列宽计算将短标识符按字符腰斩 */
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.docs-api-system .docs-content-article td.docs-col-nowrap,
+.docs-api-system .docs-content-article td.docs-col-nowrap code {
+  white-space: nowrap;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article td code,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article th code {
+  color: rgba(255, 255, 255, 0.88) !important;
+  background: #141414 !important;
+  border-color: #1f1f23 !important;
+}
+.docs-api-system .docs-content-article tr:last-child td {
+  border-bottom: none;
+}
+.docs-api-system .docs-content-article tr:hover td {
+  background: rgba(0, 0, 0, 0.03);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+.docs-api-system .docs-content-article blockquote {
+  border-left: 4px solid #d4d4d8;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 12px 18px;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article blockquote {
+  border-left-color: #27272a;
+  background: #141414;
+}
+.docs-api-system .docs-content-article blockquote p,
+.docs-api-system .docs-content-article blockquote span,
+.docs-api-system .docs-content-article blockquote div {
+  margin: 0;
+  color: #3f3f46 !important;
+  font-style: normal;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article blockquote p,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article blockquote span,
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article blockquote div {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* GitHub Admonition / Callout 提示框精细化排版 */
+.docs-api-system .docs-content-article .docs-callout {
+  --callout-accent: #2563eb;
+  --callout-border: rgba(37, 99, 235, 0.2);
+  --callout-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.065) 0%, rgba(59, 130, 246, 0.02) 100%);
+  --callout-icon-bg: rgba(59, 130, 246, 0.12);
+  --callout-dot: rgba(37, 99, 235, 0.7);
+  margin: 1.25rem 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--callout-border);
+  border-left: 3px solid var(--callout-accent);
+  background: var(--callout-bg);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article .docs-callout {
+  --callout-accent: #60a5fa;
+  --callout-border: rgba(96, 165, 250, 0.18);
+  --callout-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(20, 20, 20, 0.85) 100%);
+  --callout-icon-bg: rgba(96, 165, 250, 0.14);
+  --callout-dot: rgba(96, 165, 250, 0.75);
+}
+.docs-api-system .docs-content-article .docs-callout-warning {
+  --callout-accent: #d97706;
+  --callout-border: rgba(217, 119, 6, 0.22);
+  --callout-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.07) 0%, rgba(245, 158, 11, 0.025) 100%);
+  --callout-icon-bg: rgba(245, 158, 11, 0.14);
+  --callout-dot: rgba(217, 119, 6, 0.75);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article .docs-callout-warning {
+  --callout-accent: #fbbf24;
+  --callout-border: rgba(251, 191, 36, 0.18);
+  --callout-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(20, 20, 20, 0.85) 100%);
+  --callout-icon-bg: rgba(251, 191, 36, 0.14);
+  --callout-dot: rgba(251, 191, 36, 0.8);
+}
+.docs-api-system .docs-content-article .docs-callout-danger {
+  --callout-accent: #dc2626;
+  --callout-border: rgba(220, 38, 38, 0.2);
+  --callout-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.065) 0%, rgba(239, 68, 68, 0.02) 100%);
+  --callout-icon-bg: rgba(239, 68, 68, 0.12);
+  --callout-dot: rgba(220, 38, 38, 0.7);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article .docs-callout-danger {
+  --callout-accent: #f87171;
+  --callout-border: rgba(248, 113, 113, 0.18);
+  --callout-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(20, 20, 20, 0.85) 100%);
+  --callout-icon-bg: rgba(248, 113, 113, 0.14);
+  --callout-dot: rgba(248, 113, 113, 0.75);
+}
+.docs-api-system .docs-content-article .docs-callout-success {
+  --callout-accent: #16a34a;
+  --callout-border: rgba(22, 163, 74, 0.2);
+  --callout-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.065) 0%, rgba(34, 197, 94, 0.02) 100%);
+  --callout-icon-bg: rgba(34, 197, 94, 0.12);
+  --callout-dot: rgba(22, 163, 74, 0.7);
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article .docs-callout-success {
+  --callout-accent: #4ade80;
+  --callout-border: rgba(74, 222, 128, 0.18);
+  --callout-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%, rgba(20, 20, 20, 0.85) 100%);
+  --callout-icon-bg: rgba(74, 222, 128, 0.14);
+  --callout-dot: rgba(74, 222, 128, 0.75);
+}
+.docs-api-system .docs-content-article .docs-callout-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.docs-api-system .docs-content-article .docs-callout-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--callout-icon-bg);
+  color: var(--callout-accent);
+  flex-shrink: 0;
+}
+.docs-api-system .docs-content-article .docs-callout-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--callout-accent);
+}
+.docs-api-system .docs-content-article .docs-callout-body {
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #3f3f46;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article .docs-callout-body {
+  color: #d4d4d8;
+}
+.docs-api-system .docs-content-article .docs-callout-body p {
+  margin: 0 0 6px 0 !important;
+  line-height: 1.72;
+  color: inherit !important;
+  white-space: pre-line;
+}
+.docs-api-system .docs-content-article .docs-callout-body p:last-child {
+  margin-bottom: 0 !important;
+}
+.docs-api-system .docs-content-article .docs-callout-body ul,
+.docs-api-system .docs-content-article .docs-callout-body ol {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.docs-api-system .docs-content-article .docs-callout-body p + ul,
+.docs-api-system .docs-content-article .docs-callout-body p + ol,
+.docs-api-system .docs-content-article .docs-callout-body ul + p,
+.docs-api-system .docs-content-article .docs-callout-body ol + p {
+  margin-top: 6px !important;
+}
+.docs-api-system .docs-content-article .docs-callout-body ul > li {
+  position: relative;
+  padding-left: 15px;
+  margin: 0 !important;
+  line-height: 1.72;
+}
+.docs-api-system .docs-content-article .docs-callout-body ul > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--callout-dot);
+}
+.docs-api-system .docs-content-article .docs-callout-body ol {
+  counter-reset: docs-callout-counter;
+}
+.docs-api-system .docs-content-article .docs-callout-body ol > li {
+  counter-increment: docs-callout-counter;
+  position: relative;
+  padding-left: 20px;
+  margin: 0 !important;
+  line-height: 1.72;
+}
+.docs-api-system .docs-content-article .docs-callout-body ol > li::before {
+  content: counter(docs-callout-counter) '.';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--callout-accent);
+}
+.docs-api-system .docs-content-article .docs-callout-body li > p {
+  margin: 0 !important;
+}
+.docs-api-system .docs-content-article .docs-callout-body strong {
+  font-weight: 600;
+  color: #18181b;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article .docs-callout-body strong {
+  color: #fafafa;
+}
+.docs-api-system .docs-content-article .docs-callout-body :not(pre) > code {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.docs-api-system .docs-content-article a:not(.docs-btn-link) {
+  color: #2563eb;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article a:not(.docs-btn-link) {
+  color: #60a5fa;
+}
+.docs-api-system .docs-content-article a:not(.docs-btn-link):hover {
+  text-decoration: underline;
+}
+.docs-api-system .docs-content-article a.docs-btn-link,
+.docs-api-system .docs-content-article a.docs-btn-link:hover {
+  text-decoration: none;
+}
+.docs-api-system .docs-content-article strong {
+  font-weight: 600;
+  color: #18181b;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article strong {
+  color: rgba(255, 255, 255, 0.95);
+}
+.docs-api-system .docs-content-article ul,
+.docs-api-system .docs-content-article ol {
+  margin-bottom: 1.15rem;
+  padding-left: 1.35rem;
+}
+.docs-api-system .docs-content-article ul {
+  list-style-type: disc;
+}
+.docs-api-system .docs-content-article ol {
+  list-style-type: decimal;
+}
+.docs-api-system .docs-content-article li {
+  margin-bottom: 0.45rem;
+  line-height: 1.72;
+  color: #3f3f46;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article li {
+  color: rgba(255, 255, 255, 0.75);
+}
+.docs-api-system .docs-content-article li::marker {
+  color: #a1a1aa;
+}
+:is(.dark, body[data-theme='dark']) .docs-api-system .docs-content-article li::marker {
+  color: #52525b;
+}
+
+/* 4. 滚动条与步骤条 */
+.docs-api-system .docs-sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.docs-api-system .docs-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.docs-api-system .docs-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+}
+body[data-theme='dark'] .docs-api-system .docs-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+}
+.docs-api-system .no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.docs-api-system .no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.docs-api-system .docs-steps-container {
+  counter-reset: step-counter;
+  border-left: 2px solid var(--border-custom);
+  margin-left: 1rem;
+  padding-left: 1.5rem;
+  position: relative;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.docs-api-system .docs-steps-container h3,
+.docs-api-system .docs-steps-container h2 {
+  counter-increment: step-counter;
+  position: relative;
+}
+.docs-api-system .docs-steps-container h3::before,
+.docs-api-system .docs-steps-container h2::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: -2.25rem;
+  top: 0.15rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--background);
+  border: 2px solid var(--border-custom);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+/* 5. 后台文档管理 (DocsManager) 独立样式 */
+.docs-api-system .ant-tree .ant-tree-treenode {
+  display: flex !important;
+  align-items: center !important;
+  padding: 2px 0 !important;
+  border-radius: 6px;
+  min-height: 28px !important;
+  transition: background 0.15s, border-left 0.15s;
+  position: relative;
+}
+.docs-api-system .ant-tree .ant-tree-indent-unit {
+  width: 12px !important;
+}
+.docs-api-system .ant-tree .ant-tree-draggable-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.35;
+  width: 14px !important;
+  height: 24px !important;
+  margin: 0 1px 0 0 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  cursor: grab !important;
+  transition: opacity 0.15s;
+}
+.docs-api-system .ant-tree .ant-tree-treenode:hover .ant-tree-draggable-icon {
+  opacity: 0.7;
+}
+.docs-api-system .ant-tree .ant-tree-switcher {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 16px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: color 0.15s;
+}
+.docs-api-system .ant-tree .ant-tree-node-content-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 0 2px !important;
+  height: 24px !important;
+  background: transparent !important;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.docs-api-system .tree-node-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.docs-api-system .tree-actions-btn {
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+  transform: translateX(4px);
+}
+.docs-api-system .tree-node-row:hover .tree-actions-btn {
+  opacity: 1;
+  transform: translateX(0);
+}
+.docs-api-system .github-theme {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+}
+
+/* 文档编辑器全屏 / 预览 / 裁剪：后台内容层 z-index 为 1，会把 fixed 层压在顶栏和侧栏下面，并被 overflow 裁切 */
+body:has(.docs-api-system .md-editor.md-editor-fullscreen) .ant-layout-content,
+body:has(.docs-api-system .medium-zoom-image--opened) .ant-layout-content,
+body:has(.md-editor-modal-mask) .ant-layout-content {
+  z-index: 2000 !important;
+  overflow: visible !important;
+}
+body:has(.docs-api-system .md-editor.md-editor-fullscreen) .docs-api-system,
+body:has(.docs-api-system .md-editor.md-editor-fullscreen) .docs-api-system > div,
+body:has(.docs-api-system .medium-zoom-image--opened) .docs-api-system,
+body:has(.docs-api-system .medium-zoom-image--opened) .docs-api-system > div,
+body:has(.md-editor-modal-mask) .docs-api-system,
+body:has(.md-editor-modal-mask) .docs-api-system > div {
+  overflow: visible !important;
+}
+.docs-api-system .md-editor.md-editor-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+}
+.docs-api-system .md-editor-preview img {
+  max-width: 100%;
+  height: auto;
+}
+body:has(.docs-api-system .medium-zoom-image--opened) .docs-api-system .md-editor,
+body:has(.docs-api-system .medium-zoom-image--opened) .docs-api-system .md-editor-preview-wrapper {
+  overflow: visible !important;
+}
+.medium-zoom-overlay {
+  z-index: 1500 !important;
+}
+.medium-zoom-image--opened {
+  z-index: 2101 !important;
+}
+.md-editor-modal-mask {
+  z-index: 2100 !important;
+}
+.md-editor-modal {
+  z-index: 2101 !important;
+}
+.md-editor-modal-clip .md-editor-modal[style*="width: 100%"],
+.md-editor-modal-clip .md-editor-modal[style*="width:100%"] {
+  inset-inline-start: 0 !important;
+  inset-block-start: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.md-editor-modal-clip .md-editor-modal[style*="width: 100%"] .md-editor-modal-body,
+.md-editor-modal-clip .md-editor-modal[style*="width:100%"] .md-editor-modal-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.md-editor-modal-clip .md-editor-modal[style*="width: 100%"] .md-editor-clip,
+.md-editor-modal-clip .md-editor-modal[style*="width:100%"] .md-editor-clip {
+  flex: 1;
+  height: auto !important;
+  min-height: 0;
+}
+.md-editor-clip-preview {
+  background: #111;
+  overflow: hidden;
+}
+.md-editor-clip-preview-target,
+.md-editor-clip-preview-target > div {
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+}

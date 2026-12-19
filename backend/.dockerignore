@@ -1,0 +1,10 @@
+target/
+debug/
+data/
+logs/
+*.log
+*.db
+*.sqlite
+*.rs.bk
+.env
+.env.*

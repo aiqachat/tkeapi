@@ -1,0 +1,1590 @@
+<!--
+  tkeapi (tokensbyte) opensource
+  © 2026 tkeapi.com
+  @copyright      Copyright netbcloud/wstianxia 
+  @license        AGPL-3.0 (https://www.tkeapi.com/)
+-->
+
+{% extends "base.html" %}
+{% set current_page = "home" %}
+{% block title %}{{ seo.meta_title | default(value="Tkeapi") }} - 统一 AI 模型 API 接入平台{% endblock %}
+{% block content %}
+
+<style>
+/* Home specific styles */
+.hero {
+  position: relative;
+  padding: calc(var(--nav-height) + 80px) 0 80px;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-background { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+#hero-particles { position: absolute; inset: 0; z-index: 1; }
+.glow-blob { position: absolute; filter: blur(100px); opacity: 0.6; border-radius: 50%; }
+.blob-1 { top: -10%; left: 10%; width: 500px; height: 500px; background: rgba(22, 100, 255, 0.3); }
+[data-theme="light"] .blob-1 { background: rgba(99, 102, 241, 0.2); }
+.blob-2 { top: 20%; right: 10%; width: 400px; height: 400px; background: rgba(59, 130, 246, 0.25); }
+[data-theme="light"] .blob-2 { background: rgba(59, 130, 246, 0.15); }
+.noise-overlay { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.03; mix-blend-mode: overlay; z-index: 2; }
+.hero-content { position: relative; z-index: 10; max-width: 800px; padding: 0 24px; display: flex; flex-direction: column; align-items: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 9999px; font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 32px; box-shadow: var(--shadow-sm); }
+.hero-title { font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px; color: var(--text-primary); }
+.hero-subtitle { font-size: clamp(1.1rem, 2vw, 1.25rem); color: var(--text-secondary); max-width: 650px; margin-bottom: 40px; line-height: 1.6; }
+
+.api-display-container { width: 100%; max-width: 580px; margin: 0 auto 48px; }
+.api-address-box { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border-color); padding: 6px 6px 6px 24px; border-radius: 9999px; box-shadow: var(--shadow-sm); transition: all var(--transition-fast); }
+.api-address-box:hover { border-color: rgba(22, 100, 255, 0.4); box-shadow: var(--shadow-md); }
+.api-prefix { color: var(--text-muted); font-size: 14px; padding-right: 16px; border-right: 1px solid var(--border-color); margin-right: 16px; }
+#api-url-text { color: var(--text-primary); font-family: var(--font-sans); font-size: 16px; font-weight: 500; flex: 1; text-align: left; background: none; border: none; padding: 0; }
+.api-copy-btn { background: var(--brand-primary); color: #fff; border: none; padding: 10px 20px; border-radius: 9999px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all var(--transition-fast); position: relative; }
+.api-copy-btn:hover { filter: brightness(0.9); transform: translateY(-1px); }
+.api-copy-btn .btn-text { color: #fff; }
+.copy-tooltip { position: absolute; top: -40px; left: 50%; transform: translateX(-50%) translateY(10px); background: #10b981; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s; white-space: nowrap; }
+.api-copy-btn.copied .copy-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.hero-marquee-container { width: 100%; max-width: 1200px; overflow: hidden; position: relative; z-index: 20; }
+.hero-marquee { display: flex; overflow: hidden; --gap: 4rem; gap: var(--gap); padding: 24px 0; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+.marquee-track { display: flex; min-width: 100%; flex-shrink: 0; align-items: center; gap: var(--gap); animation: scrollMarquee 40s linear infinite; }
+.marquee-item { opacity: 0.5; transition: opacity var(--transition-fast); filter: grayscale(1); }
+.marquee-item:hover { opacity: 1; filter: grayscale(0); }
+.marquee-text { font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+@keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-100% - var(--gap))); } }
+
+.stats { padding: 40px 0; background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.si b { display: block; font-size: 36px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.si span { color: var(--text-secondary); font-size: 15px; font-weight: 500; }
+@media(max-width: 768px) { .stats-row { grid-template-columns: repeat(2, 1fr); gap: 32px; } }
+
+.feat-sec { padding: 100px 0; background: var(--bg-primary); text-align: center; }
+.feat-sec h2 { font-size: 32px; font-weight: 800; color: var(--text-primary); margin-bottom: 16px; }
+.feat-sec .sub { color: var(--text-secondary); font-size: 18px; margin-bottom: 60px; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; text-align: left; }
+.feat-card { padding: 32px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; transition: all var(--transition-normal); }
+.feat-card:hover { transform: translateY(-5px); border-color: rgba(22, 100, 255, 0.3); box-shadow: var(--shadow-lg); }
+.feat-card .ic { width: 48px; height: 48px; border-radius: 12px; background: rgba(22, 100, 255, 0.1); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.feat-card h3 { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; }
+.feat-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
+
+.qnav { padding: 0 0 100px; background: var(--bg-primary); }
+.qnav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.qnav-card { display: block; padding: 32px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; transition: all var(--transition-normal); position: relative; overflow: hidden; }
+.qnav-card:hover { border-color: rgba(22, 100, 255, 0.4); transform: translateY(-4px); box-shadow: var(--shadow-md); background: rgba(22, 100, 255, 0.05); }
+.qnav-card .qic { width: 40px; height: 40px; color: var(--text-primary); margin-bottom: 20px; }
+.qnav-card h3 { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; }
+.qnav-card p { color: var(--text-secondary); font-size: 15px; margin-bottom: 0; }
+.qnav-card .arr { position: absolute; right: 32px; top: 32px; font-size: 24px; color: var(--brand-primary); opacity: 0; transform: translateX(-10px); transition: all var(--transition-normal); }
+.qnav-card:hover .arr { opacity: 1; transform: translateX(0); }
+
+/* CTA Banner styles */
+.cta-banner {
+  padding: 100px 0;
+  background: transparent;
+  text-align: center;
+}
+.cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: transparent;
+  padding: 40px 24px;
+}
+.cta-content h2 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  letter-spacing: -0.03em;
+}
+.cta-desc {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+.cta-desc code {
+  background: #0f1015;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #3b82f6;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.95em;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+[data-theme="light"] .cta-desc code {
+  background: rgba(22, 100, 255, 0.05);
+  border: 1px solid rgba(22, 100, 255, 0.15);
+  color: #2563eb;
+}
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+.cta-actions a {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 9999px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cta-primary {
+  background: var(--brand-primary) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(128, 128, 128, 0.15);
+}
+.cta-primary:hover {
+  filter: brightness(0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(128, 128, 128, 0.25);
+}
+.cta-secondary-wrapper {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+}
+.cta-secondary-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0px;
+  background: linear-gradient(90deg, #f26058 0%, #f08b29 35%, #e2aa30 70%, #829c87 100%);
+  border-radius: 9999px;
+  filter: blur(14px);
+  opacity: 0.75;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.cta-secondary-wrapper:hover::before {
+  opacity: 0.95;
+  filter: blur(18px);
+}
+.cta-secondary {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #f26058 0%, #f08b29 35%, #e2aa30 70%, #829c87 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.cta-secondary:hover {
+  transform: translateY(-2px);
+}
+@media(max-width: 768px) {
+  .cta-actions {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .cta-secondary-wrapper {
+    width: 100%;
+  }
+  .cta-actions a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Tech theme specific styles */
+.tech-split-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + 60px) 24px 60px;
+  min-height: 80vh;
+}
+.tech-left {
+  flex: 1;
+  text-align: left;
+}
+.tech-right {
+  width: 48%;
+  max-width: 550px;
+}
+.tech-title {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+.tech-subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+.tech-terminal {
+  background: #09090b;
+  border: 1px solid var(--brand-primary);
+  box-shadow: var(--shadow-glow);
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+.terminal-hdr {
+  display: flex;
+  align-items: center;
+  background: #18181b;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+.terminal-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #eab308; }
+.dot.green { background: #22c55e; }
+.terminal-title {
+  margin-left: 16px;
+  font-size: 12px;
+  color: #a1a1aa;
+  font-family: monospace;
+}
+.terminal-body {
+  padding: 16px;
+}
+.terminal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 8px;
+}
+.term-tab {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #a1a1aa;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.term-tab.active, .term-tab:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+.term-code {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e4e4e7;
+  font-family: 'JetBrains Mono', monospace;
+}
+.t-cmd { color: #f43f5e; }
+.t-str { color: #10b981; }
+.t-key { color: #60a5fa; }
+.t-val { color: #f59e0b; }
+.t-kwd { color: #a78bfa; }
+
+/* Dark Gradient cosmic SaaS specific styles */
+.cosmic-hero {
+  position: relative;
+  padding: calc(var(--nav-height) + 80px) 0 80px;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.cosmic-title {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #fff 20%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .cosmic-title {
+  background: linear-gradient(135deg, #09090b 20%, #3f3f46 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cosmic-subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+/* 3D Stack Card Wall */
+.neon-card-wall {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 220px;
+  margin: 40px auto 0;
+  perspective: 1000px;
+}
+.neon-stack-card {
+  position: absolute;
+  width: 200px;
+  height: 110px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+[data-theme="light"] .neon-stack-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+.neon-stack-card:hover {
+  transform: translateY(-12px) rotateY(-8deg) scale(1.08) !important;
+  border-color: var(--brand-primary);
+  box-shadow: 0 15px 35px rgba(236, 72, 153, 0.25);
+  z-index: 20 !important;
+}
+.card-openai { top: 0; left: 40px; transform: rotate(-8deg); z-index: 10; }
+.card-claude { top: 20px; right: 40px; transform: rotate(6deg); z-index: 11; }
+.card-deepseek { bottom: 10px; left: 80px; transform: rotate(-4deg); z-index: 12; }
+.card-gemini { bottom: 20px; right: 80px; transform: rotate(3deg); z-index: 13; }
+
+.neon-stack-card.active {
+  transform: translateY(-16px) rotateY(0deg) scale(1.12) !important;
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 15px 40px rgba(236, 72, 153, 0.35) !important;
+  z-index: 50 !important;
+}
+.neon-stack-card.dimmed {
+  opacity: 0.25 !important;
+  transform: scale(0.88) !important;
+  filter: blur(1px);
+}
+
+/* Cosmic SaaS Calculator specific styles */
+.cosmic-calculator-container {
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.cosmic-calculator {
+  position: relative;
+  border-radius: 16px;
+  background: rgba(20, 20, 20, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-align: left;
+}
+[data-theme="light"] .cosmic-calculator {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+}
+.calc-inner {
+  padding: 24px;
+}
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.calc-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.calc-close {
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.2s;
+  line-height: 1;
+}
+.calc-close:hover {
+  color: var(--text-primary);
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: center;
+}
+.calc-model-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+[data-theme="light"] .calc-model-badge {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+.calc-model-logo {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+[data-theme="light"] .calc-model-logo {
+  background: rgba(0, 0, 0, 0.04);
+}
+.calc-model-badge h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+.calc-model-badge p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.calc-rates {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rate-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.rate-val {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+/* Sliders style */
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.slider-val {
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+/* Advanced sliders input track styling */
+.slider-group input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+[data-theme="light"] .slider-group input[type="range"] {
+  background: rgba(0, 0, 0, 0.08);
+}
+.slider-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+  transition: transform 0.1s;
+}
+.slider-group input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+/* Total cost bar */
+.calc-total-bar {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+[data-theme="light"] .calc-total-bar {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+.total-cost-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.total-cost-box span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.total-cost-val {
+  font-size: 26px;
+  font-weight: 850;
+  color: var(--text-primary);
+}
+.save-cost-box {
+  text-align: right;
+}
+.save-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.save-cost-box p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+}
+@media(max-width: 768px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.neon-stack-card .card-icon {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.neon-stack-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--text-primary);
+}
+.neon-stack-card p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media(max-width: 768px) {
+  .tech-split-hero {
+    flex-direction: column;
+    padding-top: calc(var(--nav-height) + 30px);
+    text-align: center;
+    gap: 30px;
+  }
+  .tech-left {
+    text-align: center;
+  }
+  .tech-right {
+    width: 100%;
+  }
+  .neon-card-wall {
+    height: 380px;
+    max-width: 280px;
+  }
+  .card-openai { top: 0; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+  .card-claude { top: 90px; left: 50%; transform: translateX(-50%) rotate(3deg); }
+  .card-deepseek { top: 180px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+  .card-gemini { top: 270px; left: 50%; transform: translateX(-50%) rotate(2deg); }
+}
+
+.terminal-run-btn {
+  margin-left: auto;
+  background: var(--brand-primary);
+  border: none;
+  color: #fff !important;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+  height: 24px;
+}
+.terminal-run-btn:hover {
+  filter: brightness(1.15);
+}
+.terminal-run-btn.running {
+  background: #27272a;
+  color: #71717a !important;
+  cursor: not-allowed;
+}
+.terminal-output-window {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 12px;
+  padding-top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #a1a1aa;
+  max-height: 200px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+.output-stream-content {
+  color: #f4f4f5;
+  white-space: pre-wrap;
+  word-break: break-all;
+  border-left: 2px solid var(--brand-primary);
+  padding-left: 10px;
+  margin: 10px 0;
+}
+</style>
+{% if style and style.current_style == "tech" %}
+<!-- Tech Split Hero -->
+<header class="tech-split-hero">
+  <div class="tech-left">
+    <div class="hero-badge" style="border-radius: 0px;"><span data-i18n="hero_badge">✨ Explore Next-Gen AI</span> <span class="arrow">→</span></div>
+    <h1 class="tech-title">
+      <span data-i18n-dynamic="{{ home.hero_title | default(value="") }}" data-i18n-key="hero_title">{{ home.hero_title | default(value="一个接口，调用全球数百个 AI 模型") }}</span>
+    </h1>
+    <p class="tech-subtitle" data-i18n-dynamic="{{ home.hero_subtitle | default(value="") }}" data-i18n-key="hero_subtitle">{{ home.hero_subtitle | default(value="OpenAI兼容和原生格式，极速接入主流模型，零门槛开始") }}</p>
+    
+    <!-- API Display -->
+    <div class="api-display-container" style="margin: 0; max-width: 100%;">
+      <div class="api-address-box" style="border-radius: 0px; padding: 4px 4px 4px 16px;">
+        <span class="api-prefix" data-i18n="api_base_url">API Base URL</span>
+        <code id="api-url-text">{{ home.api_base_url | default(value="") }}</code>
+        <button class="api-copy-btn" onclick="copyApiUrl()" aria-label="复制 API 地址" style="border-radius: 0px;">
+          <span class="btn-text" data-i18n="btn_copy">Copy</span> 
+          <span class="copy-tooltip" data-i18n="btn_copied">Copied!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="tech-right">
+    <div class="tech-terminal">
+      <div class="terminal-hdr">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-title">tkeapi_playground.sh</div>
+        <button class="terminal-run-btn" onclick="runTerminalCode(this)">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="margin-right:4px;"><path d="M8 5v14l11-7z"/></svg>
+          <span class="run-btn-text">Run</span>
+        </button>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-tabs">
+          <button class="term-tab active" onclick="switchTermTab(this, 'curl')">cURL</button>
+          <button class="term-tab" onclick="switchTermTab(this, 'js')">Node.js</button>
+          <button class="term-tab" onclick="switchTermTab(this, 'py')">Python</button>
+        </div>
+        <pre class="term-code" id="term-curl"><code><span class="t-cmd">$ curl</span> <span class="api-base-url-placeholder">{{ home.api_base_url | default(value="https://api.example.com/v1") }}</span>/chat/completions \
+  -H <span class="t-str">"Authorization: Bearer sk-arts..."</span> \
+  -d '{
+    <span class="t-key">"model"</span>: <span class="t-val">"deepseek-chat"</span>,
+    <span class="t-key">"messages"</span>: [{"role": "user", "content": "介绍一下 Tkeapi"}]
+  }'</code></pre>
+        <pre class="term-code" id="term-js" style="display:none;"><code><span class="t-kwd">import</span> OpenAI <span class="t-kwd">from</span> <span class="t-str">"openai"</span>;
+const openai = <span class="t-kwd">new</span> OpenAI({
+  apiKey: <span class="t-str">"sk-arts..."</span>,
+  baseURL: <span class="t-str">"<span class="api-base-url-placeholder">{{ home.api_base_url | default(value="https://api.example.com/v1") }}</span>"</span>
+});
+const res = <span class="t-kwd">await</span> openai.chat.completions.create({
+  model: <span class="t-str">"claude-3-5-sonnet"</span>,
+  messages: [{"role": "user", "content": "介绍一下 Tkeapi"}]
+});</code></pre>
+        <pre class="term-code" id="term-py" style="display:none;"><code><span class="t-kwd">from</span> openai <span class="t-kwd">import</span> OpenAI
+client = OpenAI(
+  api_key=<span class="t-str">"sk-arts..."</span>,
+  base_url=<span class="t-str">"<span class="api-base-url-placeholder">{{ home.api_base_url | default(value="https://api.example.com/v1") }}</span>"</span>
+)
+resp = client.chat.completions.create(
+  model=<span class="t-str">"gpt-4o"</span>,
+  messages=[{"role": "user", "content": "介绍一下 Tkeapi"}]
+)</code></pre>
+        
+        <!-- Simulated Output Screen -->
+        <div class="terminal-output-window" style="display: none;">
+          <div class="output-line log-cmd" style="color: #60a5fa;"></div>
+          <div class="output-line log-status" style="color: #10b981; margin: 4px 0;"></div>
+          <div class="output-stream-content"></div>
+          <div class="output-line log-usage" style="color: #71717a; font-size: 11px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% elif style and style.current_style == "fai_art" %}
+{% include "styles/fai_art/_home.html" %}
+
+{% elif style and style.current_style == "dark_gradient" %}
+<!-- Model Extraction logic for SaaS 3D stack cards -->
+{% set openai_model = "" %}
+{% set claude_model = "" %}
+{% set deepseek_model = "" %}
+{% set gemini_model = "" %}
+
+{% if models | length > 0 %}{% set_global openai_model = models[0] %}{% endif %}
+{% if models | length > 1 %}{% set_global claude_model = models[1] %}{% else %}{% set_global claude_model = openai_model %}{% endif %}
+{% if models | length > 2 %}{% set_global deepseek_model = models[2] %}{% else %}{% set_global deepseek_model = openai_model %}{% endif %}
+{% if models | length > 3 %}{% set_global gemini_model = models[3] %}{% else %}{% set_global gemini_model = openai_model %}{% endif %}
+
+<!-- Cosmic SaaS Hero -->
+<header class="cosmic-hero">
+  <div class="hero-background">
+    <div class="glow-blob blob-1" style="width: 600px; height: 600px; background: rgba(236, 72, 153, 0.15); filter: blur(140px); top: -10%;"></div>
+    <div class="glow-blob blob-2" style="width: 500px; height: 500px; background: rgba(139, 92, 246, 0.12); filter: blur(120px); top: 30%;"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <div class="hero-content" style="max-width: 900px; margin-bottom: 24px;">
+    <div class="hero-badge" style="border-radius: 9999px; background: rgba(236,72,153,0.05); border-color: rgba(236,72,153,0.2);"><span data-i18n="hero_badge" style="color: #ec4899;">✨ Explore Next-Gen AI</span> <span class="arrow" style="color: #ec4899;">→</span></div>
+    <h1 class="cosmic-title">
+      <span data-i18n-dynamic="{{ home.hero_title | default(value="") }}" data-i18n-key="hero_title">{{ home.hero_title | default(value="一个接口，调用全球数百个 AI 模型") }}</span>
+    </h1>
+    <p class="cosmic-subtitle" data-i18n-dynamic="{{ home.hero_subtitle | default(value="") }}" data-i18n-key="hero_subtitle">{{ home.hero_subtitle | default(value="OpenAI兼容和原生格式，极速接入主流模型，零门槛开始") }}</p>
+
+    <!-- API Base URL display card -->
+    <div class="api-display-container">
+      <div class="api-address-box" style="border-radius: 9999px; border-color: rgba(236, 72, 153, 0.3);">
+        <span class="api-prefix" data-i18n="api_base_url">API Base URL</span>
+        <code id="api-url-text" style="font-family: var(--font-sans);">{{ home.api_base_url | default(value="") }}</code>
+        <button class="api-copy-btn" onclick="copyApiUrl()" aria-label="复制 API 地址" style="border-radius: 9999px; background: var(--brand-gradient);">
+          <span class="btn-text" data-i18n="btn_copy">Copy URL</span> 
+          <span class="copy-tooltip" data-i18n="btn_copied">Copied!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Stack Card Wall -->
+  <div class="neon-card-wall">
+    <div class="neon-stack-card card-openai" 
+         onclick="selectCosmicCard(this)"
+         data-model-id="{{ openai_model.model_id | default(value='gpt-4o') }}"
+         data-model-name="{{ openai_model.model_name | default(value='GPT-4o') }}"
+         data-provider="{{ openai_model.provider | default(value='OpenAI') }}"
+         data-logo="🟢"
+         data-prompt-rate="{{ openai_model.billing.prompt_rate | default(value=10.0) }}"
+         data-completion-rate="{{ openai_model.billing.completion_rate | default(value=30.0) }}">
+      <div class="card-icon">
+        {% if openai_model.logo %}<img src="{{ openai_model.logo | safe }}" alt="logo" style="width: 24px; height: 24px; object-fit: contain;">{% else %}🟢{% endif %}
+      </div>
+      <div class="card-info">
+        <h4>{{ openai_model.model_name | default(value='OpenAI') }}</h4>
+        <p>{{ openai_model.model_id | default(value='gpt-4o') }}</p>
+      </div>
+    </div>
+    
+    <div class="neon-stack-card card-claude" 
+         onclick="selectCosmicCard(this)"
+         data-model-id="{{ claude_model.model_id | default(value='claude-3-5-sonnet') }}"
+         data-model-name="{{ claude_model.model_name | default(value='Claude 3.5 Sonnet') }}"
+         data-provider="{{ claude_model.provider | default(value='Anthropic') }}"
+         data-logo="🟣"
+         data-prompt-rate="{{ claude_model.billing.prompt_rate | default(value=21.0) }}"
+         data-completion-rate="{{ claude_model.billing.completion_rate | default(value=105.0) }}">
+      <div class="card-icon">
+        {% if claude_model.logo %}<img src="{{ claude_model.logo | safe }}" alt="logo" style="width: 24px; height: 24px; object-fit: contain;">{% else %}🟣{% endif %}
+      </div>
+      <div class="card-info">
+        <h4>{{ claude_model.model_name | default(value='Anthropic') }}</h4>
+        <p>{{ claude_model.model_id | default(value='claude-3-5-sonnet') }}</p>
+      </div>
+    </div>
+    
+    <div class="neon-stack-card card-deepseek" 
+         onclick="selectCosmicCard(this)"
+         data-model-id="{{ deepseek_model.model_id | default(value='deepseek-chat') }}"
+         data-model-name="{{ deepseek_model.model_name | default(value='DeepSeek-V3') }}"
+         data-provider="{{ deepseek_model.provider | default(value='DeepSeek') }}"
+         data-logo="🐳"
+         data-prompt-rate="{{ deepseek_model.billing.prompt_rate | default(value=1.0) }}"
+         data-completion-rate="{{ deepseek_model.billing.completion_rate | default(value=2.0) }}">
+      <div class="card-icon">
+        {% if deepseek_model.logo %}<img src="{{ deepseek_model.logo | safe }}" alt="logo" style="width: 24px; height: 24px; object-fit: contain;">{% else %}🐳{% endif %}
+      </div>
+      <div class="card-info">
+        <h4>{{ deepseek_model.model_name | default(value='DeepSeek') }}</h4>
+        <p>{{ deepseek_model.model_id | default(value='deepseek-chat') }}</p>
+      </div>
+    </div>
+    
+    <div class="neon-stack-card card-gemini" 
+         onclick="selectCosmicCard(this)"
+         data-model-id="{{ gemini_model.model_id | default(value='gemini-1.5-pro') }}"
+         data-model-name="{{ gemini_model.model_name | default(value='Gemini 1.5 Pro') }}"
+         data-provider="{{ gemini_model.provider | default(value='Google') }}"
+         data-logo="🔵"
+         data-prompt-rate="{{ gemini_model.billing.prompt_rate | default(value=9.0) }}"
+         data-completion-rate="{{ gemini_model.billing.completion_rate | default(value=27.0) }}">
+      <div class="card-icon">
+        {% if gemini_model.logo %}<img src="{{ gemini_model.logo | safe }}" alt="logo" style="width: 24px; height: 24px; object-fit: contain;">{% else %}🔵{% endif %}
+      </div>
+      <div class="card-info">
+        <h4>{{ gemini_model.model_name | default(value='Google') }}</h4>
+        <p>{{ gemini_model.model_id | default(value='gemini-1.5-pro') }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cosmic Price Calculator Widget -->
+  <div class="cosmic-calculator-container" style="display: none; width: 100%; max-width: 700px; margin: 40px auto 0; padding: 0 24px; position: relative; z-index: 100;">
+    <div class="cosmic-calculator">
+      <div class="calc-inner">
+        <div class="calc-header">
+          <h3 class="calc-title"><span data-i18n="calc_title">SaaS 流光价格计算器</span></h3>
+          <span class="calc-close" onclick="closeCosmicCalculator()">×</span>
+        </div>
+        
+        <div class="calc-grid">
+          <!-- Left: Model Info -->
+          <div class="calc-left">
+            <div class="calc-model-badge">
+              <span class="calc-model-logo" id="calc-logo">🤖</span>
+              <div style="min-width: 0;">
+                <h4 id="calc-model-id" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">gpt-4o</h4>
+                <p id="calc-provider">OpenAI</p>
+              </div>
+            </div>
+            <div class="calc-rates">
+              <div class="rate-row">
+                <span data-i18n="calc_input_price">输入价格</span>
+                <span class="rate-val" id="calc-input-rate">¥0.00 / M Tokens</span>
+              </div>
+              <div class="rate-row">
+                <span data-i18n="calc_output_price">输出价格</span>
+                <span class="rate-val" id="calc-output-rate">¥0.00 / M Tokens</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right: Sliders -->
+          <div class="calc-right">
+            <div class="slider-group">
+              <div class="slider-label">
+                <span data-i18n="calc_input_tokens">输入 Tokens 数量</span>
+                <span class="slider-val" id="val-input-tokens">100k</span>
+              </div>
+              <input type="range" id="slider-input" min="0" max="1000" step="10" value="100" oninput="updateCalculatorValues()">
+            </div>
+            
+            <div class="slider-group" style="margin-top: 20px;">
+              <div class="slider-label">
+                <span data-i18n="calc_output_tokens">输出 Tokens 数量</span>
+                <span class="slider-val" id="val-output-tokens">100k</span>
+              </div>
+              <input type="range" id="slider-output" min="0" max="1000" step="10" value="100" oninput="updateCalculatorValues()">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bottom Total Bar -->
+        <div class="calc-total-bar">
+          <div class="total-cost-box">
+            <span data-i18n="calc_total_cost">预估费用</span>
+            <span class="total-cost-val" id="calc-total-val">¥0.00</span>
+          </div>
+          <div class="save-cost-box">
+            <span class="save-badge" id="calc-save-percent">Save 35%</span>
+            <p data-i18n="calc_vs_official">对比官方直连节省</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% else %}
+<!-- Hero Section with Canvas Particles & Glow Blobs -->
+<header class="hero">
+  <div class="hero-background">
+    <canvas id="hero-particles"></canvas>
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span data-i18n="hero_badge">✨ Explore Next-Gen AI</span> <span class="arrow">→</span></div>
+    <h1 class="hero-title" data-i18n-dynamic="{{ home.hero_title | default(value="") }}" data-i18n-key="hero_title">{{ home.hero_title | default(value="一个接口，调用全球数百个 AI 模型") }}</h1>
+    <p class="hero-subtitle" data-i18n-dynamic="{{ home.hero_subtitle | default(value="") }}" data-i18n-key="hero_subtitle">{{ home.hero_subtitle | default(value="OpenAI兼容和原生格式，极速接入主流模型，零门槛开始") }}</p>
+
+    <!-- API Base URL display card -->
+    <div class="api-display-container">
+      <div class="api-address-box">
+        <span class="api-prefix" data-i18n="api_base_url">API Base URL</span>
+        <code id="api-url-text">{{ home.api_base_url | default(value="") }}</code>
+        <button class="api-copy-btn" onclick="copyApiUrl()" aria-label="复制 API 地址">
+          <span class="btn-text" data-i18n="btn_copy">Copy URL</span> 
+          <span class="arrow">→</span>
+          <span class="copy-tooltip" data-i18n="btn_copied">Copied!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infinite Logo Marquee Slider -->
+  <div class="hero-marquee-container">
+    <div class="hero-marquee">
+      <!-- Track 1 -->
+      <div class="marquee-track">
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #60a5fa;">DeepSeek</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #10a37f;">OpenAI</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #d97757;">Claude</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #1a73e8;">Google Gemini</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #06b6d4;">ByteDance 豆包</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #ff5a5f;">Alibaba 千问</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #ffb020;">Tencent 混元</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #a78bfa;">Midjourney</span>
+        </div>
+      </div>
+      <!-- Track 2 (Clone for infinite effect) -->
+      <div class="marquee-track" aria-hidden="true">
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #60a5fa;">DeepSeek</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #10a37f;">OpenAI</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #d97757;">Claude</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #1a73e8;">Google Gemini</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #06b6d4;">ByteDance 豆包</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #ff5a5f;">Alibaba 千问</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #ffb020;">Tencent 混元</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-text" style="color: #a78bfa;">Midjourney</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+{% endif %}
+
+{% if style.current_style != "fai_art" %}
+{% set_global marketplace_href = "/models" %}
+{% set_global marketplace_label = "模型广场|Model Marketplace" %}
+{% set_global show_marketplace = true %}
+{% if nav.items %}
+  {% for item in nav.items %}
+    {% if item.key == "marketplace" %}
+      {% if item.path %}
+        {% set_global marketplace_href = item.path %}
+      {% endif %}
+      {% if item.label %}
+        {% set_global marketplace_label = item.label %}
+      {% endif %}
+      {% if item.enabled is defined and item.enabled == false %}
+        {% set_global show_marketplace = false %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+<!-- Stats Section -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-row" id="portal-stats-row">
+      <div class="si"><b class="portal-stat-num" data-target="200" data-suffix="+">200+</b><span data-i18n="stats_models">AI 模型</span></div>
+      <div class="si"><b class="portal-stat-num" data-target="99.99" data-decimals="2" data-suffix="%">99.99%</b><span data-i18n="stats_uptime">服务可用率</span></div>
+      <div class="si"><b class="portal-stat-num" data-target="80" data-prefix="&lt;" data-suffix="ms">&lt;80ms</b><span data-i18n="stats_latency">首字平均延迟</span></div>
+      <div class="si"><b class="portal-stat-num portal-stat-infinity" data-special="infinity" data-final="&infin;">&infin;</b><span data-i18n="stats_concurrency">并发无上限</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="feat-sec">
+  <div class="wrap">
+    <h2 data-i18n="feat_title">为什么选择我们</h2>
+    <p class="sub" data-i18n="feat_subtitle">为开发者和企业打造的下一代极速 AI 大模型分发网关</p>
+    
+    <div class="feat-grid">
+      {% if home.features and home.features | length > 0 %}
+        {% for feat in home.features %}
+        <div class="feat-card">
+          <div class="ic">{{ feat.icon | default(value='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4z"/></svg>') | safe }}</div>
+          <h3 data-i18n-dynamic="{{ feat.title | default(value="") }}">{{ feat.title }}</h3>
+          <p data-i18n-dynamic="{{ feat.description | default(value="") }}">{{ feat.description }}</p>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="feat-card">
+          <div class="ic">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+          </div>
+          <h3 data-i18n="feat1_title">一键极速接入</h3>
+          <p data-i18n="feat1_desc">OpenAI 兼容 API 格式，只需修改 Base URL 和 Key，即可无缝替换至数百个主流模型，零代码成本迁移。</p>
+        </div>
+        <div class="feat-card">
+          <div class="ic">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <h3 data-i18n="feat2_title">全球模型全面覆盖</h3>
+          <p data-i18n="feat2_desc">聚合 OpenAI、Anthropic、Google Gemini、DeepSeek、字节跳动火山引擎等数十家顶级服务商的模型矩阵。</p>
+        </div>
+        <div class="feat-card">
+          <div class="ic">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4z"/></svg>
+          </div>
+          <h3 data-i18n="feat3_title">智能分流与高可用</h3>
+          <p data-i18n="feat3_desc">全球边缘节点路由，支持在主渠道高负载或故障时自动无感容灾重试，首字耗时降至毫秒级。</p>
+        </div>
+        <div class="feat-card">
+          <div class="ic">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 data-i18n="feat4_title">极致安全数据脱敏</h3>
+          <p data-i18n="feat4_desc">支持 IP 白名单防刷保护，端到端高强度加密传输，异步任务与计费明细日志支持 Base64 数据隐私脱敏。</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Columns Section -->
+<section class="qnav">
+  <div class="wrap">
+    <div class="qnav-grid">
+      {% if show_marketplace %}
+      <a href="{{ marketplace_href | default(value="/models") | safe }}" class="qnav-card">
+        <div class="qic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3 data-i18n-dynamic="{{ marketplace_label }}" data-i18n-key="qnav1_title">{{ marketplace_label }}</h3>
+        <p data-i18n="qnav1_desc">查看平台全部 AI 模型，覆盖文本、图像、视频、语音等能力</p>
+        <span class="arr">&rarr;</span>
+      </a>
+      {% endif %}
+      {% if columns.contact.enabled | default(value=true) %}
+      <a href="/home/contact" class="qnav-card">
+        <div class="qic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+        <h3 data-i18n-dynamic="{{ columns.contact.title | default(value="") }}" data-i18n-key="qnav2_title">{{ columns.contact.title | default(value="联系我们") }}</h3>
+        <p data-i18n="qnav2_desc">技术支持、商务合作、定制化需求</p>
+        <span class="arr">&rarr;</span>
+      </a>
+      {% endif %}
+      {% if columns.about.enabled | default(value=true) %}
+      <a href="/home/about" class="qnav-card">
+        <div class="qic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a2 2 0 0 0 1.78 2.95h11a2 2 0 0 0 1.78-2.95l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></div>
+        <h3 data-i18n-dynamic="{{ columns.about.title | default(value="") }}" data-i18n-key="qnav3_title">{{ columns.about.title | default(value="关于我们") }}</h3>
+        <p data-i18n-dynamic="{{ columns.about.press_title | default(value="") }}" data-i18n-key="about_press_title">{{ columns.about.press_title | default(value="统一大模型接口体验，让接入 AI 零负担") }}</p>
+        <span class="arr">&rarr;</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner Section -->
+<section class="cta-banner">
+  <div class="wrap">
+    <div class="cta-content">
+      <h2 data-i18n-dynamic="{{ home.cta_title | default(value="") }}" data-i18n-key="cta_title">{{ home.cta_title | default(value="准备好开始构建了吗？") }}</h2>
+      <p class="cta-desc" data-i18n-dynamic="{{ home.cta_description | default(value="") }}" data-i18n-key="cta_description">{{ home.cta_description | default(value="只需 3 分钟即可获取您的 API 密钥并开始创新。基础 URL：https://api.example.com/api，零成本平滑迁移。") | safe }}</p>
+      <div class="cta-actions">
+        {% set primary_text = home.cta_primary_btn_text | default(value="开始对话") %}
+        {% set primary_link = home.cta_primary_btn_link | default(value="https://api.example.com") %}
+        {% if primary_text %}
+        <a href="{{ primary_link }}" class="cta-primary" data-i18n-dynamic="{{ primary_text }}" data-i18n-key="cta_primary_btn_text">{{ primary_text }}</a>
+        {% endif %}
+        
+        {% set secondary_text = home.cta_secondary_btn_text | default(value="阅读文档") %}
+        {% set secondary_link = home.cta_secondary_btn_link | default(value="https://docs.example.com") %}
+        {% if secondary_text %}
+        <div class="cta-secondary-wrapper">
+          <a href="{{ secondary_link }}" class="cta-secondary" data-i18n-dynamic="{{ secondary_text }}" data-i18n-key="cta_secondary_btn_text">{{ secondary_text }}</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Connected Particles Animation & Dynamic Address Script -->
+<script>
+  function resolvePortalApiBaseUrl() {
+    const configuredUrl = "{{ home.api_base_url | default(value="") | safe }}".trim();
+    if (configuredUrl) return configuredUrl;
+    return window.location.origin + '/v1';
+  }
+
+  function syncPortalApiBaseUrl() {
+    const resolvedApiUrl = resolvePortalApiBaseUrl();
+    const apiUrlText = document.getElementById('api-url-text');
+    if (apiUrlText) apiUrlText.textContent = resolvedApiUrl;
+    document.querySelectorAll('.api-base-url-placeholder').forEach(el => {
+      el.textContent = resolvedApiUrl;
+    });
+    const urlRegex = /https?:\/\/[^\s<,，;；!！\(\)（）]+/g;
+    document.querySelectorAll('.cta-desc').forEach(ctaDesc => {
+      const raw = ctaDesc.textContent || '';
+      if (!urlRegex.test(raw)) return;
+      urlRegex.lastIndex = 0;
+      const parts = raw.split(urlRegex);
+      ctaDesc.replaceChildren();
+      parts.forEach((part, i) => {
+        if (part) ctaDesc.appendChild(document.createTextNode(part));
+        if (i < parts.length - 1) {
+          const code = document.createElement('code');
+          code.textContent = resolvedApiUrl;
+          ctaDesc.appendChild(code);
+        }
+      });
+    });
+  }
+
+  window.addEventListener('languageChanged', syncPortalApiBaseUrl);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    syncPortalApiBaseUrl();
+
+    // Update CTA button links dynamically to use the current site's address if they are the default hardcoded artsapi links
+    const ctaPrimary = document.querySelector('.cta-primary');
+    if (ctaPrimary && (ctaPrimary.getAttribute('href') === 'https://api.example.com' || ctaPrimary.getAttribute('href') === '')) {
+      ctaPrimary.setAttribute('href', window.location.origin);
+    }
+    
+    const ctaSecondary = document.querySelector('.cta-secondary');
+    if (ctaSecondary && (ctaSecondary.getAttribute('href') === 'https://docs.example.com' || ctaSecondary.getAttribute('href') === '')) {
+      ctaSecondary.setAttribute('href', window.location.origin + '/docs');
+    }
+
+    // Connect Particles Logic
+    const particleCanvas = document.getElementById('hero-particles');
+    if (particleCanvas) {
+      const ctx = particleCanvas.getContext('2d');
+      const numParticles = 60;
+      let pWidth = 0;
+      let pHeight = 0;
+      let particles = [];
+
+      function resizeCanvas() {
+        const heroSection = document.querySelector('.hero');
+        pWidth = window.innerWidth;
+        pHeight = heroSection ? heroSection.offsetHeight : 500;
+        particleCanvas.width = pWidth;
+        particleCanvas.height = pHeight;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * pWidth;
+          this.y = Math.random() * pHeight;
+          this.size = Math.random() * 2 + 0.5;
+          this.speedX = (Math.random() - 0.5) * 0.8;
+          this.speedY = (Math.random() - 0.5) * 0.8;
+          this.opacity = Math.random() * 0.5 + 0.2;
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          if (this.x < 0) this.x = pWidth;
+          if (this.x > pWidth) this.x = 0;
+          if (this.y < 0) this.y = pHeight;
+          if (this.y > pHeight) this.y = 0;
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < numParticles; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, pWidth, pHeight);
+        
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const rgbColor = isLight ? '99, 102, 241' : '150, 180, 255'; 
+
+        for (let i = 0; i < numParticles; i++) {
+          particles[i].update();
+          ctx.fillStyle = `rgba(${rgbColor}, ${particles[i].opacity})`;
+          ctx.beginPath();
+          ctx.arc(particles[i].x, particles[i].y, particles[i].size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        
+        for (let i = 0; i < numParticles; i++) {
+          for (let j = i + 1; j < numParticles; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(${rgbColor}, ${0.15 * (1 - distance / 120)})`;
+              ctx.lineWidth = 0.8;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      initParticles();
+      animateParticles();
+    }
+  });
+
+  function copyApiUrl() {
+    const apiText = document.getElementById('api-url-text').textContent;
+    const copyBtn = document.querySelector('.api-copy-btn');
+    const tooltip = copyBtn.querySelector('.copy-tooltip');
+
+    navigator.clipboard.writeText(apiText).then(() => {
+      copyBtn.classList.add('copied');
+      const btnTextEl = copyBtn.querySelector('.btn-text');
+      const oldText = btnTextEl.textContent;
+      const currentLang = typeof normalizeLang !== 'undefined' ? normalizeLang(document.documentElement.lang) : (document.documentElement.lang || 'zh');
+      const dict = typeof locales !== 'undefined' ? (locales[currentLang] || locales['zh']) : null;
+      btnTextEl.textContent = dict ? dict['btn_copied'] : '已复制!';
+      
+      setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        setTimeout(() => {
+          btnTextEl.textContent = oldText;
+        }, 200);
+      }, 2000);
+    }).catch(err => {
+      console.error('无法复制: ', err);
+    });
+  }
+
+  function switchTermTab(btn, lang) {
+    const container = btn.closest('.tech-terminal');
+    container.querySelectorAll('.term-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    container.querySelectorAll('.term-code').forEach(c => c.style.display = 'none');
+    container.querySelector('#term-' + lang).style.display = 'block';
+  }
+
+  let terminalTypingInterval = null;
+
+  function runTerminalCode(btn) {
+    if (btn.classList.contains('running')) return;
+    
+    const terminal = btn.closest('.tech-terminal');
+    const outputWindow = terminal.querySelector('.terminal-output-window');
+    const logCmd = outputWindow.querySelector('.log-cmd');
+    const logStatus = outputWindow.querySelector('.log-status');
+    const streamContent = outputWindow.querySelector('.output-stream-content');
+    const logUsage = outputWindow.querySelector('.log-usage');
+    
+    // Clear previous simulation
+    clearInterval(terminalTypingInterval);
+    btn.classList.add('running');
+    btn.querySelector('.run-btn-text').textContent = 'Running...';
+    
+    outputWindow.style.display = 'block';
+    
+    let resolvedApiUrl = window.location.origin + '/v1';
+    const configuredUrl = "{{ home.api_base_url | default(value="") | safe }}";
+    if (configuredUrl) {
+      resolvedApiUrl = configuredUrl;
+    }
+    
+    logCmd.textContent = '> [POST] Sending request to ' + resolvedApiUrl + '/chat/completions...';
+    logStatus.textContent = '';
+    streamContent.textContent = '';
+    logUsage.textContent = '';
+    
+    let isZh = (document.documentElement.lang || 'zh').startsWith('zh');
+    
+    const zhText = "你好！我是 Tkeapi 统一 API 服务。目前您的账号已成功接入我们平台！\n\n我们现已启用包括 DeepSeek-R1、GPT-4o、Claude 3.5 Sonnet、Gemini Pro 等在内的数百个主流 AI 模型。\n\n使用本平台您的优势在于：\n1. 一站式调用：无需多方充值，单个 API 密钥覆盖全球主流大模型。\n2. 智能主备路由：如果主渠道出现拥堵或故障，我们将毫秒级自动无感容灾，确保您的业务不中断。\n3. 极致性价比：提供更优的价格政策，提供 Base64 数据隐私脱敏保障。\n\n祝您开发愉快！";
+    const enText = "Hello! I am the Tkeapi Unified API assistant. We have currently integrated hundreds of leading AI models, including DeepSeek-R1, GPT-4o, Claude 3.5 Sonnet, Gemini Pro, and more.\n\nOur core advantages:\n1. Unified Access: Access global models with a single API Key and unified balance.\n2. Smart Routing: High availability with millisecond-level disaster recovery retry.\n3. Secure & Privacy: Base64 data desensitization and end-to-end encryption.\n\nHappy coding!";
+    
+    const textToType = isZh ? zhText : enText;
+    
+    setTimeout(() => {
+      logStatus.textContent = '> [HTTP] Status: 200 OK';
+      setTimeout(() => {
+        let index = 0;
+        terminalTypingInterval = setInterval(() => {
+          if (index < textToType.length) {
+            streamContent.textContent += textToType.charAt(index);
+            index++;
+            outputWindow.scrollTop = outputWindow.scrollHeight;
+          } else {
+            clearInterval(terminalTypingInterval);
+            logUsage.textContent = isZh 
+              ? '> [INFO] Usage: prompt_tokens: 15, completion_tokens: 182, total_cost: $0.00012'
+              : '> [INFO] Usage: prompt_tokens: 15, completion_tokens: 198, total_cost: $0.00012';
+            btn.classList.remove('running');
+            btn.querySelector('.run-btn-text').textContent = 'Run';
+            outputWindow.scrollTop = outputWindow.scrollHeight;
+          }
+        }, 15);
+      }, 500);
+    }, 600);
+  }
+
+  let activeCalculatorRate = { prompt: 10.0, completion: 30.0 };
+
+  function selectCosmicCard(card) {
+    const wall = card.closest('.neon-card-wall');
+    const cards = wall.querySelectorAll('.neon-stack-card');
+    
+    // Toggle active classes
+    const wasActive = card.classList.contains('active');
+    
+    cards.forEach(c => {
+      c.classList.remove('active');
+      c.classList.add('dimmed');
+    });
+    
+    if (wasActive) {
+      // If clicked again, close calculator
+      closeCosmicCalculator();
+      return;
+    }
+    
+    card.classList.remove('dimmed');
+    card.classList.add('active');
+    
+    // Set values into calculator
+    const calcContainer = document.querySelector('.cosmic-calculator-container');
+    const logo = card.getAttribute('data-logo');
+    const modelId = card.getAttribute('data-model-id');
+    const provider = card.getAttribute('data-provider');
+    const promptRate = parseFloat(card.getAttribute('data-prompt-rate') || '0');
+    const completionRate = parseFloat(card.getAttribute('data-completion-rate') || '0');
+    
+    activeCalculatorRate.prompt = promptRate;
+    activeCalculatorRate.completion = completionRate;
+    
+    document.getElementById('calc-logo').textContent = logo;
+    document.getElementById('calc-model-id').textContent = modelId;
+    document.getElementById('calc-provider').textContent = provider;
+    
+    // Check currency prefix
+    let isZh = (document.documentElement.lang || 'zh').startsWith('zh');
+    let curPrefix = isZh ? '¥' : '$';
+    
+    document.getElementById('calc-input-rate').textContent = curPrefix + promptRate.toFixed(2) + ' / M';
+    document.getElementById('calc-output-rate').textContent = curPrefix + completionRate.toFixed(2) + ' / M';
+    
+    // Random discount for visual SaaS WOW effect (based on real cost savings)
+    let discount = 35;
+    if (modelId.includes('deepseek')) discount = 20;
+    else if (modelId.includes('claude')) discount = 30;
+    else if (modelId.includes('gemini')) discount = 25;
+    document.getElementById('calc-save-percent').textContent = 'Save ' + discount + '%';
+    
+    // Show calculator
+    calcContainer.style.display = 'block';
+    
+    // Trigger recalculate
+    updateCalculatorValues();
+  }
+
+  function closeCosmicCalculator() {
+    const calcContainer = document.querySelector('.cosmic-calculator-container');
+    if (calcContainer) calcContainer.style.display = 'none';
+    
+    const cards = document.querySelectorAll('.neon-stack-card');
+    cards.forEach(c => {
+      c.classList.remove('active');
+      c.classList.remove('dimmed');
+    });
+  }
+
+  function updateCalculatorValues() {
+    const inputSlider = document.getElementById('slider-input');
+    const outputSlider = document.getElementById('slider-output');
+    
+    const inputVal = parseInt(inputSlider.value);
+    const outputVal = parseInt(outputSlider.value);
+    
+    document.getElementById('val-input-tokens').textContent = inputVal + 'k';
+    document.getElementById('val-output-tokens').textContent = outputVal + 'k';
+    
+    // Formula: (tokens_in_thousands * rate_per_million) / 1000
+    const totalCost = ((inputVal * activeCalculatorRate.prompt) + (outputVal * activeCalculatorRate.completion)) / 1000;
+    
+    let isZh = (document.documentElement.lang || 'zh').startsWith('zh');
+    let curPrefix = isZh ? '¥' : '$';
+    
+    document.getElementById('calc-total-val').textContent = curPrefix + totalCost.toFixed(3);
+  }
+
+  (function initPortalStatsCounter() {
+    const statsContainer = document.getElementById('portal-stats-row');
+    if (!statsContainer) return;
+
+    const statNums = statsContainer.querySelectorAll('.portal-stat-num');
+    if (!statNums.length) return;
+
+    function easeOutQuart(t) {
+      return 1 - Math.pow(1 - t, 4);
+    }
+
+    const items = Array.from(statNums).map(el => {
+      const isSpecial = el.getAttribute('data-special') === 'infinity';
+      const target = parseFloat(el.getAttribute('data-target')) || 0;
+      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      const finalHtml = el.getAttribute('data-final') || el.innerHTML;
+      return { el, isSpecial, target, decimals, prefix, suffix, finalHtml };
+    });
+
+    let animated = false;
+
+    function startAnimation() {
+      if (animated) return;
+      animated = true;
+
+      const duration = 1600;
+      const startTime = performance.now();
+      const infinityMilestones = ['100', '1.2k', '18k', '99k+', '500k+', '999k+', '∞'];
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutQuart(progress);
+
+        items.forEach(item => {
+          if (item.isSpecial) {
+            if (progress < 0.88) {
+              const idx = Math.min(Math.floor(progress * infinityMilestones.length), infinityMilestones.length - 2);
+              item.el.textContent = infinityMilestones[idx];
+            } else {
+              if (item.el.innerHTML !== item.finalHtml) {
+                item.el.innerHTML = item.finalHtml;
+              }
+            }
+          } else {
+            const val = item.target * eased;
+            const formatted = item.decimals > 0 ? val.toFixed(item.decimals) : Math.round(val).toString();
+            item.el.textContent = item.prefix + formatted + item.suffix;
+          }
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          items.forEach(item => {
+            if (item.isSpecial) {
+              item.el.innerHTML = item.finalHtml;
+            } else {
+              const finalNum = item.decimals > 0 ? item.target.toFixed(item.decimals) : item.target.toString();
+              item.el.textContent = item.prefix + finalNum + item.suffix;
+            }
+          });
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function prepareInitialState() {
+      items.forEach(item => {
+        if (item.isSpecial) {
+          item.el.textContent = '0';
+        } else {
+          const zero = item.decimals > 0 ? (0).toFixed(item.decimals) : '0';
+          item.el.textContent = item.prefix + zero + item.suffix;
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      let prepared = false;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            if (!prepared) {
+              prepareInitialState();
+              prepared = true;
+            }
+            setTimeout(startAnimation, 100);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -20px 0px'
+      });
+
+      prepareInitialState();
+      prepared = true;
+      observer.observe(statsContainer);
+    } else {
+      prepareInitialState();
+      setTimeout(startAnimation, 200);
+    }
+  })();
+</script>
+{% endblock %}

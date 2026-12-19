@@ -1,0 +1,158 @@
+[package]
+name = "tokensbyte-server"
+version = "0.1.0"
+edition = "2021"
+default-run = "tokensbyte-server"
+description = "TokensByte - Next-gen LLM API Distribution & Management Platform"
+[features]
+default = ["plugin_site_icons", "plugin_site_portal", "plugin_model_market_home"]
+plugin_site_icons = []       # 站点图标管理插件
+plugin_site_portal = []      # 站点门户插件
+plugin_model_market_home = [] # 模型站点门户插件
+# Mac cargo-zigbuild 交叉编译专用：强制 openssl-sys 源码静态编入（无 Linux OpenSSL sysroot）
+cross_compile = ["dep:openssl"]
+
+[dependencies]
+# Memory Allocator（多核高并发极致防碎片与物理内存主动回收）
+mimalloc = { version = "0.1", default-features = false }
+
+# Web framework（multipart：图片编辑上传；ws：中台接入实时状态 WebSocket 长连接）
+axum = { version = "0.8", features = ["multipart", "ws"] }
+# tower 由 axum / tower-http 传递引入；仅声明 util 以启用 MapRequestLayer，勿再 features=["full"]
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "fs", "compression-gzip"] }
+
+# Async runtime（tokio default=[]）。features 是并集：已启用的再写一遍不增加编译量。
+# 必留 rt-multi-thread：#[tokio::main] 需要；曾靠 ve-tos→hyper0.14 传递，去 SDK 后会丢。
+# macros/net/time/sync/io-util 已由 axum/reqwest 打开，此处只补本 crate 直接缺口。
+tokio = { version = "1.51.6", features = ["rt-multi-thread", "fs", "signal"] }
+tokio-stream = "0.1"
+futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "uuid", "json"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# HTTP client（gzip：上游 Content-Encoding；stream/multipart：SSE 与图床表单）
+reqwest = { version = "0.12", features = ["json", "stream", "gzip", "multipart"] }
+
+# Auth
+jsonwebtoken = { version = "12", default-features = false, features = ["rust_crypto"] }
+argon2 = "0.5"
+bcrypt = "0.15"
+rand = "0.8.6"
+
+# Config
+dotenvy = "0.15"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# ULID (for log_id generation)
+ulid = "1"
+
+# Encryption (for API keys)
+aes-gcm = "0.10"
+base64 = "0.22"
+
+# Utils
+thiserror = "2"
+anyhow = "1.0.103"
+regex = "1"
+governor = "0.7"
+dashmap = "6"
+# 邮件：同步 SmtpTransport + Message builder；TLS 用 rustls（勿开 tokio1-*，代码未用 AsyncSmtpTransport）
+lettre = { version = "0.11.25", default-features = false, features = ["rustls-tls", "builder", "smtp-transport", "hostname"] }
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+urlencoding = "2.1"
+form_urlencoded = "1"
+# url = "2"  # 源码无直接使用，通过 reqwest::Url 传递，不需要直接依赖
+# 支付验签：pkcs1v15/sha1/sha2/pem 均有渠道在用，勿再收窄（0.10 默认已含 encoding/pem 与 sha2）
+rsa = { version = "0.10", features = ["pkcs1v15", "sha1"] }
+rsa_sha1 = { package = "sha1", version = "0.11", default-features = false, features = ["oid"] }
+sha1 = { version = "0.10", default-features = false, features = ["oid"] }
+md-5 = "0.10"
+# Anyway Webhook Ed25519 验签；锁文件已随 rustls 引入同版本
+ring = "0.17"
+
+# Template engine (portal static HTML generation)
+tera = { version = "1", default-features = false }
+# 门户文档静态页：Markdown 转 HTML，不执行脚本
+pulldown-cmark = "0.13.6"
+chrono-tz = "0.10.4"
+
+# 系统运行时指标（关于页：CPU/内存/磁盘/主机）
+sysinfo = { version = "0.33", default-features = false, features = ["system", "disk"] }
+
+# 可选：仅 --features cross_compile（zigbuild）启用，避免交叉时找 Linux OpenSSL
+openssl = { version = "0.10.82", optional = true, features = ["vendored"] }
+x509-cert = "0.3.0"
+
+[build-dependencies]
+serde_json = "1"
+tera = { version = "1", default-features = false }
+
+# 本地开发：减小调试信息 + 增量编译 + 最大并行编译单元，缩短冷编译时间（不影响 release）
+[profile.dev]
+debug = false
+incremental = true
+codegen-units = 256
+
+[profile.release]
+# opt-level = 'z' 极限优化二进制体积，配合 lto = "thin" 跨 crate 深度剔除死代码
+opt-level = 'z'
+codegen-units = 1
+panic = 'abort'
+strip = true
+lto = "thin"
+debug = false
+
+[profile.dev.package."*"]
+# 加速编译：不对依赖进行 debug 生成并轻量级优化，极大缩短开发期间的编译和链接时间
+opt-level = 1
+debug = false
+incremental = false
+
+# 超重量级密码学依赖：关闭优化，纯追求编译速度（开发期不需要性能）
+[profile.dev.package.ring]
+opt-level = 0
+
+[profile.dev.package.rsa]
+opt-level = 0
+
+[profile.dev.package.num-bigint-dig]
+opt-level = 0
+
+[profile.dev.package.rustls]
+opt-level = 0
+
+# 解决 macOS dyld (Darwin 24+) 对过程宏 dylib 报 "mis-aligned LINKEDIT string pool" 问题
+[profile.dev.build-override]
+debug = 2
+strip = "none"
+
+[profile.dev.package.sqlx-macros]
+debug = 2
+strip = "none"
+
+[profile.release.build-override]
+debug = 2
+strip = "none"
+
+[profile.release.package.sqlx-macros]
+debug = 2
+strip = "none"
+

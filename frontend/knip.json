@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/pages/Plugins/**/*.tsx",
+    "src/pages/**/*.tsx"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}"
+  ],
+  "ignore": [
+    "src/pages/Plugins/Playground_2026/utils/flowReactFlowAdapter.check.ts"
+  ],
+  "ignoreDependencies": [
+    "camera-controls",
+    "three-mesh-bvh",
+    "tailwindcss"
+  ],
+  "ignoreExportsUsedInFile": true,
+  "rules": {
+    "types": "off",
+    "exports": "off",
+    "duplicates": "off"
+  }
+}

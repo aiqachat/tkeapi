@@ -1,0 +1,71 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+target*/
+
+# Environment
+.env
+.env.local
+.env.production.local
+.env.development.local
+.env.backup
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+data/*.db
+data/*.sqlite
+
+# Docker volumes
+/data/
+pgdata/
+!backend/src/**/data/
+
+# Build
+dist/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Logs
+/logs/
+/backend/logs/
+*.log
+.dev-pids/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Workspace
+.gemini/
+.workbuddy/
+/tmp/
+docker-images/
+backup/
+*.dump
+*.tar.gz
+newapi/
+token.txt
+dbtest/
+query_db.cjs
+backend/.cargo/
+*tokensbyte-server-bin
+tokensbyte-server-bin.stamp
+dockerimage/
+
+
+# 站点协议自动生成静态页面（由后端启动与设置变更时动态落盘，不跟踪更新）
+/frontend/public/legal/
+backend/git_log.txt

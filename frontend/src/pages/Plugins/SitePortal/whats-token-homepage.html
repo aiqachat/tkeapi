@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tkeapi - Global AI model API relay platform with BytePlus overseas resources. OpenAI-compatible unified endpoint for BytePlus, OpenAI, Claude, Gemini, Seedance, Seedream, and other model channels.">
+  <meta name="keywords" content="Tkeapi, API relay, API forwarding, AI model API, BytePlus Seedance, Seedream, GPT-4o, Claude, Gemini, BytePlus Seedance / Seedream, API subscription">
+  <title>Tkeapi - Global AI Model API Relay & Distribution Platform</title>
+  
+  <!-- Font Preloads -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            border: "indigo-950", /* placeholder override via variable */
+            border: "hsl(var(--border))",
+            input: "hsl(var(--input))",
+            ring: "hsl(var(--ring))",
+            background: "hsl(var(--background))",
+            foreground: "hsl(var(--foreground))",
+            primary: {
+              DEFAULT: "hsl(var(--primary))",
+              foreground: "hsl(var(--primary-foreground))",
+            },
+            secondary: {
+              DEFAULT: "hsl(var(--secondary))",
+              foreground: "hsl(var(--secondary-foreground))",
+            },
+            muted: {
+              DEFAULT: "hsl(var(--muted))",
+              foreground: "hsl(var(--muted-foreground))",
+            },
+            accent: {
+              DEFAULT: "hsl(var(--accent))",
+              foreground: "hsl(var(--accent-foreground))",
+            },
+            card: {
+              DEFAULT: "hsl(var(--card))",
+              foreground: "hsl(var(--card-foreground))",
+            },
+          },
+          borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)",
+            sm: "calc(var(--radius) - 4px)",
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles (Shadcn Theme & Grids) -->
+  <style type="text/css">
+    :root {
+      --background: 0 0% 100%;
+      --foreground: 240 10% 3.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 240 10% 3.9%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 240 10% 3.9%;
+      --primary: 240 5.9% 10%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 240 4.8% 95.9%;
+      --secondary-foreground: 240 5.9% 10%;
+      --muted: 240 4.8% 95.9%;
+      --muted-foreground: 240 3.8% 46.1%;
+      --accent: 240 4.8% 95.9%;
+      --accent-foreground: 240 5.9% 10%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 240 5.9% 90%;
+      --input: 240 5.9% 90%;
+      --ring: 240 5.9% 10%;
+      --radius: 0.75rem;
+    }
+
+    .dark {
+      --background: 240 10% 3.9%;
+      --foreground: 0 0% 98%;
+      --card: 240 10% 3.9%;
+      --card-foreground: 0 0% 98%;
+      --popover: 240 10% 3.9%;
+      --popover-foreground: 0 0% 98%;
+      --primary: 0 0% 98%;
+      --primary-foreground: 240 5.9% 10%;
+      --secondary: 240 3.7% 15.9%;
+      --secondary-foreground: 0 0% 98%;
+      --muted: 240 3.7% 15.9%;
+      --muted-foreground: 240 5% 64.9%;
+      --accent: 240 3.7% 15.9%;
+      --accent-foreground: 0 0% 98%;
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 240 3.7% 15.9%;
+      --input: 240 3.7% 15.9%;
+      --ring: 240 4.9% 83.9%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      overflow-x: hidden;
+    }
+
+    /* Grid background with radial fade */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(120, 119, 198, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 119, 198, 0.05) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+    }
+
+    .dark .bg-grid {
+      background-image: 
+        linear-gradient(to right, rgba(120, 119, 198, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 119, 198, 0.07) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism & custom components */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .dark .glass-panel {
+      background: rgba(9, 9, 11, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Webkit scrollbars styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: hsl(var(--border));
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: hsl(var(--muted-foreground));
+    }
+
+    /* Custom Animations */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+    .pulse-dot-ring {
+      animation: pulse-ring 2s infinite ease-in-out;
+    }
+
+    .language-menu {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px) scale(0.98);
+    }
+
+    .language-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero-shell {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(37, 99, 235, 0.16), transparent 34%),
+        radial-gradient(circle at 52% 54%, rgba(6, 182, 212, 0.11), transparent 30%),
+        linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.32) 100%);
+    }
+
+    .hero-console-wrap {
+      position: relative;
+      min-height: 620px;
+      padding-top: 225px;
+    }
+
+    .relay-map-card {
+      position: absolute;
+      inset: 0 0 auto auto;
+      z-index: 1;
+      width: min(100%, 650px);
+      height: 390px;
+      border-radius: 1.25rem;
+      border: 1px solid hsl(var(--border));
+      background:
+        radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.18), transparent 32%),
+        radial-gradient(circle at 84% 58%, rgba(109, 93, 252, 0.18), transparent 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(239, 246, 255, 0.72));
+      box-shadow: 0 32px 90px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+
+    .relay-map-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 78%);
+    }
+
+    .relay-path {
+      position: absolute;
+      inset: 48px 42px;
+      color: rgb(79 70 229);
+      opacity: 0.9;
+    }
+
+    .relay-path svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .relay-node {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 128px;
+      border-radius: 1rem;
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--background) / 0.82);
+      padding: 0.7rem 0.85rem;
+      box-shadow: 0 16px 42px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .relay-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 9999px;
+      background: rgb(37 99 235);
+      box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.12);
+      flex: none;
+    }
+
+    .relay-node strong {
+      display: block;
+      font-size: 0.75rem;
+      line-height: 1.1;
+      color: hsl(var(--foreground));
+    }
+
+    .relay-node span {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.65rem;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .relay-node-app {
+      left: 42px;
+      top: 154px;
+    }
+
+    .relay-node-core {
+      left: 258px;
+      top: 78px;
+    }
+
+    .relay-node-byteplus {
+      right: 38px;
+      top: 154px;
+    }
+
+    .relay-node-byteplus .relay-dot {
+      background: rgb(109 93 252);
+      box-shadow: 0 0 0 7px rgba(109, 93, 252, 0.13);
+    }
+
+    .relay-node-pool {
+      right: 86px;
+      bottom: 54px;
+      opacity: 0.72;
+    }
+
+    .relay-node-pool .relay-dot {
+      background: rgb(16 185 129);
+      box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.13);
+    }
+
+    .relay-console {
+      position: relative;
+      z-index: 3;
+      margin-top: 0;
+      margin-right: 24px;
+      background: linear-gradient(180deg, #0a1323 0%, #08111f 100%) !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      color: #dbe8ff !important;
+      box-shadow: 0 34px 90px rgba(8, 17, 31, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .relay-console .console-muted {
+      color: #93a7c4 !important;
+    }
+
+    .relay-console .bg-muted\/30,
+    .relay-console .bg-card,
+    .relay-console .bg-background {
+      background-color: rgba(15, 23, 42, 0.72) !important;
+    }
+
+    .relay-console .border-border,
+    .relay-console .border-border\/80 {
+      border-color: rgba(148, 163, 184, 0.18) !important;
+    }
+
+    .relay-console select,
+    .relay-console button:not(#pg-send-btn) {
+      background-color: rgba(15, 23, 42, 0.72) !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      color: #dbe8ff !important;
+    }
+
+    .relay-console select option {
+      background: #0a1323;
+      color: #dbe8ff;
+    }
+
+    .relay-console button:not(#pg-send-btn):hover {
+      background-color: rgba(37, 99, 235, 0.18) !important;
+      border-color: rgba(96, 165, 250, 0.34) !important;
+    }
+
+    .relay-console #pg-output-box {
+      color: #dbe8ff !important;
+    }
+
+    .feature-focus-card {
+      background:
+        radial-gradient(circle at 96% 10%, rgba(6, 182, 212, 0.24), transparent 34%),
+        linear-gradient(135deg, #0a1427, #17244c 55%, #3031a3);
+      color: #fff;
+    }
+
+    .feature-focus-card p,
+    .feature-focus-card .text-muted-foreground {
+      color: rgba(235, 244, 255, 0.76);
+    }
+
+    @media (max-width: 1023px) {
+      .hero-console-wrap {
+        min-height: auto;
+        padding-top: 0;
+      }
+
+      .relay-map-card {
+        position: relative;
+        height: 300px;
+        margin-bottom: -88px;
+      }
+
+      .relay-console {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .relay-map-card {
+        height: 260px;
+      }
+
+      .relay-node {
+        min-width: auto;
+        padding: 0.55rem 0.65rem;
+      }
+
+      .relay-node strong {
+        font-size: 0.68rem;
+      }
+
+      .relay-node span {
+        display: none;
+      }
+
+      .relay-node-core {
+        left: 42%;
+        top: 52px;
+      }
+
+      .relay-node-byteplus {
+        right: 22px;
+      }
+
+      .relay-node-pool {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+  
+  <!-- Header -->
+  <header class="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md transition-colors duration-300">
+    <div class="container mx-auto max-w-[1400px] flex h-16 items-center justify-between px-4 sm:px-6">
+      
+      <!-- Logo -->
+      <!-- PORTAL_LOGO_START -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="Tkeapi home">
+        <img src="data:image/png;base64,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" alt="Tkeapi" class="h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-105">
+        <span class="font-heading text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent group-hover:opacity-90 duration-300">
+          Tkeapi
+        </span>
+      </a>
+      <!-- PORTAL_LOGO_END -->
+
+      <!-- Desktop Navigation -->
+      <!-- PORTAL_NAV_START -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#features" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Platform Advantages</a>
+        <a href="#carousel" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Core Features</a>
+        <a href="#models" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Model Matrix</a>
+        <a href="#integration" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Integration Guide</a>
+        <a href="/models" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Model Marketplace</a>
+      </nav>
+      <!-- PORTAL_NAV_END -->
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-300" aria-label="Toggle Theme">
+          <!-- Sun Icon -->
+          <svg id="theme-toggle-sun" class="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="theme-toggle-moon" class="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="relative">
+          <button id="language-toggle" class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-300" aria-label="Switch Language" aria-expanded="false">
+            <i data-lucide="globe-2" class="h-[1.2rem] w-[1.2rem]"></i>
+          </button>
+          <div id="language-menu" class="language-menu absolute right-0 top-11 w-44 overflow-hidden rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl transition-all duration-200">
+            <button type="button" data-lang-option="zh" class="flex w-full items-center rounded-lg px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground">
+              简体中文
+            </button>
+            <button type="button" data-lang-option="en" class="flex w-full items-center rounded-lg px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground">
+              English
+            </button>
+          </div>
+        </div>
+
+        <!-- User Actions -->
+        <!-- PORTAL_ACTIONS_START -->
+        <a href="/login" class="hidden sm:inline-flex text-sm font-medium text-muted-foreground hover:text-foreground h-9 px-4 items-center justify-center rounded-lg transition-colors">Login</a>
+        <a href="/register" class="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow hover:bg-primary/95 transition-all duration-200 hover:scale-[1.02]">Get API Key</a>
+        <!-- PORTAL_ACTIONS_END -->
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-shell relative flex-grow flex flex-col justify-center items-center py-20 lg:py-28 overflow-hidden bg-background">
+    <!-- Grid Overlay -->
+    <div class="absolute inset-0 bg-grid pointer-events-none z-0"></div>
+    
+    <!-- Decorative Glowing Blob -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+    <div class="absolute top-1/3 left-1/3 -translate-y-1/2 w-[300px] h-[300px] bg-cyan-500/10 dark:bg-cyan-500/5 rounded-full blur-[80px] pointer-events-none z-0"></div>
+
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left: Copywriting -->
+        <div class="lg:col-span-6 flex flex-col items-start space-y-6 text-left">
+          
+          <!-- Top Badge -->
+          <div class="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400">
+            <span class="flex h-1.5 w-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+            OpenAI-compatible multi-model relay
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="font-heading text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.1] text-foreground">
+            Global AI API Relay with <br>
+            <span class="bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 dark:from-violet-400 dark:via-indigo-300 dark:to-cyan-400 bg-clip-text text-transparent">
+              BytePlus Overseas Resources
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="max-w-[560px] text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Tkeapi provides one OpenAI-compatible relay endpoint for BytePlus, OpenAI, Claude, Gemini, DeepSeek, and other model channels. Our core advantage is stable BytePlus overseas resources for Seedance, Seedream, image, video, and multimodal workloads.
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+            <a href="/login" class="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-6 text-base font-semibold text-primary-foreground shadow transition-all duration-300 hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] text-center">
+              Start with API Key
+            </a>
+            <a href="/docs" class="inline-flex h-12 items-center justify-center rounded-lg border border-input bg-background px-6 text-base font-semibold text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground transition-all duration-300 text-center">
+              API Docs
+            </a>
+          </div>
+
+          <!-- Fast URL copy -->
+          <div class="w-full max-w-[480px] pt-4">
+            <label class="text-xs font-semibold text-muted-foreground mb-1.5 block">API Base URL</label>
+            <div class="flex items-center gap-2 rounded-lg border border-border bg-muted/50 p-1.5 pl-3">
+              <code class="text-xs sm:text-sm font-mono text-foreground/80 overflow-x-auto whitespace-nowrap scrollbar-none flex-grow">
+                __CURRENT_SITE_ORIGIN__/v1
+              </code>
+              <button onclick="copyToClipboard('__CURRENT_SITE_ORIGIN__/v1', this)" class="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all">
+                <i data-lucide="copy" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- Right: Interactive API Playground -->
+        <div id="playground-trigger" class="lg:col-span-6 w-full">
+          <div class="hero-console-wrap">
+            <div class="relay-map-card" aria-hidden="true">
+              <div class="relay-path">
+                <svg viewBox="0 0 610 300">
+                  <defs>
+                    <linearGradient id="hero-route-gradient" x1="0" x2="1">
+                      <stop offset="0%" stop-color="#2563eb" />
+                      <stop offset="55%" stop-color="#6d5dfc" />
+                      <stop offset="100%" stop-color="#10b8d8" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M80 160 C210 250, 370 250, 510 210" fill="none" stroke="rgba(100,116,139,.28)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"></path>
+                  <path d="M328 82 C430 50, 510 80, 550 166" fill="none" stroke="rgba(100,116,139,.24)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"></path>
+                  <path d="M82 160 C172 103, 236 72, 326 82 C420 98, 472 130, 552 166" fill="none" stroke="url(#hero-route-gradient)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"></path>
+                </svg>
+              </div>
+              <div class="relay-node relay-node-app">
+                <span class="relay-dot"></span>
+                <div><strong>Your App</strong><span>SDK request</span></div>
+              </div>
+              <div class="relay-node relay-node-core">
+                <span class="relay-dot"></span>
+                <div><strong>Tkeapi Relay</strong><span>Unified gateway</span></div>
+              </div>
+              <div class="relay-node relay-node-byteplus">
+                <span class="relay-dot"></span>
+                <div><strong>BytePlus Channel</strong><span>Overseas resources</span></div>
+              </div>
+              <div class="relay-node relay-node-pool">
+                <span class="relay-dot"></span>
+                <div><strong>Model Pool</strong><span>OpenAI / Claude / Gemini</span></div>
+              </div>
+            </div>
+
+          <div class="relay-console w-full max-w-[640px] ml-auto rounded-xl border bg-card text-card-foreground shadow-xl overflow-hidden glass-panel">
+            
+            <!-- Card Header -->
+            <div class="flex items-center justify-between border-b border-border bg-muted/30 px-4 py-3">
+              <div class="flex items-center gap-1.5">
+                <span class="h-3 w-3 rounded-full bg-rose-500"></span>
+                <span class="h-3 w-3 rounded-full bg-amber-500"></span>
+                <span class="h-3.5 w-3.5 rounded-full bg-emerald-500 flex items-center justify-center"></span>
+                <span class="ml-2 text-xs font-mono console-muted flex items-center gap-1">
+                  <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  relay-request.json
+                </span>
+              </div>
+              <div class="text-[11px] font-mono border border-white/10 px-2 py-0.5 rounded bg-white/5 console-muted">
+                tkeapi-relay-v1
+              </div>
+            </div>
+
+            <!-- Card Body (Grid structure for Sandbox UI) -->
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              
+              <!-- Left panel: Control panel -->
+              <div class="sm:col-span-5 flex flex-col space-y-3.5 border-b sm:border-b-0 sm:border-r border-border pb-4 sm:pb-0 sm:pr-4">
+                
+                <!-- Model select -->
+                <div>
+                  <label class="text-[10px] uppercase font-bold tracking-wider console-muted mb-1 block">Select Model</label>
+                  <select id="pg-model-select" class="w-full text-xs font-medium bg-white/5 border border-white/10 rounded-md px-2 py-1.5 text-slate-100 focus:outline-none focus:ring-1 focus:ring-indigo-400">
+                    <option value="seedance-2-0-pro" selected>BytePlus Seedance Video</option>
+                    <option value="seedream-3-0">BytePlus Seedream Image</option>
+                    <option value="gpt-4o">GPT-4o</option>
+                    <option value="claude-sonnet">Claude Sonnet</option>
+                    <option value="gemini-pro">Gemini Pro</option>
+                    <option value="deepseek-r1">DeepSeek R1</option>
+                  </select>
+                </div>
+
+                <!-- Prompt presets -->
+                <div>
+                  <label class="text-[10px] uppercase font-bold tracking-wider console-muted mb-1.5 block">Prompt Presets</label>
+                  <div class="flex flex-col gap-1.5">
+                    <button onclick="setPresetPrompt('1')" class="text-left text-xs px-2.5 py-1.5 border border-white/10 rounded-md hover:bg-white/10 text-slate-200 truncate">
+                      What is an API relay?
+                    </button>
+                    <button onclick="setPresetPrompt('2')" class="text-left text-xs px-2.5 py-1.5 border border-white/10 rounded-md hover:bg-white/10 text-slate-200 truncate">
+                      Call multiple models through one endpoint
+                    </button>
+                    <button onclick="setPresetPrompt('3')" class="text-left text-xs px-2.5 py-1.5 border border-white/10 rounded-md hover:bg-white/10 text-slate-200 truncate">
+                      Use BytePlus Seedance overseas channel
+                    </button>
+                    <button onclick="setPresetPrompt('4')" class="text-left text-xs px-2.5 py-1.5 border border-white/10 rounded-md hover:bg-white/10 text-slate-200 truncate">
+                      Check relay route and fallback status
+                    </button>
+                    <button onclick="setPresetPrompt('5')" class="text-left text-xs px-2.5 py-1.5 border border-white/10 rounded-md hover:bg-white/10 text-slate-200 truncate">
+                      Compare direct API and subscription plans
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Run button -->
+                <button id="pg-send-btn" onclick="runSandboxSimulation()" class="w-full inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 text-white font-semibold text-sm shadow hover:bg-indigo-500 transition-colors">
+                  <i data-lucide="play" class="h-3.5 w-3.5 fill-current"></i>
+                  Send API Request
+                </button>
+              </div>
+
+              <!-- Right panel: Terminal response -->
+              <div class="sm:col-span-7 flex flex-col h-[280px]">
+                
+                <!-- Tab title and metrics -->
+                <div class="flex items-center justify-between border-b border-border pb-1.5 mb-2.5">
+                  <span class="text-[10px] uppercase font-bold tracking-wider console-muted">Live Response Output</span>
+                  <!-- Metrics tags -->
+                  <div id="pg-metrics" class="flex gap-2 opacity-0 transition-opacity duration-300">
+                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-semibold" id="pg-metric-latency">0ms</span>
+                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 font-semibold" id="pg-metric-cost">$0.000</span>
+                  </div>
+                </div>
+
+                <!-- Code display area -->
+                <div id="pg-output-box" class="flex-grow font-mono text-xs overflow-y-auto pr-1 text-slate-100 space-y-2 select-text">
+                  <!-- Initial placeholder state -->
+                  <div id="pg-placeholder" class="h-full flex flex-col items-center justify-center text-center console-muted p-4">
+                    <i data-lucide="terminal" class="h-8 w-8 stroke-[1.5] mb-2 text-slate-400 animate-pulse-slow"></i>
+                    <p class="font-sans text-xs">After selecting a preset or options</p>
+                    <p class="font-sans text-[11px] opacity-80">Click "Send API Request" to simulate streaming</p>
+                  </div>
+                  <!-- Content elements will be generated dynamically -->
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages Section -->
+  <section id="features" class="py-20 lg:py-24 bg-muted/30 border-t border-border transition-colors duration-300 relative">
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-[680px] mx-auto mb-16 space-y-3.5">
+        <h2 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+          Built for AI API relay
+        </h2>
+        <p class="text-muted-foreground text-sm sm:text-base">
+          A unified API gateway for multi-model access, strengthened by stable BytePlus overseas resources for image, video, and multimodal workloads.
+        </p>
+      </div>
+
+      <!-- Features Grid (Shadcn Border Style) -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+        
+        <!-- Advantage Card 1 -->
+        <div class="feature-focus-card group rounded-2xl p-8 flex flex-col space-y-4 transition-all duration-300 md:col-span-2">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-cyan-200">
+            <i data-lucide="network" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-heading text-2xl font-bold">BytePlus Overseas Resources</h3>
+          <p class="text-sm leading-relaxed max-w-xl">
+            Make BytePlus Seedance and Seedream part of the same relay layer as your other AI models. Tkeapi highlights stable overseas BytePlus resources while keeping the product positioned as a global multi-model API relay.
+          </p>
+        </div>
+
+        <!-- Advantage Card 2 -->
+        <div class="group rounded-2xl border border-border bg-card p-8 flex flex-col space-y-4 hover:bg-muted/10 transition-all duration-300">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+            <i data-lucide="layers" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold">Multi-Model API Relay</h3>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Call BytePlus, OpenAI, Claude, Gemini, DeepSeek, and other model channels through one API key and one OpenAI-compatible endpoint.
+          </p>
+        </div>
+
+        <!-- Advantage Card 3 -->
+        <div class="group rounded-2xl border border-border bg-card p-8 flex flex-col space-y-4 hover:bg-muted/10 transition-all duration-300">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <i data-lucide="activity" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold">Stable Routing & Fallback</h3>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Improve API success rate through channel routing, fallback readiness, and node optimization for high-frequency production workloads.
+          </p>
+        </div>
+
+        <!-- Advantage Card 4 -->
+        <div class="group rounded-2xl border border-border bg-card p-8 flex flex-col space-y-4 hover:bg-muted/10 transition-all duration-300">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+            <i data-lucide="plug-zap" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold">OpenAI-Compatible Endpoint</h3>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Replace the Base URL and API key to connect existing apps, bots, automation scripts, and internal tools without rebuilding integrations.
+          </p>
+        </div>
+
+        <!-- Advantage Card 5 -->
+        <div class="group rounded-2xl border border-border bg-card p-8 flex flex-col space-y-4 hover:bg-muted/10 transition-all duration-300">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <i data-lucide="trending-down" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold">Cost & Quota Control</h3>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Direct API access and subscription plans support flexible usage, unified billing, and more predictable long-term API operating costs.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Carousel (Core features showcase) -->
+  <section id="carousel" class="py-20 lg:py-24 border-t border-border bg-background transition-colors duration-300">
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-[680px] mx-auto mb-12 space-y-3.5">
+        <h2 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+          Unlock Tkeapi Access Modes
+        </h2>
+        <p class="text-muted-foreground text-sm sm:text-base">
+          Choose direct API access for flexible integration or API subscription plans for long-term, high-frequency generation workloads.
+        </p>
+      </div>
+
+      <!-- Tabs navigation for Carousel -->
+      <div class="flex items-center justify-center gap-2 mb-8">
+        <button id="carousel-tab-1" onclick="switchCarousel(1)" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-primary text-primary-foreground border border-border shadow-sm transition-all duration-300">
+          Direct API
+        </button>
+        <button id="carousel-tab-2" onclick="switchCarousel(2)" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-muted text-muted-foreground border border-border/80 hover:bg-accent transition-all duration-300">
+          API Subscription
+        </button>
+      </div>
+
+      <!-- Carousel Content -->
+      <div class="relative w-full max-w-[1100px] mx-auto rounded-xl border border-border bg-card shadow-lg overflow-hidden glass-panel">
+        
+        <!-- Carousel Inner Container -->
+        <div id="carousel-container" class="relative flex transition-transform duration-500 ease-out" style="width: 200%; transform: translateX(0%);">
+          
+          <!-- Slide 1: Load Balancing & Route Topology -->
+          <div class="w-1/2 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center shrink-0">
+            <!-- Left Info -->
+            <div class="lg:col-span-5 space-y-4 text-left">
+              <div class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-600 dark:text-emerald-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                Unified Endpoint · Multi-Model Relay
+              </div>
+              <h3 class="font-heading text-2xl font-bold">One Base URL for Multi-Model API Relay</h3>
+              <p class="text-muted-foreground text-sm leading-relaxed">
+                Through the unified Tkeapi API endpoint, developers only need to replace the Base URL and API key to access multiple model channels, including text, image, video, and multimodal models. Ideal for apps, bots, workflow automation, and internal tools.
+              </p>
+              <ul class="space-y-2 text-sm text-foreground/80 font-medium">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-500"></i> OpenAI SDK compatible</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-500"></i> Call multiple models with one key</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-500"></i> Supports video and image models such as Seedance / Seedream</li>
+              </ul>
+            </div>
+
+            <!-- Right Interactive Graphic -->
+            <div class="lg:col-span-7 bg-muted/30 border border-border/80 rounded-xl p-6 relative overflow-hidden flex flex-col justify-center min-h-[300px]">
+              <div class="absolute inset-0 bg-grid opacity-30 pointer-events-none"></div>
+              
+              <!-- Simulated nodes grid -->
+              <div class="relative z-10 flex flex-col space-y-6">
+                <!-- User node -->
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5 bg-background border border-border px-3.5 py-1.5 rounded-lg shadow-sm">
+                    <i data-lucide="terminal" class="h-4 w-4 text-indigo-500"></i>
+                    <span class="text-xs font-mono font-bold">Your App / Bot / Workflow</span>
+                  </div>
+                  <span class="text-[10px] font-mono text-emerald-500 animate-pulse font-semibold flex items-center gap-1">
+                    <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    Load: 100%
+                  </span>
+                </div>
+
+                <!-- Link animation -->
+                <div class="relative h-12 w-full flex items-center justify-center">
+                  <!-- Pulse line (pure SVG) -->
+                  <svg class="absolute inset-0 w-full h-full" overflow="visible">
+                    <path id="route-path-1" d="M 50,0 Q 150,20 280,0" fill="none" stroke="currentColor" class="text-indigo-500/30" stroke-width="2" stroke-dasharray="6,4"></path>
+                    <path id="route-path-2" d="M 50,0 Q 150,60 280,60" fill="none" stroke="currentColor" class="text-indigo-500/30" stroke-width="2" stroke-dasharray="6,4"></path>
+                  </svg>
+                  <div class="w-full flex justify-around pl-16 pr-16 relative z-10">
+                    <span class="text-[10px] font-mono font-bold bg-background border border-border px-2 py-0.5 rounded shadow-sm text-indigo-600 dark:text-indigo-400">Tkeapi Unified Relay</span>
+                  </div>
+                </div>
+
+                <!-- Channels List -->
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div class="bg-background border border-border p-2.5 rounded-lg flex flex-col items-center shadow-sm">
+                    <span class="text-[10px] font-bold text-muted-foreground">Text Model Channel</span>
+                    <span class="text-xs font-mono font-bold text-emerald-500 mt-1">9ms</span>
+                    <span class="text-[9px] font-semibold px-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 mt-1.5">Online</span>
+                  </div>
+                  <div class="bg-background border border-border p-2.5 rounded-lg flex flex-col items-center shadow-sm relative">
+                    <span class="text-[10px] font-bold text-muted-foreground">Image / Video Channel</span>
+                    <span class="text-xs font-mono font-bold text-indigo-500 mt-1">16ms</span>
+                    <span class="text-[9px] font-semibold px-1 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 mt-1.5">Standby</span>
+                  </div>
+                  <div class="bg-background border border-border p-2.5 rounded-lg flex flex-col items-center shadow-sm opacity-60">
+                    <span class="text-[10px] font-bold text-muted-foreground">Fallback Channel</span>
+                    <span class="text-xs font-mono font-bold text-amber-500 mt-1">142ms</span>
+                    <span class="text-[9px] font-semibold px-1 rounded bg-amber-500/10 border border-amber-500/20 text-amber-500 mt-1.5">Dormant</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Slide 2: Cost Analysis & Quota Settings -->
+          <div class="w-1/2 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center shrink-0">
+            <!-- Left Info -->
+            <div class="lg:col-span-5 space-y-4 text-left">
+              <div class="inline-flex items-center gap-1.5 rounded-full border border-violet-500/20 bg-violet-500/10 px-2.5 py-1 text-xs text-violet-600 dark:text-violet-400">
+                <i data-lucide="wallet" class="h-3.5 w-3.5"></i>
+                Quota · Discounts · Premium Channels
+              </div>
+              <h3 class="font-heading text-2xl font-bold">API Subscription Plans for High-Frequency Users</h3>
+              <p class="text-muted-foreground text-sm leading-relaxed">
+                For creators, studios, and teams with long-term generation needs, Tkeapi offers API subscription plans with fixed quota, discounted pricing, and premium channels to reduce costs and improve stability.
+              </p>
+              <ul class="space-y-2 text-sm text-foreground/80 font-medium">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-violet-500"></i> Lower overall API cost</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-violet-500"></i> Ideal for batch image, video, and text generation</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-violet-500"></i> Unified billing and quota management</li>
+              </ul>
+            </div>
+
+            <!-- Right Interactive Graphic -->
+            <div class="lg:col-span-7 bg-muted/30 border border-border/80 rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+              
+              <!-- Control sandbox for UI integration -->
+              <div class="relative z-10 space-y-4">
+                <div class="flex justify-between items-center border-b border-border pb-2.5">
+                  <span class="text-xs font-bold text-foreground">Subscription Plan: <code class="font-mono text-indigo-600 dark:text-indigo-400">Team API</code></span>
+                  <span class="text-[10px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 px-1.5 py-0.5 rounded font-semibold">Active</span>
+                </div>
+
+                <!-- Slider simulator -->
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center text-xs font-medium">
+                    <span class="text-muted-foreground">Monthly API Quota</span>
+                    <span class="font-mono font-bold text-foreground" id="quota-value">$100</span>
+                  </div>
+                  <input type="range" id="quota-range" min="10" max="1000" value="100" oninput="updateQuotaSimulator(this.value)" class="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                  <div class="flex justify-between text-[9px] text-muted-foreground font-mono">
+                    <span>$10</span>
+                    <span>$500</span>
+                    <span>$1000</span>
+                  </div>
+                </div>
+
+                <!-- Progress indicators -->
+                <div class="grid grid-cols-2 gap-3.5 pt-2">
+                  <div class="bg-background border border-border p-3 rounded-lg shadow-sm">
+                    <span class="text-[10px] font-bold text-muted-foreground block">Current Usage</span>
+                    <span class="text-lg font-mono font-bold text-foreground" id="quota-used">$32.14</span>
+                    <div class="w-full bg-border h-1.5 rounded-full mt-2 overflow-hidden">
+                      <div id="quota-progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 32.14%;"></div>
+                    </div>
+                  </div>
+                  <div class="bg-background border border-border p-3 rounded-lg shadow-sm">
+                    <span class="text-[10px] font-bold text-muted-foreground block">Estimated Savings</span>
+                    <span class="text-lg font-mono font-bold text-emerald-500" id="quota-saving">$214.20</span>
+                    <span class="text-[9px] text-emerald-500 font-semibold block mt-2">Premium Channels Enabled</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Supported Models Hub -->
+  <section id="models" class="py-20 lg:py-24 bg-muted/30 border-t border-border transition-colors duration-300">
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-[680px] mx-auto mb-16 space-y-3.5">
+        <h2 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+          Model Matrix for Unified API Relay
+        </h2>
+        <p class="text-muted-foreground text-sm sm:text-base">
+          BytePlus Seedance / Seedream is highlighted as the primary overseas resource advantage, while OpenAI, Claude, Gemini, DeepSeek, and private channels remain available through one unified relay endpoint.
+        </p>
+      </div>
+
+      <!-- Models grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- BytePlus Seedance / Seedream -->
+        <div class="group relative rounded-xl border border-indigo-500/30 bg-card p-6 shadow-lg transition-all duration-300 hover:border-violet-500/60 hover:shadow-[0_0_30px_-8px_rgba(99,102,241,0.35)] flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <!-- Custom BytePlus Seedance / Seedream Logo -->
+              <svg class="h-10 w-10 text-indigo-600 dark:text-indigo-400" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="45" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M50 25C36.19 25 25 36.19 25 50C25 63.81 36.19 75 50 75C63.81 75 75 63.81 75 50C75 36.19 63.81 25 50 25ZM58 55H42V52H58V55ZM58 48H42V45H58V48ZM58 41H42V38H58V41Z" fill="currentColor"/>
+              </svg>
+              <!-- Pulsing indicator -->
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full">
+                <span class="relative flex h-1.5 w-1.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                </span>
+                Online
+              </span>
+            </div>
+            <h3 class="font-heading text-lg font-bold">BytePlus Seedance / Seedream</h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Supports BytePlus overseas model resources, including Seedance for video generation and Seedream for image generation. Suitable for product visuals, image editing, short video generation, and multimodal creative workflows.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-border mt-4 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+            <span>Seedance / Seedream</span>
+            <span class="px-1.5 py-0.5 bg-muted rounded font-semibold text-foreground/80">Video / Image / Overseas</span>
+          </div>
+        </div>
+
+        <!-- OpenAI -->
+        <div class="group relative rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-violet-500/50 hover:shadow-[0_0_20px_-5px_rgba(139,92,246,0.15)] flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <!-- Custom OpenAI Logo -->
+              <svg class="h-10 w-10 text-emerald-600 dark:text-emerald-400" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="45" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M72.2 46.2C72.2 40.5 67.5 35.8 61.8 35.8C60.9 35.8 60 35.9 59.2 36.2C56.9 31.7 52.2 28.8 46.9 28.8C39.3 28.8 33.1 35 33.1 42.6C33.1 43.2 33.2 43.8 33.3 44.4C30.8 45.4 29.1 47.9 29.1 50.8C29.1 54.8 32.3 58 36.3 58C37.5 58 38.6 57.7 39.5 57.1C41.8 61.6 46.5 64.5 51.8 64.5C59.4 64.5 65.6 58.3 65.6 50.7C65.6 50 65.5 49.3 65.4 48.7C69.4 48.7 72.2 47.2 72.2 46.2Z" fill="currentColor"/>
+              </svg>
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full">
+                <span class="relative flex h-1.5 w-1.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                </span>
+                Online
+              </span>
+            </div>
+            <h3 class="font-heading text-lg font-bold">OpenAI</h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Supports GPT models for text generation, coding, function calling, multimodal understanding, and complex business applications.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-border mt-4 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+            <span>GPT Series</span>
+            <span class="px-1.5 py-0.5 bg-muted rounded font-semibold text-foreground/80">Text / Code / Multimodal</span>
+          </div>
+        </div>
+
+        <!-- Claude / Gemini / DeepSeek -->
+        <div class="group relative rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-violet-500/50 hover:shadow-[0_0_20px_-5px_rgba(139,92,246,0.15)] flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <!-- Custom Anthropic Logo -->
+              <svg class="h-10 w-10 text-amber-600 dark:text-amber-400" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="45" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M50 30L68 65H32L50 30Z" fill="currentColor"/>
+              </svg>
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full">
+                <span class="relative flex h-1.5 w-1.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                </span>
+                Online
+              </span>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Claude / Gemini / DeepSeek</h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Aggregates Claude, Gemini, DeepSeek, and other mainstream models for long-context processing, reasoning, translation, writing, Q&A, and enterprise automation.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-border mt-4 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+            <span>Claude / Gemini / DeepSeek</span>
+            <span class="px-1.5 py-0.5 bg-muted rounded font-semibold text-foreground/80">Reasoning / Long Context / High Value</span>
+          </div>
+        </div>
+
+        <!-- Proprietary / Private Model Channels -->
+        <div class="group relative rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-violet-500/50 hover:shadow-[0_0_20px_-5px_rgba(139,92,246,0.15)] flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <!-- Custom Gemini Logo -->
+              <svg class="h-10 w-10 text-cyan-600 dark:text-cyan-400" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="45" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M50 20C50 36.5 63.5 50 80 50C63.5 50 50 63.5 50 80C50 63.5 36.5 50 20 50C36.5 50 50 36.5 50 20Z" fill="currentColor"/>
+              </svg>
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full">
+                <span class="relative flex h-1.5 w-1.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                </span>
+                Online
+              </span>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Proprietary / Private Model Channels</h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Supports proprietary and private model channels, allowing more flexible model routing, account-level enablement, and business-specific access strategies.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-border mt-4 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+            <span>Private Channels</span>
+            <span class="px-1.5 py-0.5 bg-muted rounded font-semibold text-foreground/80">Private / Flexible / Custom</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Big Numbers Stats Box -->
+  <section class="py-16 border-t border-b border-border bg-gradient-to-r from-violet-600/5 via-indigo-600/5 to-cyan-500/5">
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Stat 1 -->
+        <div class="flex flex-col items-center justify-center text-center space-y-2">
+          <span class="text-4xl sm:text-5xl font-extrabold font-heading text-indigo-600 dark:text-indigo-400" id="stat-count-1">0</span>
+          <span class="text-xs sm:text-sm font-semibold text-muted-foreground">Supported Model Channels</span>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="flex flex-col items-center justify-center text-center space-y-2">
+          <span class="text-4xl sm:text-5xl font-extrabold font-heading text-violet-600 dark:text-violet-400" id="stat-count-2">0</span>
+          <span class="text-xs sm:text-sm font-semibold text-muted-foreground">Registered Developers</span>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="flex flex-col items-center justify-center text-center space-y-2">
+          <span class="text-4xl sm:text-5xl font-extrabold font-heading text-indigo-600 dark:text-indigo-400" id="stat-count-3">0</span>
+          <span class="text-xs sm:text-sm font-semibold text-muted-foreground">API Relay Requests</span>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="flex flex-col items-center justify-center text-center space-y-2">
+          <span class="text-4xl sm:text-5xl font-extrabold font-heading text-cyan-600 dark:text-cyan-400" id="stat-count-4">0</span>
+          <span class="text-xs sm:text-sm font-semibold text-muted-foreground">SLA Service Availability</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Integration Guide (Tabs with sample code) -->
+  <section id="integration" class="py-20 lg:py-24 bg-background border-b border-border transition-colors duration-300">
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-[680px] mx-auto mb-16 space-y-3.5">
+        <h2 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+          One Line of Code to Access a Unified API Relay
+        </h2>
+        <p class="text-muted-foreground text-sm sm:text-base">
+          Tkeapi is compatible with mainstream OpenAI SDKs. Replace the Base URL and API key to call text, image, video, and multimodal models through one unified endpoint, with either direct API access or API subscription plans.
+        </p>
+      </div>
+
+      <!-- Tabbed Code Box -->
+      <div class="max-w-[760px] mx-auto rounded-xl border border-border bg-card shadow-lg overflow-hidden glass-panel">
+        
+        <!-- Tab selector headers -->
+        <div class="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-2.5">
+          <div class="flex items-center gap-1.5">
+            <button onclick="switchCodeTab('python')" id="code-tab-python" class="px-3.5 py-1.5 text-xs font-semibold rounded-md bg-background border border-border text-foreground shadow-sm transition-all">
+              Python SDK
+            </button>
+            <button onclick="switchCodeTab('js')" id="code-tab-js" class="px-3.5 py-1.5 text-xs font-semibold rounded-md text-muted-foreground hover:bg-background/50 transition-all">
+              JavaScript
+            </button>
+            <button onclick="switchCodeTab('curl')" id="code-tab-curl" class="px-3.5 py-1.5 text-xs font-semibold rounded-md text-muted-foreground hover:bg-background/50 transition-all">
+              cURL
+            </button>
+          </div>
+          <!-- Copy code button -->
+          <button id="copy-code-btn" onclick="copyActiveCode()" class="flex h-7 px-2.5 items-center gap-1 rounded border border-border bg-background text-[11px] font-semibold text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all">
+            <i data-lucide="copy" class="h-3 w-3"></i>
+            Copy Code
+          </button>
+        </div>
+
+        <!-- Code Content Block -->
+        <div class="p-4 sm:p-6 overflow-x-auto bg-zinc-950 text-zinc-50 font-mono text-xs sm:text-sm leading-relaxed min-h-[220px] select-text">
+          
+          <!-- Python block -->
+          <pre id="code-block-python" class="block"><code><span class="text-emerald-400">import</span> openai
+
+client = openai.OpenAI(
+    <span class="text-zinc-500"># Replace with Tkeapi relay service base URL</span>
+    base_url=<span class="text-amber-300">"__CURRENT_SITE_ORIGIN__/v1"</span>,
+    <span class="text-zinc-500"># Replace with your Tkeapi API Key</span>
+    api_key=<span class="text-amber-300">"sk-tkeapi-xxxxxx"</span>
+)
+
+response = client.chat.completions.create(
+    model=<span class="text-amber-300">"seedance-2-0-pro"</span>,
+    messages=[{<span class="text-amber-300">"role"</span>: <span class="text-amber-300">"user"</span>, <span class="text-amber-300">"content"</span>: <span class="text-amber-300">"Hello, introduce Tkeapi"</span>}],
+    stream=<span class="text-emerald-400">True</span>
+)</code></pre>
+
+          <!-- Javascript block -->
+          <pre id="code-block-js" class="hidden"><code><span class="text-emerald-400">import</span> { OpenAI } <span class="text-emerald-400">from</span> <span class="text-amber-300">"openai"</span>;
+
+<span class="text-emerald-400">const</span> openai = <span class="text-emerald-400">new</span> OpenAI({
+  <span class="text-zinc-500">// Replace with Tkeapi API base URL</span>
+  baseURL: <span class="text-amber-300">"__CURRENT_SITE_ORIGIN__/v1"</span>,
+  <span class="text-zinc-500">// Replace with your Tkeapi API Key</span>
+  apiKey: <span class="text-amber-300">"sk-tkeapi-xxxxxx"</span>,
+});
+
+<span class="text-emerald-400">const</span> response = <span class="text-emerald-400">await</span> openai.chat.completions.create({
+  model: <span class="text-amber-300">"seedance-2-0-pro"</span>,
+  messages: [{ role: <span class="text-amber-300">"user"</span>, content: <span class="text-amber-300">"Hello"</span> }],
+  stream: <span class="text-emerald-400">true</span>,
+});</code></pre>
+
+          <!-- cURL block -->
+          <pre id="code-block-curl" class="hidden"><code>curl __CURRENT_SITE_ORIGIN__/v1/chat/completions \
+  -H <span class="text-amber-300">"Content-Type: application/json"</span> \
+  -H <span class="text-amber-300">"Authorization: Bearer sk-tkeapi-xxxxxx"</span> \
+  -d <span class="text-indigo-400">'{
+    "model": "seedance-2-0-pro",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "stream": true
+  }'</span></code></pre>
+
+        </div>
+
+      </div>
+      <p class="mt-4 text-center text-xs sm:text-sm text-muted-foreground">
+        The model name can be replaced with any enabled channel, including GPT, Claude, Gemini, DeepSeek, Seedance, Seedream, and more.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- PORTAL_FOOTER_START -->
+  <footer class="mt-auto border-t border-border bg-muted/20 py-12 sm:py-16 transition-colors duration-300">
+    <div class="container mx-auto max-w-[1400px] px-4 sm:px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12 border-b border-border">
+        
+        <!-- Left Footer Brand -->
+        <div class="md:col-span-5 flex flex-col space-y-4">
+          <div class="flex items-center gap-2">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAsiklEQVR42u2dd3hV1dLGc3oaaaQQCIQaaugtSBMEBBEESU5J74WSQOjN0FGQJkoRRBQUQbCjFLvYUbGgci14r9jQK6LyiZK836ydFS8iKGD2yTl7zx+/B597ITln7T3vmpk1a8YHgA/DMPqEF4FhWAAYhmEBYBiGBYBhGBYAhmFYABiGYQFgGIYFgGEYFgCGYVgAGIZhAWA8nqcOwyc8GyajHZbSu2DgNWFYAHREyir4+acixicRDfvNRRCvCcMCoCM6TEaMxYmhJACjGo1B8w8+h5HXheFF0AGzt8MYnIHO5P6X+SRhuX8Khvabg0BeG4YXQQd0nY4AMvzriJ3E8+QFTI8djSa8Ngwvgg6IL0VdMvpiMv6DxFf03/dG5OCq5Y/Bj9eHBYDRME++C1NMATqQ0a8i4z9G/Ea85puMgviJiOY1YgFgNMxV8xDgn4qhZPQPEz8SIP5jsGOlfwo6z9sFC68TCwCjUSJzEEEGn0O8TPwqBeBn4nGjHfYr5yCM14kFgNEgx0/AGJqJFuT+zyWD/4iokAIg/nzfkIRZJBBxvFYsAIwGKdqAwMA0DCZj3058L42/im+JLSY7Bg6cz8lAFgBGc7Qcj/pWJ8bJ7P+ZcwRAhAOvE6XNS9CQ14sFgNEQ4zbBanMhgdz81TL7j/PwNXF3eDYGlNwJf143FgBGIyTMRDgZdyqxTyb9zicAwgs4aHVhQsPRiOV1YwFgNEKDIrQg455PHDkr+Xc+vhFeAIlA/7Lt7AWwADBej2MFbLXS0J8Meyvx3V8Y/+9egNGBko5T2AtgAWC8nrhiRJrsytn/88QvfyMAUMqDk7CORCPBvoILg1gAGK/lwAcwhWejHRn0UuKTv3H/qzhF7CeSW01AOK8jCwDjpfQtQ5B/CkaQMT9GnLwI4xeUEx8TN9fOQrexd8DGa8kCwHgh5MY3NNoxhYz5XWnYuEjEScELFDqMiyngugAWAMbrSF4Ff6MD/ciQN8vsPi6Rr30SscUvBQMX7OITARYAxqtoXoxY2v1F5d+rxOnLEAClOtDsRHH7SYjhNWUBYLzn2q+/1ans/ptkhR8uky+INeQFdFmxGyZeWxYAxgtoU4pYMtwS0ezjrGu/l4PIBew32JHSeSoieG1ZABgPZ9ersNYrQC8y3I3El//A+KtOBI4Sq0IzccXwmzgXwALAeDQdJqO2bzLSyWifIf7vHwoAZPHQy4YkFMcUohGvMQsA46lUwBiUjjbksi+WTT/Kq0EABMd9EnF3rXQMKLsPAbzWLACMBzJiKULNTiSSwe4mfqgm40dV81CLE+Oal/CJAAsA43Hc8jhMkdnK7r+QjPVf1bj7V/EfYrXNhS7id/GaswAwHkSfGxBmdii7/6OXUPZ7KYguwvuMdqR3mYooXnMWAMZD2PQMTPULEU8GukDe+S9XQQCUEwHyMNYGpaP3qKV8IsACwHgErScgjFzzJLn7/6iC8VdxWukpmIhSPhFgAWA8gE++gik4A23JMBequPufjWgqstUvBYP63sBDRVkAmBrl6gUItbpgl1d+f1DZ+KtOBN6kUGBqWDZavPIvTgiyADA1wr63YQyvzPwvctPuX8V/iQctTtj7zuESYRYApkYYfhNCzQ4l9n9cpcz/XzYNMSRheWAaupZshpmfBwsA40bKdsBUNx9t5e7/kRt3/7Nbhz1DIpDVbhIi+ZmwADBuJL4Uta1OZfffrXLm/0KI/oL/Jm4TF4UK1sOXnwsLAOMGPjimNPts65P4e9VfRQ0IAORlo1foc0yIyEGTY9/DyM+HBYBRme7TUNv2v8z/jzVk/GcnBHf5pWDU0EWcEGQBYFTl4TdgCslAO3njryZ3/7MTgp+Y7FgRkY2ESVs4FGABYFTjqnmIMjmQRkb3hJsz/38XCojBI4UdpqAePycWAEYFijbAj2L/XrT7r5Gdeso9RAAEn4uJQuSd9By3EVZ+XiwATDXTbhIamh0YL3v9nfYg46/qHHSAQoGiZuNQl58XCwBTjeSvRwDtrlf5JCpDPr/1MOOvQvQg3BSQiv7XL+XOQSwATLURlI5G5PqXkoG98Q87/ULl24KHDEmY5ZuMVgt38XBRFgDmH5O2GkFWFwbLEd/HPdT4qxAXkh4nsUrtPBXR/PxYAJh/wOZnYY4pQDujHXPJsN6Rt/E8WQDEseTn5AWsC85AHxIvP36OLADMZdJzFiLIoESb770eUPRzKWPFRKKyNLYIjfk5sgAwl8GEzTCHZqIzGdJKeewHL0KEKtttybgufiJC+XmyADCXSP1CRJvsyCZDelqO6fImARChygfEjYFpaPfsYb4yzALAXDRjNyJQHKfJEV/HqrHkt0Jm63802vG9gaD//kml3IL4uU+KysVes7mTMAsAc1FsehqWBkVoY3Zgtkz8Veexn/Ak3iOjfLhOHu4Ky8QWmV/4RIXiogo5T2CdxYU+1y3h2gAWAOZv6TcX0TYXMgxJ2FPN9f4VSi4hEWtDM5E49R70cKxATwozMuh/u1eOA1ejNkDULkyrl49Wyx7hUIAFgLkghRvgG5WDnqLRhmy4UVHNxvii2Ymc1qWV5brlgKXVeDSyODGGROAFWdJb3SJwQrQsp9+R0mQMhwIsAMwFqZuPRmISrzDUaprue26Rzo7gDAwYveF/13YffQ028gh6kACsov//UxWuGFfIn7vKPwXdtjzLFYIsAMyfGLwAwX4pGC6MVKWKPzHld2N0Hro++fYf23m3moAIS+Vg0Qdlkw81rgw/a3Igt/l49gJYAJg/8NIRGEMy0MqYhHlkKB8SZ1QwwmMkACubjUPbc3//+v0wNhqDpqJ4h3hVBe+jKiG43paMvsNv5IQgCwDzO71mI8xkxygykEdUavQhBOUwCcD0dpPOP9Yrcw38yAMR+Yc10lgrVLgy/CYxNyIHXVJv4fmCLACMz9DFiuF1p9h/iUqjvauO/54kAXB1nXbhyrz4iUrHoRz6u8/J1t/V7QWIcuYXSewmNSxCy+9O8qkAC4CO2bgfZtoNW5FRTCFeVsHofo//SWA2U5zfa/hNF07CbXsBFt9kdBMJO1kbUK7KjcFEPEiiN3LYTQjh94AFQLc0KES02YEM2ePvhIqluf82OrA0Ihtt7j3415+p6VhEWCunDYtk5NcqnQq8Z7BjVkgm4vg9YAHQJVO3wp92235kDBtUirn/YHAWF8X/k9Hw7z7X/kMwxRSgCXkMY0WbL5VqA0RXo+3kkYwctBC1+X1gAdAVR76EoeFoNDZSLCwr5U6r3KnneVsysoYvQfhF5iV8bS70pn93h0pHkqK8+UPyAlbWSsMV1y3hvgEsADpiwDyE0O43TLrZ36l8M+8Exdw7/VMx+IbtF29oLUsQSwY6gf79QZXakP2i9A1IREm9AsTye8ECoAsWPQjfevno4lOZ9T+i0pn/uef/twSmofPxkxc/vmvyFvj7p6AvhQLrVQxRRCiwhbyNq7pP59oAFgAdQLtdY7MDY+QwjVNuaNGlnP+TAFxyd57mJYiyOpEqh5B+r1Io8CaJzJSgdDTf8dIfKxQZFgBNMepmhNJudx0Z5DZ68b9xU6fe5yjcyBDZ/Uv9vA+9ClOdPOWYcqYs4lEjV6HMF6TPmNR+Es8XZAHQKGv2whqZgy5GO5aqWO57LqLw5sGAVAwZcZn38QcuQIBvMgbQz9lMfKXSfMGPyQu4hX7PFWmreb4gC4DGOHocpo5T0MTkUG76HXBjiy9RdLMtLBNXLtoF2+V+/kaj0YAMdJy8J6BWQlD87Mn18hH3wvs8apwFQENcMRPRgalw0Qv+kJsn+3xHArA5Oh893/j48q/hJi6Hv8GOPqK7j5wDWK7KZ03CIyLn0KaUx4uxAGgl6/8A/EIyyXgSsVY2+XDXUE+RAPyMfu+SBkV/vgF4KZB4GBqPRl2RS1CxRfkZRVwSsSkwDYNcqxDM7w8LgNcTV4zGZDhVQz3dOdjjV+lWFzUe88931HuehTk8C/H08xbK48tylUTgPaMds0Mz0XLrAQ4FWAC8GNdKhPqnYKQoe62BoZ7iWvGDFheGtJ1YPWfsHacg2OzA9fLa8gkVP/dDJgdGDlnEl4VYALyUmdtgi85DN4qdl7mp4OdPNwBpJ90YkY3u6aur59rt/S/DWCcXrelnzyfeV8kLKJczBRZF5qDTpLth5feJBcDraDQaDSmedXfW/w/xPwnAktYT0PpfX8JQXd+r5yyEiN2Zfv5OFcuYhRfwDDGu4Wg0/foHLhBiAfCuJh+hgamq9ve7mPj/DbMTxQPmo151frd1e2CMykUcicBEmWP4RSUBE+v2gH8qRl1ZxuPFWAC8hPm74BuejW60+95ML/BHNeD6V+2gD1tdGFa0AYHV/R1H3650MepFHs46ObkIahUI0TreGJSOtnc/y92DWAA8HIqRLS3Ho6XZoTTXVKO198UihnysIQHo/OxhddznxmOUZia59HvUmidQNV5sD4mAo8t07hvAAuDh9LoB0RYn0g1JeFSl9toX6z6LBN2sgFQ0Ua2hyRbYwsQ8gSRVvQDxXT4mFpOYdUhexV4AC4CHUrheGbDRUxqEmh1+LuYC0AGbCzntVL5c06wY0RQG5MqE3U8q3mfYT+Q2KETsv45xbQALgCde881HI3JVx6uYGLuUIRx7aqVhFO2YgWp+57RbYA1MRUeDXTkWPKRiQlCENNv9kuHqPJXLhFkAPIweMxHmm4wR8mjs2xrc/asSgLvCsjB4+WPq36wbMB+1zE7ltqBoH/alSt/pjCyjvtM/FYMm3a2usLEAMJeyC/r6pqAbxf3LajDrf24CcG1UHrp/8IV7YmZbMmLpd46X7cPU+v6ijPoQeVlTGhT9fXNThgVAdcRIr8aVI7WKazjrf/bR2dvEVNF5yF3r0G8OAskDGiJLnr9Xs7pR9CWwuNCXwhtuJMoCULO0n4Q6VqdyzfeBGqj1v1D8v48+k6P1BPcVzxz/Aca6eYgTwiNzAWpdehI5htcNdkxuPBYt1+7lScMsADVEwkzU8kvBIBn7fubGa75/2V6LjGMLGWPf8ZsvvwHIZfY8EJ2D+tNn2CiPBctVSggKD+Nxkx0Z9Qs5IcgCUAPcvh+WoDS0JWMT03zfValLzuXwKcXIi5uXoM07n1Vf/f/F0roU0bQm2fQ5nlbxWLBy0nAi1ogWYqM3ulfoWAAYny7TEGl0IF242yo1x7jcJNkrJAAF5J1E18S6zNkBs82ltDxfSRxV8TREhALPi+8alVO9dx1YAJi/pE8ZfE0OpQLu1hou+Dnf8d8D9NkGJy2ruR77MQWIIMPMUKYRq3sLUoQZd1ic6G9fzjMFWADcwKanYKydrWT9x8tpvr94iPFDnsHfRgLQaeZ9NXd9dtuLMIshJOSi3yzLeMtVrHg8RCHH7IhstC6+k8uEWQDU3t0KEUkGJibn7vKQrP8fmmiY7JhZJ899x38XomUJwuWE4QdUvhPxg+hRSN87vfHYmgl7WAD0UvCzGqG2ZCXrv07ubGc8SACU/n8Uf+f1uaHmh2ss3AVTdB6ay2PBt1Q8FqyQXYpv909B/6GLUIvfVRaAaidvHYJCMtCP3M1b5E07T3L9IUeM7QtIRSK5wh5hBFcvQIDIR8jy6B9UFr+3jHbMCs9GmyNfc/cgFoBqZOfLsDQZi3b0ki0QHWtVHuV9uYgxY5uDM9B716ue0UPv4FEYyAtoSaK5SHpMFSqHAnso7Mi8soxrA1gAqpFWE1CHXOs0eSX1Zw80/qommmUR2YjzpLUbsQS1LU445XDREz7q9kD4nMTmjsA09HesgD+/uywA/5gpW+AXlI7ehsojv8886Mjv3Gz4C2YnsuKKEe5J6/fEIZhp/VqLTL2Kw0XPXoc36FlNal6CRvz+sgD8I/YdgqlePppTHDtFDvX4xQONv8r93RWUoQwA9bidb9hiBNZKU0qEN7ihbuJbn0TcS6IziLwArg1gAbh82k5EPUNlQctulW+4/VOEUa2qX4hOQrQ8cS2bjEVdMswc2Tno/1SuhnyHntvMqFy03H6AawNYAC6D3jcgxDcZQ+ll2qLixZbqapQh3N6S+Ilo4KnrOXIprLZkXCGPUL9yg0e02+ZCctdpiOL3mQXgknCtgi04Ax3JqBbTi/Shh533n+/473H6rNd3m4EgT17XDpMRa7QrfRMOqjwjUYQYR8kLWOGXgm5jN/GVYRaASyAiBw3p5Smkl+g5aWDwYESDjE2iR79zhWeP0JpwJwLoc/YjsbpTli1XqCyMT1PYkd1uIurwe80CcFEMXIBIiwuJsrPNNx5u/IJPaFddEFOAlk+/4/7rv5d8XXg86pFrniuvC/+oshcgegiuC8pAn+w13D2IBeBvGLpYaWjRz8euxKmferjrX/WSv21xoqTHDMR4wxo/+josUbnoQJ/7RhleqZlbEac2B8mbm1q/EM3++yO3E2cBuABLHoJvdB69mIkok7Xrp71g9xclsM+TaKU5lnvP1Jy2kxBqcsAuT1fU7qUgLiLt8k/FtVcv9OwcCQtADfHUO7A0L0FLqwsTZNx/0guMH/JocjvF1QNmb/eeyrelD8MUkY1O9NmXy+IqtaskD4t7ArXS0fyJN9gLYAE4t1DlRtTxT1FKfZ+Q5aoVXmD8FTJMEYMzWx/5wrte7L5lqENG6Y66AMhnutPowPCBCxDMxs4C8DtjNsIvPBu96GVcI6+VwksQx2gHbckY3abU+7LcNz4IW3gWulAoIHIBR1TOtyhegCEJN9TJQ8ulj7AXwAJAfH8ChrhiNJHdfV7y4FLfC03NfSIkAyMzVnvnHfihixFGntcw+h73yePMCpW9gF1mJ67rOo29ABYAKMMswgJScT29GPe74QWsbkQ13YZ6+ejxykfeW+4alYuGhsqhKq+oHAqckVe559Kaxb/+EfcM0LUATLsHttpZ6E6u/woPGed1qS6teJmnNxlX8+2//glDFsLml6JMVL5djjRTu0R4j28y0jtO5eIg3QrAoaMw1s1HY4o/x7th51Fr+s8zPolIbeXG6T9q0aJEuSgkKi8PqPwslHkC5HGsD0xDz9v2cHGQLgXgilkIp51/pGzs+Z2XGX/V8d99FicG9C1Tf/qvG9qt2WhX7mWovCh0TOVQTNR3vGx2oHDgfO4cpDsBuP5mBAZnKC+bN7r+VYjONyvrF6DjI69rI6PdbiJiSNCqvIBf3LB+q0Qtwtg7+LqwbgTgvf/A3HiMMs5LdKd53cuy/mfzIYUvsztNRVOtPJu598NXXGiS14XVzgWItm67yQsc1WGK94dQLAAXyeCFiKTYT4zz2utF1X7nO/9/1exE0ZBF2uqD33A06pFrnu8GL6BcdnYuq5OHVve/yHUBmheAdXuVaTVdhOsnZ9bBS1HGf1ldGJazVls98CfdDVtYFnr4JP7uBahdFyDWcWSrUoSwAGhcANpMQLSxcmrtMypOrXUHxwxJWBmUjk7bX9beWXaTccqJQAF9zxfd4AW8R79rTnAmWrEAaFgArluCwIBU9KfdX8259e6q/3/X4sSkpmMRq8luTCthq5WGK8RRnRtyASdIAB70S8GIGdv4pqBmv1jsaMTRCzVNDJKUV2i9dfcXO+IzFMokX7sYYVp9Xl2nIdrkULyAF9xRHWh2YEaHSd5dUMUCcAGajkMQ7ZjXynLf773Y+KtaXt8Vno0+q5/w/vP/C7H8UVhtLqU6cK28oKVmLuA4bQ53+Sejd/It2l1TXQrA0+/C5J+KNmQ0N4hW0V565n+2+/8RfZe50XmeNf1HDeLGKXUBY+QI9l9V9qoOUHiY032GvsuDNfeFes5GlNWFVDeMpXLb9F+jHXnk1URq/WWcswP+QRkYRIK3zQ2e21HyApY0HI34D7/0/L6KLAAXwcz7YKXdvwc93DWyOWSFlwuAOP57JEC0tlqgj4k39QvRggyzTJ7Zl6t8JHiv6FjcfaZ+wwBNfZluM1CX3Dp3HCe5bfovGcPGOnlIWLNXH+Wr1yxCaO0sjKTn+JDK48XF+/E8kRWdr98wQDNfJG89rJG5SDBU7v7HNLD7Cz4TbmrrCfo5sz70GUwdp6A1hT3z5PTjchXzK59QuLEkLAvtP/pKn70CNPNFYgoRTsaSKot+tLD7i/LfN8gQJvQpQ309vZRptyLY4lJubj6ishdwUtQEBKZh+OgNCGQB8FLW74MlOENp730TPdSPNbL7f680tbTj2lE36+vlPPIljPQ8W5OgL5S9A8tVrAk4aHaipOk4fYmspgSAdsgIv2SkiM4vbug57y7EnLslAamIv+eA/rLUV81FmDzNeUrlUW3KlGX/VHR6TIftw73+C+x9C8bofMSbHVgk7/prYfcXO96btDONbzRGnzvTc4dhJdf8CvLq1C4PFictD9P7c136rdq6aKULAUhbjVq0Uww3VHb6OaGR3V+Uwu63ueDsOVu/d9dDMxFLAjBe9nH4TcVcy0GTA8V95+ivW5DXf4EOk9GIjH+KHO11RiMCIJJTO8j9H1i0Qb9n1D1mIqBWGobQeuxQORn4GYVbS2MK0PrwcRYAb6ocM4dnI0G0ypYts6ERviIBWBuUjm6739Bv+6p3jsJIIVBrMs75KicDRY/IrRQG9E2Y6dnj1lkAzqLdZIQY7crAyX2y5ZNWBEC87LODM7Rf//93dJmGcBIAkeB9UsVbgr93XG5R4j0DV3UvALQ7NKSHNlXcl9eQ+/+bvAyTG5SBKL0LwPVLYSOR703rcZec+qtW0vUDepdmx47WTs9FTQvAhv2wROSQ+5+oDJf4WkO7/49KVtqJoY3H6rM45WzufwWG2llKGHCjym3dRNh1W3QeOv3nO/1UBXrtB0+YgRC/FMX936/yOXFNFADdFZyOnqOWw8Jtq+DTbbrSOHScOBpV0dP7r+i7EJaFnvPv18+6e+WHfuNTGMhAmtKuIDr+HPbidl/nfxGTsCkiG90XPcCz7AQF6xFkdSFR5npOqeh5iVZhQ2hzCWAB8GCm3wN/eiH6y7jwuIaMvyojvYli0e5Pv8MDLAQPvAKrLVnpFrRJ3JBUsffCCyYHMurkIoIFwIOxL0eUxYVc2Uv+V40JgKh6u6X1BHQoL2cPoAr/FGWk+2wV+wRUyGRyqW8yGrAAeDA9ZyGWYsKp0v3XkvGXyyuwM9pxw8o/EJmD2rQ7Z8teD6dVWv9PiUUUBrT+/Dt93L/wzt5xxWhitGOWPC/XkgAoE4AMduR1mqofN/SijgNvRmBoJkbQ+jyu4oyHb4nNvinoM2+HPgqCvO4Db3oaPmGZiDckKVd/j2pMAEQx014SgMSEGfq7mPJX7HwZ1tgi9KX1uVvFvI9IMD5hS0Zi6i0IZgHwQIYsgpWMv49MAH6rwQTgVhKAvn3L9FWSejE0L0FbWp+bZb9H1foDWF0YN3AB6rEAeCBdpyOYHpJdDvs8pTEB+JJYTQLXftgS/XaqvRDxpWgk8iMy96PWte8jFidu6D0bTVgAPLH+fxJi6CGNV7kopEZnAPqlIH7LS2zw59JpCiJpjXJUPv352OzAvI5T0IwFwANpUYI4ekgLZOsvaE4A7FgZmYv4o8fZ4M93PZjWaKiY8KviqPePTSQAzcaxAHjmBaDRaEUPaamKcWCN1gAY7VjVoBBtfzvDIcC5DJwPMwlkV1qn22S4pIoAiI7EUTksAB5JvXxtCwDtPqto92nLBv9nlu+Gjy0ZzWidblDxCFgRgPAsFgCPJCJH+wLQajwLwIWonY0GhiRMFBN+1RIA+vnzgtNZADySsCwWAD1TNw/1KQwoVVMAiHnkBbAAeCKBaSwAeqbhaPIA7IoHcFhNASBYADwR3xTtC0BrFoAL0mQsC4CuBcCWrH0BaFHCAsACwAJwXig20/wxYL18tD3xMx8DsgCwAPz5AydpXwAic9D2/S9YAM5HUxYAFgANC4BSCVg7C/FffM/GfoEkoFtOAUx8CsACUFPdgMwOtMtbzx7A+QjPRqwhCZPV9ABIYOaFZLAAsAC4H6UhhY8dPfvP5Y7A5zLxnt+TwOIuyCdqVgJG57EAsADUTEOQfbQD2RNmIoSN/o9cOQcW2v1Fc9A7VGwO+rHRgXkUarAAsAC4nXIZ207tMAWN2Oj/NB+gFq3NSOIxFUfBKbcB44pZADwSq0vTAvB7HqBNKTqw0f+R9pW9IIrluHC1ekEo/QDiJ7IAcCVgzbUFu7PRaCQ88y7nAar47iSMzYrRkdZmpRjnrdLaiy5D71ucmNFztj66MnvdB/bTvgCIRhf3h2ViYMat8Gfjr2ThLvhG5+NqWpudxAkVuzK/RF5m/oilqMMC4IEEZ2heAH4hnrUlI7X9ZH2Nqv4r+s9FUFA6HLQ2T6k4JlyMB3vINxnDxm3Sx2BWr/vAkbmaFwDhhr5nsGNydB4asvFXEpWDGIrNS2ht3lCxH+BXxDoKM7tveFIfY9m87gPHFGheACq7AydiDXk7CdsOcHvwfW/DQrtyN9kK7HM1OwKL8WMkAM30srbeeBlEDwJwigRgP730qYPmI1zvAuBciVCLC045Cv5nFeP/l0XXYf8URLEAeCgtx6O5mN8m57hBw2HAEaMd88Oz0fL4D/ouCyavrzGFRDPl3ES1RsGLcWMP21y4tv1EfcT/XikAHSYj1qeyFvxtFV8GT+C/xA568a+xr9DPvPpzoe/uR2vQRymRVncU/PfkdW0JyUCvyXfr5/jV6z5wwgyEGpKQIrPBv2hYAIRL+hZ916ktStBUj8b/8hGY44oRR2swgdbiFZWf99ckAGujctH5xSP6GcvudR/42sXwtToxgB7YvXKXhIYRO97WgBT0F99bbwIQX4povxRF7B+SF6UqVAy5/kUCMDe2CM0rKvQTcnndB16zG4baWehAbuFyjScCBaeVnS8RRdF5qKsn4y/bjgD/VPSn7367fM4VKtdevECeRmabUn2NZffKDy1cYqMdsxXV1rYAVMi7AZv9UzDkqrn6KQxqMgbNjQ4l8feWiuf+f5jKHJiGK5NWwMYC4OH0nIX6ZofSFeZtlXcGT/ECPhStwoIzcOW4O1BL6y/loPkItblwvcjKK8k59W9gfkDrO4c2luZ6C7O88kM7lqO2xQmXHBH+s8YFoEoE3qSX9IZGY9BuzV7tFgcNWYjAsExcQe74MvrOH7nhpEcc/+0xOeAcvBChLABewIrdsPqloDs9uFtFHz0dCIDgB1EIQ4ZRGFeizV4Bc+9HQFgWPddEzJFXfk+5YV3/Q2u62i8ZXZY8qo/yX68XANkbroGpMgx4VwdhQFU+QHTB2embjFEJM7WVD5h1HwLomXYX7bjoO74qd2a111T0FDhI71FJwyLE6PGo1Ws/eNdpCCUvQIQBT2u8HuDcePVT2rFuo+/er3cZgrXwEuasQ2B0Hrob7Jgvd/6f3LSe4ur1g7SWw0Ys0U/1nyYEgHYMW+0s9CF38S55RgydIMTuHXEfwurClQmzvDtuHbcJtSJyFLd/npuNv0JpLJqIm4Iz0P7Jd/RT/KMJAZA94pvRA5wlW0Sf0ZEInJLHY8utTgyNHY36e9/yvvLVAfMQGJRObr8Dc+m7vObmhK7Sd8GYhMyYAn00/9CcAFAcHEzx2yjZJPKkjgSgSgTE5ZittAb5MYVon70WQd7w3F76AKa2ExHpn4p+9PkX1oDxV1VZbgrJRC/nSn2d/WtGANbvg7FOLtpTTLxCxT5xnn5f4GuxkwlDiszBNVcvQOxT73juMWHR7QhoUISWFidS6TNvkOHMT25etzOyhmRyXLG+uy97/Re4YiaijXYU0MM8oKNk4PnOsg/TOmz1S0ZBozGIn7bV8/oJdp2G2jYXetPnnE6f93FxBCdrHGqi8eoOEqEhQxbrM/mnGQFIXw1fkx196YFuVDrp6FMAqrwB8f33i662IRno3XgMoh3Lat697TwFAdG5aOybjOtE3kIm+36ooeNbsU5vkwjNiMpFs0+/0nevBU18ifoFaGB2Yozs6PKrjkWgQhrWQZ9ErDfYkU9C0KPLNETueNX9We7UVfBtMhYNadcfSJ9H9HC4X7bdqklPTez+260uXJNxq753f80IwPjN8AtMQ295c0zPXsDZpcPiEtEBQxLW0G6X7p+CDs1LEJW9Rv3QIPNWBERko77Vqbj7opHnVhlz/1fuwDW1LiL2P0TCOK12tn76/mleAAR18lCfHu4YWUX2K4vA70ddIjm6l4TgZrMDBeJWYVA62kbnIbpPGQLn7YL1ixOXXwJ7/CRMK5+AdfhN8I/MRkRQGlr6JWMwGf54meR7SVYwnvEA70h0/b3bLwVX95qt/UtVuhKAwQvhF5yO/rJRyHds/H+oHjwpeygKY9whil+MJAa10nBtdD76tihBt07TENdrFsL7zYFv5joYL7TO978Iw4B5sPSejZBOU9EorhidYgrQi0KNq2lnzRBNNeh3bFPCkEov5JQHHZs+RxQ2pbDkzBkev64pARC0moCmhsoM89s17Gp6Kr/KqTqfynzJI0IwyTsQ+YIy2rXTiH7kKbQNy0L9yFyEEcGCOrkIDc5AXZMDLenvXEHY6d9MFRdp6GdsIXZJAzsiBfg3D8uNHBVNZMj171KwXr/n/poWgNTVCLS5lHZhm+QtwQo2+r8Ug59l0vC4bK7ynNy9l5OxTCQyiWSByCPQn2Iw52LZoHO/nGT8pbyz/1MNHeldDEL0HrO64Bh2I09b0qwAyLbhYpfKkr0CfmBDv+ScwQl5Pv+ODBmel4g6izel9/CddKnLveQ7HbQ4Mb1BIVq8cVR/V351JQC37YHZNwXt6KHPl3cEytmwLztj/qvc1av4zQtrI0RTkVsppOmbs1a/7dV1IwByelCI2YkR9OAfYC9A1zURIuu/jVz/kd1n6KvZp64F4KdTMMaORgt6+DNlwxBOCOoPkd94xmhHfttSxLKx60gABEMXo5Z/CgYZkpR+AV9yQlB3ZdHvk/EvCMlA+wU79TPphwVA8u7nMMRPRAy9BHmya9CPbBi6yV2IJObm4HRcfd1N2uiaxAJwGTx6EJbANLQ32JU754c5FNAFotz4UTFZudcsRLOR61gABCmrUIt2gsH0UtwpdwYOBbQd97/ok4jStpMQxwbOAqDQcTLqWivny98nC4T4aFCbxv+a2YE5sUXoumK3/mYpsgBcgDV7YG4yFrH0cqSJLrCy8o09AW01RHmdnu+8uvlImH2fd7RGYwFwI3sOwRSdhyamynLWAzqZKKSXnV/0P1hQvxAJyx/lO/4sABdgwU5Yg9LRiV6WRbLU9TQbkFcX+ogir1eMdsxvWIQe0+5h42cB+Bv6z0OtgFRcRS/OOnlXnkMB7zznF1eNHye3f2pMAbrd+BAbPwvARZIwE1FiGKQhCTtlswoWAe/Z9U/JK8dbxA3FmHy0WvkY1/izAFwCT74Hc6cpaGp1IlecGcukIJ8MeD7ipuIr4rqybzKGd5iCmO0v8u0+FoDL4PFDsLSbiKZ+KcjzSVQGi3zDIuDRLr8o595Du/6U4Awk9Jujv1HeLAAq0HYiGlscSrnwI3LIBocDnsX/SZf/Lor3MyJy0HLUMvix8bIAVAsfHIO5y1Q0pZdLhAMPyZ2GPQHPqOn/VjYlWWZ2Ymh8Kept2McuPwtANfP0YQoHJqGpbwqyKBy4V87c+4GFoMb4RZncm4RdJjsm1M5Cjz5lCON3lQVANV77BJa2k9DALxlDDXZlVPUeedR0hg3SrYhbm4eI28grG1U3D03TV7PLzwLgrstDtyAoJAOtjXZkygaZn7Mn4Naz/SdJgOfYXOjbbBw38GQBqAEeeR2m+oXKuDFxgege4t88bETVs/2TsnOTuLGZXScP7VJWcWEPC0BNXiDaC2NcMeoHpsFOL+Ud8gU9yQZb7Ym+L+WuP090cIopREz+Bs8db84CoCNOnYbpmsWIJhEYaHQoeYF9sqfAL2y81ZLo+1gMJqFYPy8sE+0GzeNxXSwAHkjJnajVoAhtLU7lOvFqeTT1LScIL9vwj8lZA8utLozoMBkN9rzFx3ssAB7Mykdh6T4DkRE5SJBXirfJyTgnuHjoot39b6R4rhV1F+HZ6HrlHITz+8UC4DVM2wLf+gVo7JuMa412lIkbaTJJyGHBhbP7QiTfJ7abHCgJSEWvRmMQPX0bz+hjAfBShi5GcEQ22sguQ2uVXnSVri0Lwf8M/xs5TmyXIQlzKIQaXj8fTSbdzef6LAAa4OGDMPUpQ1TdfPSwuVAgheAZmdw6odMcwRlZRSkarmwVDTqNDgwRg1quXYygU79eePQ4wwLglSx7BLb2k1FX5Af8UpQR22Iu4U5pBN/KzkMVGjf6n2Qhj6jie4Bc/dmBabg6MgcN40r4vj4LgA5Yvx+2hJkID89CK7MTwwx2zFB2wcrE12fSSLTkFZyWAieSoU8Qa0j8JpE3NLxOLlomLePmnCwAOuXamxAcU4A4q0tpPybCg1XSSA5Lo/nVS72Cqt1eJD5fFuf4xCyK8RPJ8Lu1KEEjUU792sfs6rMAMD7958A3rhh1aEfsTC7xKIvjd6/gBRkifCqn2Xhqg9Jy2XlXVOx9qHTgrTz5WCEGb4r+ivUK0IxCoODklXyWzwLAnJcXP4T5mkUIajQaTUgI+tuSkU5hwng5tuweKQhilv130uBOSVEod3Pm/hf5+0/KUw0R0+8Wt/PI4KebHSiknf56/1R0rJ2NqKELeQAHCwBzSdz8MPxG3ozw+FLE1M5CK5MTV5EQ5JCRLSDult2JxHXk52R8/bU0ytMydKhOTsuffUzu7vulwYsk5m3k2k+izzbK6kS38Cw0bj0BdUYsRfDtT/HEXRYA5h+z7y0YBi+EX+epiKL4uTW501eGZOBaMriRZIDpxEzlMlKiIgjPy6Em1Uci/UzxsxOVNunjyeDtVheGh2bi6gaF6EoG3yhhJoJHLWP3ngWAcUfJsXXkUvjFFSOQvIPaYVloQsbYMygdIyl0SCHXO1VMviUjTaUQItXkQKqRIOO9IOS6p5Lrrvxd8af4t34pSKX4PbVWOlKCM3A9/Y4e9LsahGUiqHkx/O0r4Pfku2z0LABMTT8gnwMfwDJ/JwKLNiI4aTlCBsxDCO3KIXElCKlfiJC6+QihuDyEjP1PkPGHUKweEkt/L7YIIS3G0b+djpBhNyIkaw1CJm9B8C27Efj+MXbpWQAYhmEBYBiGBYBhGBYAhmFYABiGYQFgGIYFgGEYFgCGYVgAGIZhAWAYhgWAYRgWAIZhWAAYhmEBYBiGBYBhGBYAhmE8gf8HcWYkcN0xoHwAAAAASUVORK5CYII=" alt="Tkeapi" class="h-7 w-7 object-contain">
+            <span class="font-heading text-lg font-bold tracking-tight">Tkeapi</span>
+          </div>
+          <p class="text-sm text-muted-foreground leading-relaxed max-w-[320px]">
+            Tkeapi is an AI model API relay platform for global developers, creators, and teams. It aggregates multi-model channels through one unified endpoint, delivering more stable, lower-cost, and higher-value model access.
+          </p>
+        </div>
+
+        <!-- Middle Column Links -->
+        <div class="md:col-span-3 space-y-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Products & Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#features" class="text-muted-foreground hover:text-foreground transition-colors">Technical Advantages</a></li>
+            <li><a href="#models" class="text-muted-foreground hover:text-foreground transition-colors">Supported Models</a></li>
+            <li><a href="#carousel" class="text-muted-foreground hover:text-foreground transition-colors">Dashboard</a></li>
+            <li><a href="#integration" class="text-muted-foreground hover:text-foreground transition-colors">Developer Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Right Column News -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Developer News</h4>
+          <p class="text-xs text-muted-foreground">
+            Subscribe to our weekly newsletter for the latest global AI model discounts, high-availability route upgrades, and development insights.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright row -->
+      <div class="pt-8 flex flex-col sm:flex-row items-start justify-between text-xs text-muted-foreground gap-4">
+        <div class="space-y-2 leading-relaxed text-left">
+          <span class="block">© 2026 Tkeapi. All rights reserved.</span>
+          <div>
+            <p>Company Name: Sexy Velora LLC</p>
+            <p>Company Address: 30 N Gould St Ste R, Sheridan, WY 82801</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 sm:justify-end">
+          <a id="terms-link" href="/legal/terms?lang=en" class="hover:text-foreground transition-colors">Terms of Service</a>
+          <a id="privacy-link" href="/legal/privacy?lang=en" class="hover:text-foreground transition-colors">Privacy Policy</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  <!-- PORTAL_FOOTER_END -->
+
+
+  <script type="text/javascript">
+    // Lucide Icons Initialization
+    lucide.createIcons();
+
+    // Resolve the API address from the domain/IP currently serving the system.
+    const currentSiteOriginToken = '__CURRENT_SITE_ORIGIN__';
+    const currentSiteOrigin = window.location.origin && window.location.origin !== 'null'
+      ? window.location.origin.replace(/\/$/, '')
+      : '';
+    const configuredApiBaseUrl = '__PORTAL_API_BASE_URL__';
+    const currentApiBaseUrl = configuredApiBaseUrl && configuredApiBaseUrl.indexOf('PORTAL_API_BASE_URL') === -1
+      ? configuredApiBaseUrl
+      : `${currentSiteOrigin}/v1`;
+    window.currentApiBaseUrl = currentApiBaseUrl;
+
+    function resolveCurrentSiteOrigin(value) {
+      if (typeof value !== 'string') return value;
+      return value
+        .split(currentSiteOriginToken + '/v1').join(currentApiBaseUrl)
+        .split(currentSiteOriginToken).join(currentSiteOrigin);
+    }
+
+    function applyCurrentSiteOrigin() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          return parent && !parent.closest('script, style, noscript')
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT;
+        }
+      });
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach((node) => {
+        node.nodeValue = resolveCurrentSiteOrigin(node.nodeValue);
+      });
+
+      document.querySelectorAll('*').forEach((element) => {
+        Array.from(element.attributes).forEach((attribute) => {
+          if (attribute.value.includes(currentSiteOriginToken)) {
+            element.setAttribute(attribute.name, resolveCurrentSiteOrigin(attribute.value));
+          }
+        });
+      });
+    }
+
+    applyCurrentSiteOrigin();
+
+
+    // Dark/Light Theme Switching Logic
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+
+    // Check localStorage preference, default to light style
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlElement.classList.add('dark');
+    } else {
+      htmlElement.classList.remove('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (htmlElement.classList.contains('dark')) {
+        htmlElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        htmlElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // Language switching
+    const languageToggle = document.getElementById('language-toggle');
+    const languageMenu = document.getElementById('language-menu');
+    let currentLanguage = localStorage.getItem('language') || 'en';
+    const originalTextNodes = new WeakMap();
+
+    const zhTextMap = {
+      'Platform Advantages': '平台优势',
+      'Core Features': '核心功能',
+      'Model Matrix': '模型矩阵',
+      'Integration Guide': '接入指南',
+      'Model Marketplace': '模型广场',
+      'Login': '登录',
+      'Sign Up Now': '立即注册',
+      'OpenAI-Compatible API · Unified Multi-Model Relay · High-Value Channels': '兼容 OpenAI API · 统一多模型中转 · 高价值通道',
+      'Fast · Stable · Low Cost': '快速 · 稳定 · 低成本',
+      'Global AI Model API Relay & Distribution': '全球 AI 模型 API 中转与分发',
+      'Tkeapi provides one OpenAI-compatible relay endpoint for BytePlus, OpenAI, Claude, Gemini, DeepSeek, and other model channels. Our core advantage is stable BytePlus overseas resources for Seedance, Seedream, image, video, and multimodal workloads.': 'Tkeapi 为开发者和团队提供统一的 AI API 中转服务，聚合 BytePlus、OpenAI、Claude、Gemini、DeepSeek 等主流模型通道。依托 BytePlus 海外资源、智能路由和兼容 OpenAI 的接口，用户可以获得更稳定、更易接入的模型访问能力。',
+      'Try Now': '立即体验',
+      'API Docs': 'API 文档',
+      'API Base URL': 'API 基础地址',
+      'Select Model': '选择模型',
+      'Seedance Video Generation': 'Seedance 视频生成',
+      'Seedream Image Generation': 'Seedream 图像生成',
+      'Prompt Presets': '提示词预设',
+      '🤔 What is an API relay?': '🤔 什么是 API 中转？',
+      '🔗 How to call multiple models through one endpoint?': '🔗 如何通过一个端点调用多个模型？',
+      '🎬 Generate video content with Seedance': '🎬 使用 Seedance 生成视频内容',
+      'Check relay route and fallback status': '如何检查中转路由和备用通道状态？',
+      '📊 Compare direct API access and API subscription plans': '📊 对比直接 API 接入和 API 订阅套餐',
+      'Send API Request': '发送 API 请求',
+      'Live Response Output': '实时响应输出',
+      'After selecting a preset or options': '选择预设或选项后',
+      'Click "Send API Request" to simulate streaming': '点击“发送 API 请求”模拟流式输出',
+      'Core Advantages We Offer': '我们提供的核心优势',
+      'Tkeapi focuses on multi-model API relay, stable routing, lower-cost premium channels, direct API access, and API subscription plans for developers, creators, studios, and teams.': 'Tkeapi 面向开发者、创作者、工作室和团队，专注于多模型 API 中转、稳定路由、更低成本的优质通道、直接 API 接入和 API 订阅套餐。',
+      'Multi-Model API Relay': '多模型 API 中转',
+      'Aggregate BytePlus Seedance / Seedream, OpenAI, Claude, Gemini, DeepSeek, and other model channels. Call multiple leading models with one API key.': '聚合 BytePlus Seedance / Seedream、OpenAI、Claude、Gemini、DeepSeek 等模型通道。一个 API Key 即可调用多个主流模型。',
+      'Intelligent Routing & Stable Channels': '智能路由与稳定通道',
+      'Improve API success rate and response stability through multi-channel routing, automatic failover, and node optimization for high-frequency production workloads.': '通过多通道路由、自动故障切换和节点优化，提升高频生产负载下的 API 成功率与响应稳定性。',
+      'Lower Cost, Higher Value': '更低成本，更高价值',
+      'Powered by premium upstream channel resources, Tkeapi provides high-quality model access at lower prices, reducing long-term API usage costs.': '依托优质上游通道资源，Tkeapi 以更低价格提供高质量模型访问，降低长期 API 使用成本。',
+      'BytePlus Overseas Resources': 'BytePlus 海外资源',
+      'Make BytePlus Seedance and Seedream part of the same relay layer as your other AI models. Tkeapi highlights stable overseas BytePlus resources while keeping the product positioned as a global multi-model API relay.': 'Tkeapi 将 BytePlus 海外资源接入统一中转层，方便团队通过一个端点调用图像、视频和多模态模型。',
+      'Direct API Access': '直接 API 接入',
+      'Developers can replace the Base URL and API key to connect Tkeapi directly to apps, bots, plugins, automation scripts, or custom workflows.': '开发者只需替换 Base URL 和 API Key，即可将 Tkeapi 直接接入应用、机器人、插件、自动化脚本或自定义工作流。',
+      'API Subscription Service': 'API 订阅服务',
+      'API subscription plans for teams, studios, and high-frequency users, including usage quota, discounted pricing, unified billing, and stable channel support.': '面向团队、工作室和高频用户的 API 订阅套餐，包含使用额度、优惠价格、统一账单和稳定通道支持。',
+      'Unlock Tkeapi Access Modes': '解锁 Tkeapi 接入模式',
+      'Choose direct API access for flexible integration or API subscription plans for long-term, high-frequency generation workloads.': '可选择直接 API 接入以获得灵活集成，也可选择 API 订阅套餐以满足长期、高频生成负载。',
+      '⚡ Direct API': '⚡ 直接 API',
+      '💰 API Subscription': '💰 API 订阅',
+      'Unified Endpoint · Multi-Model Relay': '统一端点 · 多模型中转',
+      'One Base URL for Multi-Model API Relay': '一个 Base URL 接入多模型 API 中转',
+      'Through the unified Tkeapi API endpoint, developers only need to replace the Base URL and API key to access multiple model channels, including text, image, video, and multimodal models. Ideal for apps, bots, workflow automation, and internal tools.': '通过统一的 Tkeapi API 端点，开发者只需替换 Base URL 和 API Key，即可接入文本、图像、视频和多模态等多个模型通道。适用于应用、机器人、工作流自动化和内部工具。',
+      'OpenAI SDK compatible': '兼容 OpenAI SDK',
+      'Call multiple models with one key': '一个 Key 调用多个模型',
+      'Supports video and image models such as Seedance / Seedream': '支持 Seedance / Seedream 等视频和图像模型',
+      'Your App / Bot / Workflow': '你的应用 / 机器人 / 工作流',
+      'Load: 100%': '负载：100%',
+      'Tkeapi Unified Relay': 'Tkeapi 统一中转',
+      'Text Model Channel': '文本模型通道',
+      'Image / Video Channel': '图像 / 视频通道',
+      'Fallback Channel': '备用通道',
+      'Online': '在线',
+      'Standby': '待命',
+      'Dormant': '休眠',
+      'Quota · Discounts · Premium Channels': '额度 · 折扣 · 优质通道',
+      'API Subscription Plans for High-Frequency Users': '面向高频用户的 API 订阅套餐',
+      'For creators, studios, and teams with long-term generation needs, Tkeapi offers API subscription plans with fixed quota, discounted pricing, and premium channels to reduce costs and improve stability.': '面向有长期生成需求的创作者、工作室和团队，Tkeapi 提供固定额度、优惠价格和优质通道的 API 订阅套餐，帮助降低成本并提升稳定性。',
+      'Lower overall API cost': '降低整体 API 成本',
+      'Ideal for batch image, video, and text generation': '适合批量图像、视频和文本生成',
+      'Unified billing and quota management': '统一账单与额度管理',
+      'Subscription Plan:': '订阅套餐：',
+      'Active': '已启用',
+      'Monthly API Quota': '每月 API 额度',
+      'Current Usage': '当前用量',
+      'Estimated Savings': '预计节省',
+      'Premium Channels Enabled': '优质通道已启用',
+      'Model Matrix for Unified API Relay': '统一 API 中转的模型矩阵',
+      'BytePlus Seedance / Seedream is highlighted as the primary overseas resource advantage, while OpenAI, Claude, Gemini, DeepSeek, and private channels remain available through one unified relay endpoint.': 'BytePlus、OpenAI、Claude、Gemini、DeepSeek 和私有通道，都可通过一个统一中转端点访问。',
+      'Supports BytePlus overseas model resources, including Seedance for video generation and Seedream for image generation. Suitable for product visuals, image editing, short video generation, and multimodal creative workflows.': '支持 BytePlus 海外模型资源，包括用于视频生成的 Seedance 和用于图像生成的 Seedream。适合产品视觉、图像编辑、短视频生成和多模态创作工作流。',
+      'Video / Image / Overseas': '视频 / 图像 / 海外资源',
+      'Supports GPT models for text generation, coding, function calling, multimodal understanding, and complex business applications.': '支持 GPT 模型用于文本生成、代码编写、函数调用、多模态理解和复杂业务应用。',
+      'Text / Code / Multimodal': '文本 / 代码 / 多模态',
+      'Aggregates Claude, Gemini, DeepSeek, and other mainstream models for long-context processing, reasoning, translation, writing, Q&A, and enterprise automation.': '聚合 Claude、Gemini、DeepSeek 等主流模型，适用于长上下文处理、推理、翻译、写作、问答和企业自动化。',
+      'Reasoning / Long Context / High Value': '推理 / 长上下文 / 高价值',
+      'Proprietary / Private Model Channels': '专有 / 私有模型通道',
+      'Supports proprietary and private model channels, allowing more flexible model routing, account-level enablement, and business-specific access strategies.': '支持专有和私有模型通道，可根据业务需求实现更灵活的模型路由和账号级启用策略。',
+      'Private Channels': '私有通道',
+      'Private / Flexible / Custom': '私有 / 灵活 / 定制',
+      'Supported Model Channels': '支持的模型通道',
+      'Registered Developers': '注册开发者',
+      'API Relay Requests': 'API 中转请求',
+      'SLA Service Availability': 'SLA 服务可用性',
+      'One Line of Code to Access a Unified API Relay': '一行代码接入统一 API 中转',
+      'Tkeapi is compatible with mainstream OpenAI SDKs. Replace the Base URL and API key to call text, image, video, and multimodal models through one unified endpoint, with either direct API access or API subscription plans.': 'Tkeapi 兼容主流 OpenAI SDK。只需替换 Base URL 和 API Key，即可通过统一端点调用文本、图像、视频和多模态模型，并支持直接 API 接入或 API 订阅套餐。',
+      'Python SDK': 'Python SDK',
+      'JavaScript': 'JavaScript',
+      'Copy Code': '复制代码',
+      'The model name can be replaced with any enabled channel, including GPT, Claude, Gemini, DeepSeek, Seedance, Seedream, and more.': '模型名称可以替换为任意已启用通道，包括 GPT、Claude、Gemini、DeepSeek、Seedance、Seedream 等。',
+      'Tkeapi is an AI model API relay platform for global developers, creators, and teams. It aggregates multi-model channels through one unified endpoint, delivering more stable, lower-cost, and higher-value model access.': 'Tkeapi 是一个开源的 AI 大模型 API 中转平台系统，通过一个统一端点聚合全球前沿大模型通道，提供极速路由、高可用容灾与极低成本的模型中转与分发能力。',
+      'Products & Services': '产品与服务',
+      'Technical Advantages': '技术优势',
+      'Supported Models': '支持模型',
+      'Dashboard': '控制台',
+      'Developer Guide': '开发者指南',
+      'Developer News': '开发者动态',
+      'Subscribe to our weekly newsletter for the latest global AI model discounts, high-availability route upgrades, and development insights.': '订阅每周通讯，获取全球 AI 模型折扣、高可用路由升级和开发洞察。',
+      '© 2026 Tkeapi. All rights reserved.': '© 2026 Tkeapi. 保留所有权利。',
+      'Company Name: Sexy Velora LLC': '公司名称：Sexy Velora LLC',
+      'Company Address: 30 N Gould St Ste R, Sheridan, WY 82801': '公司地址：30 N Gould St Ste R, Sheridan, WY 82801',
+      'Terms of Service': '服务条款',
+      'Privacy Policy': '隐私政策',
+    };
+
+
+    const dynamicText = {
+      en: {
+        selected: 'Preset Prompt selected:',
+        clickToStart: 'Click "Send API Request" to start simulation...',
+        reasoning: 'Reasoning Process (Reasoning Box)',
+        collapse: 'Collapse',
+        expand: 'Expand',
+        waiting: 'Waiting...',
+        copied: 'Copied',
+        copyCode: 'Copy Code'
+      },
+      zh: {
+        selected: '已选择提示词：',
+        clickToStart: '点击“发送 API 请求”开始模拟...',
+        reasoning: '推理过程（Reasoning Box）',
+        collapse: '收起',
+        expand: '展开',
+        waiting: '等待中...',
+        copied: '已复制',
+        copyCode: '复制代码'
+      }
+    };
+
+    Object.assign(zhTextMap, {
+      'Platform Advantages': '平台优势',
+      'Core Features': '核心功能',
+      'Model Matrix': '模型矩阵',
+      'Integration Guide': '接入指南',
+      'Model Marketplace': '模型广场',
+      'Login': '登录',
+      'Get API Key': '获取 API Key',
+      'OpenAI-compatible multi-model relay': '兼容 OpenAI 的多模型中转',
+      'Global AI API Relay with': '全球 AI API 中转服务',
+      'BytePlus Overseas Resources': 'BytePlus 海外资源',
+      'Tkeapi provides one OpenAI-compatible relay endpoint for BytePlus, OpenAI, Claude, Gemini, DeepSeek, and other model channels. Our core advantage is stable BytePlus overseas resources for Seedance, Seedream, image, video, and multimodal workloads.': 'Tkeapi 提供一个兼容 OpenAI 的统一中转端点，可接入 BytePlus、OpenAI、Claude、Gemini、DeepSeek 等模型通道。核心优势是稳定的 BytePlus 海外资源，适合 Seedance、Seedream、图像、视频和多模态工作负载。',
+      'Start with API Key': '使用 API Key 开始',
+      'API Docs': 'API 文档',
+      'API Base URL': 'API 基础地址',
+      'Your App': '你的应用',
+      'SDK request': 'SDK 请求',
+      'Tkeapi Relay': 'Tkeapi 中转层',
+      'Unified gateway': '统一网关',
+      'BytePlus Channel': 'BytePlus 通道',
+      'Overseas resources': '海外资源',
+      'Model Pool': '模型池',
+      'relay-request.json': 'relay-request.json',
+      'Select Model': '选择模型',
+      'BytePlus Seedance Video': 'BytePlus Seedance 视频',
+      'BytePlus Seedream Image': 'BytePlus Seedream 图像',
+      'Prompt Presets': '提示词预设',
+      'What is an API relay?': '什么是 API 中转？',
+      'Call multiple models through one endpoint': '通过一个端点调用多个模型',
+      'Use BytePlus Seedance overseas channel': '使用 BytePlus Seedance 海外通道',
+      'Check relay route and fallback status': '检查中转路由和备用状态',
+      'Compare direct API and subscription plans': '对比直接 API 和订阅方案',
+      'Send API Request': '发送 API 请求',
+      'Live Response Output': '实时响应输出',
+      'After selecting a preset or options': '选择预设或参数后',
+      'Click "Send API Request" to simulate streaming': '点击“发送 API 请求”模拟流式响应',
+      'Built for AI API relay': '为 AI API 中转而构建',
+      'A unified API gateway for multi-model access, strengthened by stable BytePlus overseas resources for image, video, and multimodal workloads.': '一个面向多模型接入的统一 API 网关，并通过稳定的 BytePlus 海外资源强化图像、视频和多模态工作负载。',
+      'Make BytePlus Seedance and Seedream part of the same relay layer as your other AI models. Tkeapi highlights stable overseas BytePlus resources while keeping the product positioned as a global multi-model API relay.': '将 BytePlus Seedance 和 Seedream 接入与其他 AI 模型相同的中转层。Tkeapi 突出稳定的 BytePlus 海外资源，同时保持全球多模型 API 中转站的核心定位。',
+      'Multi-Model API Relay': '多模型 API 中转',
+      'Call BytePlus, OpenAI, Claude, Gemini, DeepSeek, and other model channels through one API key and one OpenAI-compatible endpoint.': '通过一个 API Key 和一个兼容 OpenAI 的端点，调用 BytePlus、OpenAI、Claude、Gemini、DeepSeek 等模型通道。',
+      'Stable Routing & Fallback': '稳定路由与备用通道',
+      'Improve API success rate through channel routing, fallback readiness, and node optimization for high-frequency production workloads.': '通过通道路由、备用通道准备和节点优化，提高高频生产场景下的 API 成功率。',
+      'OpenAI-Compatible Endpoint': '兼容 OpenAI 的端点',
+      'Replace the Base URL and API key to connect existing apps, bots, automation scripts, and internal tools without rebuilding integrations.': '只需替换 Base URL 和 API Key，即可接入现有应用、机器人、自动化脚本和内部工具，无需重建集成。',
+      'Cost & Quota Control': '成本与额度控制',
+      'Direct API access and subscription plans support flexible usage, unified billing, and more predictable long-term API operating costs.': '直接 API 接入和订阅方案支持灵活用量、统一账单，并让长期 API 运营成本更可预测。',
+      'Unlock Tkeapi Access Modes': '解锁 Tkeapi 接入方式',
+      'Choose direct API access for flexible integration or API subscription plans for long-term, high-frequency generation workloads.': '灵活集成可选择直接 API 接入，长期高频生成场景可选择 API 订阅方案。',
+      'Direct API': '直接 API',
+      'API Subscription': 'API 订阅',
+      'Unified Endpoint · Multi-Model Relay': '统一端点 · 多模型中转',
+      'One Base URL for Multi-Model API Relay': '一个 Base URL 接入多模型 API 中转',
+      'Through the unified Tkeapi API endpoint, developers only need to replace the Base URL and API key to access multiple model channels, including text, image, video, and multimodal models. Ideal for apps, bots, workflow automation, and internal tools.': '通过统一的 Tkeapi API 端点，开发者只需替换 Base URL 和 API Key，即可接入文本、图像、视频和多模态等多个模型通道，适合应用、机器人、工作流自动化和内部工具。',
+      'OpenAI SDK compatible': '兼容 OpenAI SDK',
+      'Call multiple models with one key': '一个 Key 调用多个模型',
+      'Supports video and image models such as Seedance / Seedream': '支持 Seedance / Seedream 等视频和图像模型',
+      'Your App / Bot / Workflow': '你的应用 / 机器人 / 工作流',
+      'Load: 100%': '负载：100%',
+      'Tkeapi Unified Relay': 'Tkeapi 统一中转',
+      'Text Model Channel': '文本模型通道',
+      'Image / Video Channel': '图像 / 视频通道',
+      'Fallback Channel': '备用通道',
+      'Online': '在线',
+      'Standby': '待命',
+      'Dormant': '休眠',
+      'Quota · Discounts · Premium Channels': '额度 · 折扣 · 优质通道',
+      'API Subscription Plans for High-Frequency Users': '面向高频用户的 API 订阅方案',
+      'For creators, studios, and teams with long-term generation needs, Tkeapi offers API subscription plans with fixed quota, discounted pricing, and premium channels to reduce costs and improve stability.': '面向有长期生成需求的创作者、工作室和团队，Tkeapi 提供固定额度、优惠价格和优质通道的 API 订阅方案，帮助降低成本并提升稳定性。',
+      'Lower overall API cost': '降低整体 API 成本',
+      'Ideal for batch image, video, and text generation': '适合批量图像、视频和文本生成',
+      'Unified billing and quota management': '统一账单与额度管理',
+      'Subscription Plan:': '订阅方案：',
+      'Active': '已启用',
+      'Monthly API Quota': '每月 API 额度',
+      'Current Usage': '当前用量',
+      'Estimated Savings': '预计节省',
+      'Premium Channels Enabled': '优质通道已启用',
+      'Model Matrix for Unified API Relay': '统一 API 中转的模型矩阵',
+      'BytePlus Seedance / Seedream is highlighted as the primary overseas resource advantage, while OpenAI, Claude, Gemini, DeepSeek, and private channels remain available through one unified relay endpoint.': 'BytePlus Seedance / Seedream 是主要海外资源优势，同时 OpenAI、Claude、Gemini、DeepSeek 和私有通道仍可通过一个统一中转端点调用。',
+      'Supports BytePlus overseas model resources, including Seedance for video generation and Seedream for image generation. Suitable for product visuals, image editing, short video generation, and multimodal creative workflows.': '支持 BytePlus 海外模型资源，包括用于视频生成的 Seedance 和用于图像生成的 Seedream，适合产品视觉、图像编辑、短视频生成和多模态创作工作流。',
+      'Video / Image / Overseas': '视频 / 图像 / 海外资源',
+      'Supports GPT models for text generation, coding, function calling, multimodal understanding, and complex business applications.': '支持 GPT 模型用于文本生成、代码编写、函数调用、多模态理解和复杂业务应用。',
+      'Text / Code / Multimodal': '文本 / 代码 / 多模态',
+      'Aggregates Claude, Gemini, DeepSeek, and other mainstream models for long-context processing, reasoning, translation, writing, Q&A, and enterprise automation.': '聚合 Claude、Gemini、DeepSeek 等主流模型，适合长上下文处理、推理、翻译、写作、问答和企业自动化。',
+      'Reasoning / Long Context / High Value': '推理 / 长上下文 / 高价值',
+      'Proprietary / Private Model Channels': '专有 / 私有模型通道',
+      'Supports proprietary and private model channels, allowing more flexible model routing, account-level enablement, and business-specific access strategies.': '支持专有和私有模型通道，可实现更灵活的模型路由、账号级启用和业务专属接入策略。',
+      'Private Channels': '私有通道',
+      'Private / Flexible / Custom': '私有 / 灵活 / 定制',
+      'Supported Model Channels': '支持的模型通道',
+      'Registered Developers': '注册开发者',
+      'API Relay Requests': 'API 中转请求',
+      'SLA Service Availability': 'SLA 服务可用性',
+      'One Line of Code to Access a Unified API Relay': '一行代码接入统一 API 中转',
+      'Tkeapi is compatible with mainstream OpenAI SDKs. Replace the Base URL and API key to call text, image, video, and multimodal models through one unified endpoint, with either direct API access or API subscription plans.': 'Tkeapi 兼容主流 OpenAI SDK。替换 Base URL 和 API Key 后，即可通过一个统一端点调用文本、图像、视频和多模态模型，并支持直接 API 接入或 API 订阅方案。',
+      'Python SDK': 'Python SDK',
+      'JavaScript': 'JavaScript',
+      'Copy Code': '复制代码',
+      'The model name can be replaced with any enabled channel, including GPT, Claude, Gemini, DeepSeek, Seedance, Seedream, and more.': '模型名称可以替换为任意已启用通道，包括 GPT、Claude、Gemini、DeepSeek、Seedance、Seedream 等。',
+      'Tkeapi is an AI model API relay platform for global developers, creators, and teams. It aggregates multi-model channels through one unified endpoint, delivering more stable, lower-cost, and higher-value model access.': 'Tkeapi 是一个开源的 AI 大模型 API 中转平台系统，通过一个统一端点聚合全球前沿大模型通道，提供极速路由、高可用容灾与极低成本的模型中转与分发能力。',
+      'Products & Services': '产品与服务',
+      'Technical Advantages': '技术优势',
+      'Supported Models': '支持模型',
+      'Dashboard': '控制台',
+      'Developer Guide': '开发者指南',
+      'Developer News': '开发者动态',
+      'Subscribe to our weekly newsletter for the latest global AI model discounts, high-availability route upgrades, and development insights.': '订阅每周通讯，获取最新全球 AI 模型折扣、高可用路由升级和开发洞察。',
+      '© 2026 Tkeapi. All rights reserved.': '© 2026 Tkeapi. 保留所有权利。',
+      'Company Name: Sexy Velora LLC': '公司名称：Sexy Velora LLC',
+      'Company Address: 30 N Gould St Ste R, Sheridan, WY 82801': '公司地址：30 N Gould St Ste R, Sheridan, WY 82801',
+      'Terms of Service': '服务条款',
+      'Privacy Policy': '隐私政策',
+    });
+
+
+    Object.assign(dynamicText.zh, {
+      selected: '已选择提示词：',
+      clickToStart: '点击“发送 API 请求”开始模拟...',
+      reasoning: '推理过程',
+      collapse: '收起',
+      expand: '展开',
+      waiting: '等待中...',
+      copied: '已复制',
+      copyCode: '复制代码'
+    });
+
+    function translateTextNode(node, lang) {
+      if (!originalTextNodes.has(node)) {
+        originalTextNodes.set(node, node.nodeValue);
+      }
+      const original = originalTextNodes.get(node);
+      const trimmed = original.trim();
+      if (!trimmed) return;
+      if (lang === 'zh' && zhTextMap[trimmed]) {
+        node.nodeValue = original.replace(trimmed, zhTextMap[trimmed]);
+      } else {
+        node.nodeValue = original;
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('language', lang);
+      localStorage.setItem('i18nextLng', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+      const termsLink = document.getElementById('terms-link');
+      const privacyLink = document.getElementById('privacy-link');
+      const legalLang = String(lang).toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      if (termsLink) termsLink.href = `/legal/terms?lang=${legalLang}`;
+      if (privacyLink) privacyLink.href = `/legal/privacy?lang=${legalLang}`;
+      if (!document.documentElement.hasAttribute('data-managed-seo')) {
+        document.title = lang === 'zh'
+          ? 'Tkeapi - 全球 AI 模型 API 中转与分发'
+          : 'Tkeapi - Global AI Model API Relay & Distribution';
+      }
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest('script, style, noscript, pre, code, svg')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => translateTextNode(node, lang));
+      document.querySelectorAll('[data-portal-en]').forEach((element) => {
+        const english = element.getAttribute('data-portal-en') || '';
+        const chinese = element.getAttribute('data-portal-zh') || english;
+        element.textContent = lang === 'zh' ? chinese : english;
+      });
+
+      if (languageMenu) languageMenu.classList.remove('open');
+      if (languageToggle) languageToggle.setAttribute('aria-expanded', 'false');
+      if (typeof window.refreshPresetPrompt === 'function') {
+        window.refreshPresetPrompt();
+      }
+    }
+
+    if (languageToggle && languageMenu) {
+      languageToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = languageMenu.classList.toggle('open');
+        languageToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-lang-option]').forEach((button) => {
+        button.addEventListener('click', () => applyLanguage(button.getAttribute('data-lang-option')));
+      });
+      document.addEventListener('click', (event) => {
+        if (!languageMenu.contains(event.target) && event.target !== languageToggle) {
+          languageMenu.classList.remove('open');
+          languageToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    applyLanguage(currentLanguage);
+
+    // Preset Prompts Data for API Playground
+    const promptPresets = {
+      '1': {
+        prompt: 'What is an API relay?',
+        think: 'An API relay is a unified gateway between your application and multiple upstream model providers. It keeps your integration simple while routing requests across enabled text, image, video, and multimodal channels.',
+        response: 'Tkeapi works as a global AI model API relay. Your app calls one OpenAI-compatible endpoint, and Tkeapi routes the request to enabled channels such as BytePlus, OpenAI, Claude, Gemini, DeepSeek, Seedance, and Seedream. This reduces integration work, billing complexity, and long-term API operating cost.'
+      },
+      '2': {
+        prompt: 'How to call multiple models through one endpoint?',
+        think: 'The core pattern is Base URL replacement. Developers keep familiar SDKs and request formats, then switch model names according to the channel they want to use.',
+        response: 'Use `__CURRENT_SITE_ORIGIN__/v1` as the Base URL and your Tkeapi API key for authentication. After that, change the `model` value to call different enabled channels, for example `gpt-4o`, `claude-sonnet`, `gemini-pro`, `deepseek-r1`, `seedance-2-0-pro`, or `seedream-3-0`.'
+      },
+      '3': {
+        prompt: 'Use BytePlus Seedance overseas channel',
+        think: 'BytePlus Seedance is the highlighted overseas resource channel. It should be presented as part of the broader relay layer, not as a separate single-provider product.',
+        response: '{\n  "endpoint": "__CURRENT_SITE_ORIGIN__/v1",\n  "model": "byteplus-seedance",\n  "route": "global-byteplus-channel",\n  "status": "success",\n  "fallback_ready": true\n}'
+      },
+      '4': {
+        prompt: 'Check relay route and fallback status',
+        think: 'A relay homepage should prove stability with route, latency, channel status, and fallback readiness rather than broad marketing claims.',
+        response: '{\n  "primary_route": "byteplus-overseas",\n  "latency": "820ms",\n  "channel_status": "online",\n  "fallback_pool": ["openai", "claude", "gemini"],\n  "billing": "unified"\n}'
+      },
+      '5': {
+        prompt: 'Compare direct API access and API subscription plans',
+        think: 'Direct API access is best for flexible integration. Subscription plans are better when usage is predictable, frequent, or team-based.',
+        response: 'Direct API access lets developers replace Base URL and API key to connect apps, bots, plugins, scripts, and workflows immediately. API subscription plans are designed for creators, studios, and teams with recurring generation needs, offering fixed quota, discounted pricing, unified billing, and stable channel support.'
+      }
+    };
+
+    const promptPresetsZh = {
+      '1': {
+        prompt: '什么是 API 中转？',
+        think: 'API 中转是应用和多个上游模型服务之间的统一网关。它让集成保持简单，同时可以把请求路由到已启用的文本、图像、视频和多模态通道。',
+        response: 'Tkeapi 是全球 AI 模型 API 中转与分发平台。你的应用只需调用一个兼容 OpenAI 的端点，Tkeapi 就会把请求路由到 BytePlus、OpenAI、Claude、Gemini、DeepSeek、Seedance、Seedream 等已启用通道，从而减少接入工作、账单复杂度和长期 API 运营成本。'
+      },
+      '2': {
+        prompt: '如何通过一个端点调用多个模型？',
+        think: '核心方式是替换 Base URL。开发者保留熟悉的 SDK 和请求格式，然后根据需要切换 model 名称来调用不同通道。',
+        response: '使用 `__CURRENT_SITE_ORIGIN__/v1` 作为 Base URL，并使用你的 Tkeapi API Key 进行鉴权。之后只需修改 `model` 值，就可以调用不同的已启用通道，例如 `gpt-4o`、`claude-sonnet`、`gemini-pro`、`deepseek-r1`、`seedance-2-0-pro` 或 `seedream-3-0`。'
+      },
+      '3': {
+        prompt: '使用 Seedance 生成视频内容',
+        think: 'Seedance 是面向视频生成工作流的视觉创作通道。账号启用后，它可以和其他模型一样通过统一中转层访问。',
+        response: 'Seedance 视频生成可用于高质量视觉内容、短视频生产、角色驱动场景和创意工作流。通过 Tkeapi，团队可以在一个 API Key 和统一账单流程下，同时接入 Seedance、文本模型、图像模型和推理模型。'
+      },
+      '4': {
+        prompt: '如何检查中转路由和备用通道状态？',
+        think: '中转站首页应该用路由、延迟、通道状态和备用池证明稳定性，而不是只写宽泛卖点。',
+        response: '{\n  "primary_route": "byteplus-overseas",\n  "latency": "820ms",\n  "channel_status": "online",\n  "fallback_pool": ["openai", "claude", "gemini"],\n  "billing": "unified"\n}'
+      },
+      '5': {
+        prompt: '对比直接 API 接入和 API 订阅套餐',
+        think: '直接 API 接入适合灵活集成；当用量稳定、高频或团队化时，订阅套餐更合适。',
+        response: '直接 API 接入允许开发者替换 Base URL 和 API Key，快速连接应用、机器人、插件、脚本和工作流。API 订阅套餐面向有持续生成需求的创作者、工作室和团队，提供固定额度、优惠价格、统一账单和稳定通道支持。'
+      }
+    };
+
+    function getPromptPreset(id) {
+      const source = currentLanguage === 'zh' ? promptPresetsZh : promptPresets;
+      const preset = source[id] || source['1'];
+      return {
+        ...preset,
+        response: resolveCurrentSiteOrigin(preset.response)
+      };
+    }
+
+    let activePreset = '1';
+
+    function setPresetPrompt(id) {
+      activePreset = id;
+      // Visually simulate trigger and prepare playground text box
+      const outputBox = document.getElementById('pg-output-box');
+      const preset = getPromptPreset(id);
+      const labels = dynamicText[currentLanguage];
+      outputBox.innerHTML = `
+        <div class="text-muted-foreground animate-pulse text-[11px] font-sans">
+          ${labels.selected}\n<span class="text-foreground font-bold">"${preset.prompt}"</span>\n\n${labels.clickToStart}
+        </div>
+      `;
+      // Highlighting input action
+      document.getElementById('pg-metrics').classList.add('opacity-0');
+    }
+
+    // Typing simulator for Playground
+    let typingTimer = null;
+
+    function runSandboxSimulation() {
+      if (typingTimer) clearInterval(typingTimer);
+      
+      const selectElement = document.getElementById('pg-model-select');
+      const selectedModelValue = selectElement.value;
+      
+      const metricsContainer = document.getElementById('pg-metrics');
+      const metricLatency = document.getElementById('pg-metric-latency');
+      const metricCost = document.getElementById('pg-metric-cost');
+      const outputBox = document.getElementById('pg-output-box');
+      
+      // Setup latency and cost values based on model
+      let latency = 0;
+      let costPerToken = 0.000002;
+      
+      if (selectedModelValue === 'seedance-2-0-pro') {
+        latency = Math.floor(Math.random() * 120) + 180; // 180-300ms
+        costPerToken = 0.000008;
+      } else if (selectedModelValue === 'seedream-3-0') {
+        latency = Math.floor(Math.random() * 110) + 150; // 150-260ms
+        costPerToken = 0.000006;
+      } else if (selectedModelValue === 'deepseek-r1') {
+        latency = Math.floor(Math.random() * 80) + 120; // 120-200ms
+        costPerToken = 0.000001;
+      } else if (selectedModelValue === 'claude-sonnet') {
+        latency = Math.floor(Math.random() * 120) + 200; // 200-320ms
+        costPerToken = 0.000015;
+      } else if (selectedModelValue === 'gpt-4o') {
+        latency = Math.floor(Math.random() * 90) + 150; // 150-240ms
+        costPerToken = 0.000005;
+      } else {
+        latency = Math.floor(Math.random() * 100) + 130;
+        costPerToken = 0.000003;
+      }
+
+      // Initialize UI response state
+      metricsContainer.classList.remove('opacity-0');
+      metricLatency.innerText = dynamicText[currentLanguage].waiting;
+      metricCost.innerText = '$0.0000';
+      outputBox.innerHTML = '';
+
+      const presetData = getPromptPreset(activePreset);
+      let isDeepSeek = selectedModelValue === 'deepseek-r1';
+
+      // Stage 1: Waiting simulation (Latency)
+      setTimeout(() => {
+        metricLatency.innerText = `${latency}ms`;
+        
+        let contentIndex = 0;
+        let thinkContent = presetData.think;
+        let mainContent = presetData.response;
+        
+        // Create containers
+        let thinkWrapper = null;
+        let mainTextContainer = document.createElement('div');
+        mainTextContainer.className = 'whitespace-pre-wrap text-foreground/90 font-sans leading-relaxed mt-2.5';
+        
+        if (isDeepSeek) {
+          // If DeepSeek, generate reasoning think box first
+          thinkWrapper = document.createElement('div');
+          thinkWrapper.className = 'border border-amber-500/20 bg-amber-500/5 rounded-lg p-3 text-xs leading-relaxed transition-all duration-300';
+          thinkWrapper.innerHTML = `
+            <div class="flex items-center justify-between text-amber-600 dark:text-amber-400 font-semibold mb-1 font-sans">
+              <span class="flex items-center gap-1.5"><i data-lucide="brain" class="h-3.5 w-3.5 animate-pulse"></i> ${dynamicText[currentLanguage].reasoning}</span>
+              <button onclick="toggleThinkBox(this)" class="text-[10px] px-1.5 py-0.5 rounded border border-amber-500/30 hover:bg-amber-500/10">${dynamicText[currentLanguage].collapse}</button>
+            </div>
+            <div class="think-text text-muted-foreground/80 font-mono italic"></div>
+          `;
+          outputBox.appendChild(thinkWrapper);
+          lucide.createIcons();
+        }
+
+        outputBox.appendChild(mainTextContainer);
+        
+        // Typing animation details
+        let allText = isDeepSeek ? thinkContent : mainContent;
+        let currentContainer = isDeepSeek ? thinkWrapper.querySelector('.think-text') : mainTextContainer;
+        let phase = isDeepSeek ? 'think' : 'main';
+
+        typingTimer = setInterval(() => {
+          if (contentIndex < allText.length) {
+            currentContainer.innerText += allText.charAt(contentIndex);
+            contentIndex++;
+            // Scroll down
+            outputBox.scrollTop = outputBox.scrollHeight;
+            
+            // Dynamic cost updates
+            metricCost.innerText = `$${(contentIndex * costPerToken).toFixed(5)}`;
+          } else {
+            // End of current phase
+            if (phase === 'think' && isDeepSeek) {
+              // Switch to main phase
+              phase = 'main';
+              allText = mainContent;
+              currentContainer = mainTextContainer;
+              contentIndex = 0;
+            } else {
+              // Complete typing simulation
+              clearInterval(typingTimer);
+              typingTimer = null;
+              // Clean finish scroll
+              outputBox.scrollTop = outputBox.scrollHeight;
+            }
+          }
+        }, 15);
+
+      }, latency);
+    }
+
+    // Toggle button logic for BytePlus Seedance / Seedream reasoning block
+    function toggleThinkBox(btn) {
+      const thinkText = btn.parentElement.nextElementSibling;
+      if (thinkText.classList.contains('hidden')) {
+        thinkText.classList.remove('hidden');
+        btn.innerText = dynamicText[currentLanguage].collapse;
+      } else {
+        thinkText.classList.add('hidden');
+        btn.innerText = dynamicText[currentLanguage].expand;
+      }
+    }
+
+    // Carousel Switching Logic
+    let currentSlide = 1;
+    function switchCarousel(slideNumber) {
+      currentSlide = slideNumber;
+      const container = document.getElementById('carousel-container');
+      const tab1 = document.getElementById('carousel-tab-1');
+      const tab2 = document.getElementById('carousel-tab-2');
+      
+      if (slideNumber === 1) {
+        container.style.transform = 'translateX(0%)';
+        tab1.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-primary text-primary-foreground border border-border shadow-sm transition-all duration-300";
+        tab2.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-muted text-muted-foreground border border-border/80 hover:bg-accent transition-all duration-300";
+      } else {
+        container.style.transform = 'translateX(-50%)';
+        tab2.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-primary text-primary-foreground border border-border shadow-sm transition-all duration-300";
+        tab1.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-muted text-muted-foreground border border-border/80 hover:bg-accent transition-all duration-300";
+      }
+    }
+
+    // Auto switch slide in carousel every 8 seconds
+    setInterval(() => {
+      let next = currentSlide === 1 ? 2 : 1;
+      switchCarousel(next);
+    }, 8000);
+
+    // Cost Quota control simulator update
+    function updateQuotaSimulator(val) {
+      document.getElementById('quota-value').innerText = `$${val}`;
+      // Simulate quota progress bar width based on used amount
+      const used = 32.14;
+      const progress = Math.min((used / val) * 100, 100);
+      document.getElementById('quota-progress-bar').style.width = `${progress}%`;
+      document.getElementById('quota-used').innerText = `$${used.toFixed(2)}`;
+      // Monthly savings scale
+      const estimatedSaving = val * 2.14;
+      document.getElementById('quota-saving').innerText = `$${estimatedSaving.toFixed(2)}`;
+    }
+
+    // Code Integration Tab selector logic
+    let activeCodeTab = 'python';
+    const codeTabsMap = {
+      'python': {
+        button: 'code-tab-python',
+        block: 'code-block-python',
+        rawText: `import openai\n\nclient = openai.OpenAI(\n    # Replace with Tkeapi relay service base URL\n    base_url="__CURRENT_SITE_ORIGIN__/v1",\n    # Replace with your Tkeapi API Key\n    api_key="sk-tkeapi-xxxxxx"\n)\n\nresponse = client.chat.completions.create(\n    model="seedance-2-0-pro",\n    messages=[{"role": "user", "content": "Hello, introduce Tkeapi"}],\n    stream=True\n)`
+      },
+      'js': {
+        button: 'code-tab-js',
+        block: 'code-block-js',
+        rawText: `import { OpenAI } from "openai";\n\nconst openai = new OpenAI({\n  // Replace with Tkeapi API base URL\n  baseURL: "__CURRENT_SITE_ORIGIN__/v1",\n  // Replace with your Tkeapi API Key\n  apiKey: "sk-tkeapi-xxxxxx",\n});\n\nconst response = await openai.chat.completions.create({\n  model: "seedance-2-0-pro",\n  messages: [{ role: "user", content: "Hello" }],\n  stream: true,\n});`
+      },
+      'curl': {
+        button: 'code-tab-curl',
+        block: 'code-block-curl',
+        rawText: `curl __CURRENT_SITE_ORIGIN__/v1/chat/completions \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer sk-tkeapi-xxxxxx" \\\n  -d '{\n    "model": "seedance-2-0-pro",\n    "messages": [{"role": "user", "content": "Hello"}],\n    "stream": true\n  }'`
+      }
+    };
+
+    Object.values(codeTabsMap).forEach((config) => {
+      config.rawText = resolveCurrentSiteOrigin(config.rawText);
+    });
+
+    function switchCodeTab(tabName) {
+      activeCodeTab = tabName;
+      // Reset all buttons and blocks
+      Object.keys(codeTabsMap).forEach(key => {
+        const btn = document.getElementById(codeTabsMap[key].button);
+        const block = document.getElementById(codeTabsMap[key].block);
+        if (key === tabName) {
+          btn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-md bg-background border border-border text-foreground shadow-sm transition-all";
+          block.classList.remove('hidden');
+          block.classList.add('block');
+        } else {
+          btn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-md text-muted-foreground hover:bg-background/50 transition-all";
+          block.classList.remove('block');
+          block.classList.add('hidden');
+        }
+      });
+    }
+
+    function safeWriteText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function(resolve, reject) {
+        var ta = null;
+        try {
+          ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          if (ok) resolve(); else reject(new Error('copy failed'));
+        } catch (e) {
+          reject(e);
+        } finally {
+          if (ta && ta.parentNode) {
+            ta.parentNode.removeChild(ta);
+          }
+        }
+      });
+    }
+
+    function copyActiveCode() {
+      const activeObj = codeTabsMap[activeCodeTab];
+      const copyBtn = document.getElementById('copy-code-btn');
+      
+      safeWriteText(activeObj.rawText).then(() => {
+        copyBtn.innerHTML = `<i data-lucide="check" class="h-3 w-3 text-emerald-500"></i> ${dynamicText[currentLanguage].copied}`;
+        lucide.createIcons();
+        setTimeout(() => {
+          copyBtn.innerHTML = `<i data-lucide="copy" class="h-3 w-3"></i> ${dynamicText[currentLanguage].copyCode}`;
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    function copyToClipboard(text, element) {
+      safeWriteText(text).then(() => {
+        const icon = element.querySelector('i');
+        element.innerHTML = `<i data-lucide="check" class="h-4 w-4 text-emerald-500"></i>`;
+        lucide.createIcons();
+        setTimeout(() => {
+          element.innerHTML = `<i data-lucide="copy" class="h-4 w-4"></i>`;
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    // Number counters scrolling animation (Intersection Observer)
+    const countersData = [
+      { id: 'stat-count-1', target: 50, suffix: '+' },
+      { id: 'stat-count-2', target: 100000, suffix: '+' },
+      { id: 'stat-count-3', target: 1, suffix: 'B+', isFloat: true },
+      { id: 'stat-count-4', target: 99.999, suffix: '%', isFloat: true }
+    ];
+
+    const observerOptions = {
+      root: null,
+      threshold: 0.2
+    };
+
+    let animationTriggered = false;
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !animationTriggered) {
+          animationTriggered = true;
+          startCountersAnimation();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Watch the first counter element
+    const countTargetEl = document.getElementById('stat-count-1');
+    if (countTargetEl) {
+      observer.observe(countTargetEl.parentElement.parentElement);
+    }
+
+    function startCountersAnimation() {
+      countersData.forEach(item => {
+        const el = document.getElementById(item.id);
+        const duration = 2000; // 2 seconds
+        const startTime = performance.now();
+        const startValue = 0;
+        
+        function updateCount(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          // Easing function outQuad
+          const easeProgress = progress * (2 - progress);
+          const currentValue = startValue + easeProgress * (item.target - startValue);
+          
+          if (item.isFloat) {
+            el.innerText = currentValue.toFixed(3) + item.suffix;
+          } else {
+            // Formatting large integers with commas
+            const formatted = Math.floor(currentValue).toLocaleString('en-US');
+            el.innerText = formatted + item.suffix;
+          }
+          
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            el.innerText = (item.isFloat ? item.target.toFixed(3) : item.target.toLocaleString('en-US')) + item.suffix;
+          }
+        }
+        
+        requestAnimationFrame(updateCount);
+      });
+    }
+    
+    // Set preset prompt 1 on page load to prepare sandbox container
+    setPresetPrompt('1');
+    window.refreshPresetPrompt = function () {
+      setPresetPrompt(activePreset || '1');
+    };
+  </script>
+</body>
+</html>
